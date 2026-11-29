@@ -46,6 +46,10 @@ test/
 - **`test/global-setup.js` only for builds shared across files**, as in
   themes and starters, where building the fixture once per file would be
   too slow.
+- **The one exception is `@nera-static/highlightjs-pug`**, a highlight.js
+  grammar rather than a Nera plugin: its fixtures live in
+  `test/markup/pug/`, as `<case>.txt` and `<case>.expect.txt`, because that
+  is highlight.js's markup fixture format.
 
 ## vitest.config.js
 
