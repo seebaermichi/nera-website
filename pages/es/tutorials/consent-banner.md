@@ -82,8 +82,9 @@ publica las cinco vistas (`banner`, `settings`, `notice`, `head`, `embed`) en
 aviso. Mientras falte `privacy_url`, el build avisa de que el aviso no enlaza
 ninguna política de privacidad. `nera add` conserva un `config/consent.yaml` o
 una carpeta de vistas que ya existan. Para sobrescribirlos con las versiones
-actuales del plugin, y con ello tus cambios, ejecuta
-`npx nera-consent-config --force` y `npx nera-consent --force`.
+actuales del plugin, y con ello tus cambios, copia
+`node_modules/@nera-static/plugin-consent/config/consent.yaml` sobre tu
+`config/consent.yaml` y ejecuta `npx nera-consent --force`.
 
 Los plugins no pueden tocar tu layout, así que este es el único paso manual.
 Añade la hoja de estilos, la vista `head` y el runtime dentro de `<head>`, un

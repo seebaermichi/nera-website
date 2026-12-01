@@ -8,9 +8,9 @@ keywords: nera consent, plugin-consent, cookie banner, consent banner, two-click
 tags: plugins, privacy
 pagination_order: 10
 createdAt: 2026-10-25
-verified_on: 2026-11-27
+verified_on: 2026-12-01
 verified_with:
-    plugin-consent: 1.1.0
+    plugin-consent: 2.0.0
     validate: 1.8.0
     nera: 1.30.0
 ---
@@ -82,7 +82,9 @@ into `theme/views/vendor/plugin-consent/`. In the copied file `revision` and
 Until you set `privacy_url`, the build warns that the notice links no privacy
 policy. `nera add` keeps a `config/consent.yaml` or a views folder that already
 exists. To overwrite them with the plugin's current versions, and your edits
-with them, run `npx nera-consent-config --force` and `npx nera-consent --force`.
+with them, copy
+`node_modules/@nera-static/plugin-consent/config/consent.yaml` over your
+`config/consent.yaml` and run `npx nera-consent --force`.
 
 Plugins cannot touch your layout, so this is the one manual step. Add the
 stylesheet, the `head` view and the runtime inside `<head>`, a settings link

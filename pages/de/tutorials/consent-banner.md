@@ -85,8 +85,9 @@ sodass die Website im Hinweis-Modus startet. Solange `privacy_url` fehlt, warnt
 der Build, dass der Hinweis auf keine Datenschutzerklärung verlinkt. `nera add`
 behält eine `config/consent.yaml` oder einen Views-Ordner, die schon
 existieren. Um sie mit den aktuellen Fassungen des Plugins zu überschreiben,
-und damit deine Änderungen, führe `npx nera-consent-config --force` und
-`npx nera-consent --force` aus.
+und damit deine Änderungen, kopiere
+`node_modules/@nera-static/plugin-consent/config/consent.yaml` über deine
+`config/consent.yaml` und führe `npx nera-consent --force` aus.
 
 Plugins können dein Layout nicht anfassen, also ist das der eine Handgriff.
 Setze das Stylesheet, die `head`-View und die Laufzeit in `<head>`, einen Link
