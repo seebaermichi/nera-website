@@ -202,9 +202,13 @@ Funktionen bleiben und ein Test ihre Warnungen einsammeln kann.
   eigenen CSS; wer `.tag-cloud__item` umbenennt, bricht sie: Das ist ein
   Major-Release.
 - Standard-Styles nutzen Custom Properties namens `--nera-<name>-*`, wie
-  `--nera-code-*` in `plugin-code-blocks`. Die vollständige Präfix-Regel
+  `--nera-consent-*` in `plugin-consent`. Die vollständige Präfix-Regel
   steht auf der Seite
   [Themes und Starter](/de/docs/style-guide/themes-and-starters.html#custom-properties).
+  Die einzige Ausnahme ist `plugin-code-blocks`: Seine Properties
+  `--nera-code-*` folgen seiner Block-Klasse `div.nera-code`, und Websites
+  und Themes bilden sie ab. Deshalb überspringt das Plugin
+  `css/custom-property-pattern` in seinem `nera-stan`-Schlüssel, mit diesem Grund.
 
 ## package.json
 

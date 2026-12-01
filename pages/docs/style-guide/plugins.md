@@ -192,9 +192,12 @@ functions and a test can collect their warnings.
   copies of the templates and style the classes from their own CSS, so
   renaming `.tag-cloud__item` breaks them: that is a major release.
 - Default styles use custom properties named `--nera-<name>-*`, as
-  `--nera-code-*` in `plugin-code-blocks`. See
+  `--nera-consent-*` in `plugin-consent`. See
   [Themes and starters](/docs/style-guide/themes-and-starters.html#custom-properties)
-  for the full prefix rule.
+  for the full prefix rule. The one exception is `plugin-code-blocks`: its
+  `--nera-code-*` properties follow its block class `div.nera-code`, and
+  sites and themes map them, so the plugin skips
+  `css/custom-property-pattern` in its `nera-stan` key, with that reason.
 
 ## package.json
 

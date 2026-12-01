@@ -199,9 +199,13 @@ que un test pueda recoger sus avisos.
   propio CSS, así que renombrar `.tag-cloud__item` los rompe: eso es una
   versión mayor.
 - Los estilos por defecto usan custom properties llamadas
-  `--nera-<name>-*`, como `--nera-code-*` en `plugin-code-blocks`. La regla
+  `--nera-<name>-*`, como `--nera-consent-*` en `plugin-consent`. La regla
   completa de prefijos está en la página
   [Temas y starters](/es/docs/style-guide/themes-and-starters.html#custom-properties).
+  La única excepción es `plugin-code-blocks`: sus propiedades
+  `--nera-code-*` siguen su clase de bloque `div.nera-code`, y sitios y
+  temas las usan, así que el plugin omite `css/custom-property-pattern` en
+  su clave `nera-stan`, con ese motivo.
 
 ## package.json
 
