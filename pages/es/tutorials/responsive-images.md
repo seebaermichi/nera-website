@@ -71,7 +71,7 @@ original de 4 MB:
 Con el plugin, la primera compilación codifica las variantes:
 
 ```text
-🖼️  plugin-images: 1 image(s), 12 variant(s) encoded
+ℹ️ plugin-images: 1 image(s), 12 variant(s) encoded
 ```
 
 y `public/pier.html` contiene:
@@ -303,7 +303,7 @@ en la página:
 La compilación informa de ellos:
 
 ```text
-🖼️  plugin-images: 4 image(s), 0 variant(s) encoded, 3 placeholder(s) computed
+ℹ️ plugin-images: 4 image(s), 0 variant(s) encoded, 3 placeholder(s) computed
 ```
 
 Ambos funcionan para imágenes Markdown y para imágenes del frontmatter (el
@@ -362,13 +362,13 @@ del sitio de prueba (tres en la página del muelle y la de cabecera de la
 entrada de la playa), una compilación con la caché vacía informa:
 
 ```text
-🖼️  plugin-images: 4 image(s), 34 variant(s) encoded
+ℹ️ plugin-images: 4 image(s), 34 variant(s) encoded
 ```
 
 y tardó 5,3 segundos; la siguiente compilación:
 
 ```text
-🖼️  plugin-images: 4 image(s), 0 variant(s) encoded
+ℹ️ plugin-images: 4 image(s), 0 variant(s) encoded
 ```
 
 tardó 0,9. En un sitio con cien fotos, una compilación en frío tarda un minuto
@@ -404,7 +404,7 @@ antiguo la compilación se detiene, en lugar de publicar páginas que enlazan a
 imágenes que nunca se copiaron. Con core 4.12.0:
 
 ```text
-❌ plugin-images: @nera-static/core 4.12.0 is too old; this plugin needs >= 4.13.0 (the getAssets hook). Without it, pages would link to image files that are never copied to public/. Update with `npm update @nera-static/nera` (or `@nera-static/core`).
+❌ plugin-images: @nera-static/core 4.12.0 is too old; it needs >= 4.13.0 (the getAssets hook). Update with `npm update @nera-static/nera` (or `@nera-static/core`).
 ```
 
 La compilación termina con el código 1.
@@ -415,7 +415,7 @@ Linux y Windows, en x64 y arm64), y el `package-lock.json` del sitio incluye
 los binarios de todas las plataformas como dependencias opcionales, así que
 `npm ci` en un runner de CI con Linux elige el suyo aunque el lockfile se haya
 escrito en un Mac. No instales con `--omit=optional`, que deja fuera el
-binario. El plugin necesita Node.js 20.18.1 o posterior.
+binario. El plugin necesita Node.js 22.12.0 o posterior.
 
 El [README](https://github.com/seebaermichi/nera-plugin-images#readme) del
 plugin y su [página de npm](https://www.npmjs.com/package/@nera-static/plugin-images)

@@ -72,7 +72,7 @@ Ohne das Plugin macht `nera build` daraus ein schlichtes `<img>`, das auf das
 Mit dem Plugin kodiert der erste Build die Varianten:
 
 ```text
-🖼️  plugin-images: 1 image(s), 12 variant(s) encoded
+ℹ️ plugin-images: 1 image(s), 12 variant(s) encoded
 ```
 
 und `public/pier.html` enthält:
@@ -301,7 +301,7 @@ in der Seite:
 Der Build meldet sie:
 
 ```text
-🖼️  plugin-images: 4 image(s), 0 variant(s) encoded, 3 placeholder(s) computed
+ℹ️ plugin-images: 4 image(s), 0 variant(s) encoded, 3 placeholder(s) computed
 ```
 
 Beides funktioniert für Markdown-Bilder und für Frontmatter-Bilder (das
@@ -360,13 +360,13 @@ Testwebsite (drei auf der Pier-Seite, das Titelbild des Strand-Posts) meldet
 ein Build mit leerem Cache:
 
 ```text
-🖼️  plugin-images: 4 image(s), 34 variant(s) encoded
+ℹ️ plugin-images: 4 image(s), 34 variant(s) encoded
 ```
 
 und dauerte 5,3 Sekunden; der nächste Build:
 
 ```text
-🖼️  plugin-images: 4 image(s), 0 variant(s) encoded
+ℹ️ plugin-images: 4 image(s), 0 variant(s) encoded
 ```
 
 dauerte 0,9. Auf einer Website mit hundert Fotos dauert ein kalter Build eine
@@ -402,7 +402,7 @@ Mit einem älteren Core bricht der Build ab, statt Seiten zu veröffentlichen,
 die auf Bilder verlinken, die nie kopiert wurden. Mit Core 4.12.0:
 
 ```text
-❌ plugin-images: @nera-static/core 4.12.0 is too old; this plugin needs >= 4.13.0 (the getAssets hook). Without it, pages would link to image files that are never copied to public/. Update with `npm update @nera-static/nera` (or `@nera-static/core`).
+❌ plugin-images: @nera-static/core 4.12.0 is too old; it needs >= 4.13.0 (the getAssets hook). Update with `npm update @nera-static/nera` (or `@nera-static/core`).
 ```
 
 Der Build endet mit Exit-Code 1.
@@ -414,7 +414,7 @@ Website führt die Binaries aller Plattformen als optionale Abhängigkeiten,
 sodass `npm ci` auf einem Linux-CI-Runner sein eigenes wählt, auch wenn das
 Lockfile auf einem Mac geschrieben wurde. Installiere nicht mit
 `--omit=optional`, das lässt das Binary weg. Das Plugin braucht Node.js
-20.18.1 oder neuer.
+22.12.0 oder neuer.
 
 [README](https://github.com/seebaermichi/nera-plugin-images#readme) und
 [npm-Seite](https://www.npmjs.com/package/@nera-static/plugin-images) des

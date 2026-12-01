@@ -8,9 +8,9 @@ keywords: nera images, plugin-images, responsive images, avif, webp, srcset, pic
 tags: plugins, images, privacy
 pagination_order: 12
 createdAt: 2026-11-22
-verified_on: 2026-11-28
+verified_on: 2026-12-01
 verified_with:
-    plugin-images: 1.0.3
+    plugin-images: 1.1.0
     core: 4.20.0
     nera: 1.30.0
 ---
@@ -75,7 +75,7 @@ at the 4 MB original:
 With the plugin, the first build encodes the variants:
 
 ```text
-🖼️  plugin-images: 1 image(s), 12 variant(s) encoded
+ℹ️ plugin-images: 1 image(s), 12 variant(s) encoded
 ```
 
 and `public/pier.html` holds:
@@ -296,7 +296,7 @@ sets the image's dominant colour as its background:
 The build reports them:
 
 ```text
-🖼️  plugin-images: 4 image(s), 0 variant(s) encoded, 3 placeholder(s) computed
+ℹ️ plugin-images: 4 image(s), 0 variant(s) encoded, 3 placeholder(s) computed
 ```
 
 Both work for Markdown images and for frontmatter images (the mixin renders
@@ -353,13 +353,13 @@ four images (three on the pier page, the hero of the beach post), a build
 with an empty cache reports:
 
 ```text
-🖼️  plugin-images: 4 image(s), 34 variant(s) encoded
+ℹ️ plugin-images: 4 image(s), 34 variant(s) encoded
 ```
 
 and took 5.3 seconds; the next build:
 
 ```text
-🖼️  plugin-images: 4 image(s), 0 variant(s) encoded
+ℹ️ plugin-images: 4 image(s), 0 variant(s) encoded
 ```
 
 took 0.9. On a site with a hundred photos, a cold build takes a minute or
@@ -395,7 +395,7 @@ core the build stops, rather than publish pages that link to images which
 were never copied. With core 4.12.0:
 
 ```text
-❌ plugin-images: @nera-static/core 4.12.0 is too old; this plugin needs >= 4.13.0 (the getAssets hook). Without it, pages would link to image files that are never copied to public/. Update with `npm update @nera-static/nera` (or `@nera-static/core`).
+❌ plugin-images: @nera-static/core 4.12.0 is too old; it needs >= 4.13.0 (the getAssets hook). Update with `npm update @nera-static/nera` (or `@nera-static/core`).
 ```
 
 The build exits with code 1.
@@ -406,7 +406,7 @@ Windows, on x64 and arm64), and the site's `package-lock.json` lists the
 binaries of every platform as optional dependencies, so `npm ci` on a Linux
 CI runner picks its own even when the lockfile was written on a Mac. Do not
 install with `--omit=optional`, which leaves the binary out. The plugin needs
-Node.js 20.18.1 or later.
+Node.js 22.12.0 or later.
 
 The plugin's [README](https://github.com/seebaermichi/nera-plugin-images#readme)
 and [npm page](https://www.npmjs.com/package/@nera-static/plugin-images) have
