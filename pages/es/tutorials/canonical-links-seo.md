@@ -39,9 +39,9 @@ origin: https://example.com
 ```
 
 Es toda la configuración que necesita un sitio de un solo idioma — **el
-`config/canonical-links.yaml` que copió `nera add` puede quedarse tal cual**. Su
-única clave activa, `page_identifier: slug`, es el valor por defecto, y las demás
-son ejemplos comentados. Una de ellas, `app_origin`, se usa como alternativa cuando
+`config/canonical-links.yaml` que copió `nera add` puede quedarse tal cual**. Sus
+tres claves tienen sus valores por defecto: `page_identifier: slug`, un `app_origin`
+vacío y `available_languages: []`. `app_origin` se usa como alternativa cuando
 `app.yaml` no tiene `origin`; si ambos están definidos, gana `origin` de `app.yaml`.
 En ambos casos se elimina la barra final. Un archivo copiado antes de
 plugin-canonical-links 2.2.4 definía `app_origin: https://example.com` y
@@ -52,8 +52,7 @@ Sin ningún origen, el plugin no emite enlaces canónicos ni alternativos e impr
 una sola advertencia durante la compilación:
 
 ```text
-⚠️ plugin-canonical-links: no origin configured, so no canonical links were generated.
-    Set `origin` in config/app.yaml, or `app_origin` in config/canonical-links.yaml.
+⚠️ plugin-canonical-links: no origin configured, so no canonical links were generated. Set `origin` in config/app.yaml, or `app_origin` in config/canonical-links.yaml.
 ```
 
 Si tu sitio se sirve desde un subdirectorio, `base_path` de `config/app.yaml` también
@@ -70,7 +69,9 @@ base_path: /docs/
 ```
 
 Sin `base_path` la salida no cambia. Las versiones anteriores a 2.2.3 omitían la
-ruta base y enviaban a los motores de búsqueda a una URL que no existe.
+ruta base y enviaban a los motores de búsqueda a una URL que no existe. Desde 2.3.0
+la ruta de la página se codifica con porcentajes, así que `pages/über uns.md` recibe
+`https://example.com/%C3%BCber%20uns.html`, la misma URL que en el sitemap.
 
 ## 3. Emitir las etiquetas
 
@@ -97,9 +98,8 @@ Compila y mira el código fuente de `pages/getting-started.md` — verás:
 
 ## 4. Enlazar traducciones con hreflang
 
-Los enlaces de idioma alternativo necesitan tres cosas. Primero, quita el
-comentario de `available_languages` en `config/canonical-links.yaml` y enumera tus
-idiomas:
+Los enlaces de idioma alternativo necesitan tres cosas. Primero, pon en
+`available_languages` de `config/canonical-links.yaml` tus idiomas:
 
 ```yaml
 page_identifier: slug
@@ -110,7 +110,8 @@ available_languages:
 
 `page_identifier` indica la clave del frontmatter que marca dos páginas como
 traducciones una de otra; `slug` es el valor por defecto, y el archivo copiado ya
-lo define. Segundo, cada página define su `lang`. Tercero, las traducciones comparten
+lo define. Segundo, cada página tiene un idioma: su propio `lang` o, si no, el `lang`
+del sitio en `config/app.yaml`. Tercero, las traducciones comparten
 un `slug` idéntico:
 
 ```markdown
@@ -149,7 +150,9 @@ silencio:
 
 - Sin `available_languages` obtienes solo enlaces canónicos, y
   `meta.alternateLinks` es un array vacío.
-- Una página sin `lang` recibe su enlace canónico, pero ningún alternativo.
+- Una página sin `lang` cuenta como el `lang` del sitio; en un sitio sin `lang`
+  recibe su enlace canónico, pero ningún alternativo.
+- Una traducción sin `layout` nunca se renderiza, así que no es destino alternativo.
 - Una página sin `slug` nunca se empareja con ninguna otra.
 
 Si escribes tu propia plantilla en lugar de la publicada, lee

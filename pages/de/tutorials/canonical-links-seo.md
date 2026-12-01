@@ -41,9 +41,9 @@ origin: https://example.com
 
 Mehr Konfiguration braucht eine einsprachige Website nicht — **die
 `config/canonical-links.yaml`, die `nera add` kopiert hat, kann bleiben, wie sie
-ist**. Ihr einziger aktiver Schlüssel, `page_identifier: slug`, ist der
-Standardwert, die übrigen sind auskommentierte Beispiele. Einer davon,
-`app_origin`, dient als Fallback, wenn `app.yaml` kein `origin` hat; sind beide
+ist**. Ihre drei Schlüssel stehen auf ihren Standardwerten:
+`page_identifier: slug`, ein leeres `app_origin` und `available_languages: []`.
+`app_origin` dient als Fallback, wenn `app.yaml` kein `origin` hat; sind beide
 gesetzt, gewinnt `origin` aus `app.yaml`. Ein abschließender Schrägstrich wird in
 beiden Fällen entfernt. Eine Datei, die vor plugin-canonical-links 2.2.4 kopiert
 wurde, setzte `app_origin: https://example.com` und `available_languages` als
@@ -54,8 +54,7 @@ Ganz ohne Origin gibt das Plugin weder canonical- noch Alternate-Links aus und
 schreibt beim Build eine einzige Warnung:
 
 ```text
-⚠️ plugin-canonical-links: no origin configured, so no canonical links were generated.
-    Set `origin` in config/app.yaml, or `app_origin` in config/canonical-links.yaml.
+⚠️ plugin-canonical-links: no origin configured, so no canonical links were generated. Set `origin` in config/app.yaml, or `app_origin` in config/canonical-links.yaml.
 ```
 
 Wird deine Website aus einem Unterverzeichnis ausgeliefert, gehört auch
@@ -72,7 +71,9 @@ base_path: /docs/
 ```
 
 Ohne `base_path` ändert sich an der Ausgabe nichts. Versionen vor 2.2.3 ließen den
-Basispfad weg und schickten Suchmaschinen zu einer URL, die es nicht gibt.
+Basispfad weg und schickten Suchmaschinen zu einer URL, die es nicht gibt. Seit 2.3.0
+wird der Seitenpfad prozentkodiert, `pages/über uns.md` erhält also
+`https://example.com/%C3%BCber%20uns.html`, dieselbe URL wie in der Sitemap.
 
 ## 3. Die Tags ausgeben
 
@@ -101,9 +102,8 @@ siehst:
 
 ## 4. Übersetzungen mit hreflang verknüpfen
 
-Alternate-Language-Links brauchen drei Dinge. Erstens: Entferne in
-`config/canonical-links.yaml` das Kommentarzeichen vor `available_languages` und
-liste deine Sprachen auf:
+Alternate-Language-Links brauchen drei Dinge. Erstens: Setze
+`available_languages` in `config/canonical-links.yaml` auf deine Sprachen:
 
 ```yaml
 page_identifier: slug
@@ -114,7 +114,8 @@ available_languages:
 
 `page_identifier` nennt den Frontmatter-Schlüssel, der zwei Seiten als
 Übersetzungen voneinander kennzeichnet; `slug` ist der Standard, und die kopierte
-Datei setzt ihn schon. Zweitens: Jede Seite setzt ihr `lang`. Drittens: Übersetzungen
+Datei setzt ihn schon. Zweitens: Jede Seite hat eine Sprache, ihr eigenes `lang`
+oder sonst das `lang` der Website aus `config/app.yaml`. Drittens: Übersetzungen
 teilen sich einen identischen `slug`:
 
 ```markdown
@@ -153,7 +154,9 @@ scheitert lautlos:
 
 - Ohne `available_languages` bekommst du nur canonical-Links, und
   `meta.alternateLinks` ist ein leeres Array.
-- Eine Seite ohne `lang` erhält ihren canonical-Link, aber keine Alternates.
+- Eine Seite ohne `lang` zählt als `lang` der Website; auf einer Website ohne
+  `lang` erhält sie ihren canonical-Link, aber keine Alternates.
+- Eine Übersetzung ohne `layout` wird nie gerendert und ist daher kein Alternate-Ziel.
 - Eine Seite ohne `slug` wird nie einer anderen zugeordnet.
 
 Schreibst du statt des veröffentlichten ein eigenes Template, lies

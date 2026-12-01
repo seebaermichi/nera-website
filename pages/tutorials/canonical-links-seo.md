@@ -11,7 +11,7 @@ createdAt: 2026-07-15
 verified_on: 2026-12-01
 verified_with:
     nera: 1.30.0
-    plugin-canonical-links: 2.2.4
+    plugin-canonical-links: 2.3.0
     plugin-sitemap: 1.2.0
 ---
 Search engines want a single canonical URL per page, and on a multilingual site
@@ -44,8 +44,8 @@ origin: https://example.com
 
 That is all the configuration a single-language site needs — **the
 `config/canonical-links.yaml` that `nera add` copied can stay as it is**. Its
-one active key, `page_identifier: slug`, is the default, and the others are
-commented-out examples. One of them, `app_origin`, is used as a fallback when
+three keys hold their defaults: `page_identifier: slug`, an empty `app_origin`
+and `available_languages: []`. `app_origin` is used as a fallback when
 `app.yaml` has no `origin`; when both are set, `origin` in `app.yaml` wins. A
 trailing slash is stripped either way. A file copied before plugin-canonical-links 2.2.4 set
 `app_origin: https://example.com` and `available_languages` as active samples:
@@ -55,8 +55,7 @@ With no origin at all, the plugin emits no canonical or alternate links and prin
 one warning during the build:
 
 ```text
-⚠️ plugin-canonical-links: no origin configured, so no canonical links were generated.
-    Set `origin` in config/app.yaml, or `app_origin` in config/canonical-links.yaml.
+⚠️ plugin-canonical-links: no origin configured, so no canonical links were generated. Set `origin` in config/app.yaml, or `app_origin` in config/canonical-links.yaml.
 ```
 
 If your site is served from a subdirectory, `base_path` in `config/app.yaml` is
@@ -73,7 +72,9 @@ base_path: /docs/
 ```
 
 Without `base_path` the output is unchanged. Versions before 2.2.3 left the base
-path out and pointed search engines at a URL that does not exist.
+path out and pointed search engines at a URL that does not exist. Since 2.3.0 the
+page path is percent-encoded, so `pages/über uns.md` gets
+`https://example.com/%C3%BCber%20uns.html`, the same URL as in the sitemap.
 
 ## 3. Emit the tags
 
@@ -100,8 +101,8 @@ Build and view the source of `pages/getting-started.md` — you'll see:
 
 ## 4. Link translations with hreflang
 
-Alternate-language links need three things. First, uncomment
-`available_languages` in `config/canonical-links.yaml` and list your languages:
+Alternate-language links need three things. First, set
+`available_languages` in `config/canonical-links.yaml` to your languages:
 
 ```yaml
 page_identifier: slug
@@ -112,7 +113,8 @@ available_languages:
 
 `page_identifier` names the frontmatter key that marks two pages as translations
 of each other; `slug` is the default, and the copied file already sets it.
-Second, every page sets its `lang`. Third, translations share an identical `slug`:
+Second, every page has a language: its own `lang`, or else the site's `lang`
+from `config/app.yaml`. Third, translations share an identical `slug`:
 
 ```markdown
 ---
@@ -149,7 +151,9 @@ Each page points at its translations, not at itself. All of this fails silently:
 
 - Without `available_languages` you get canonical links only, and
   `meta.alternateLinks` is an empty array.
-- A page without `lang` gets its canonical link but no alternates.
+- A page without `lang` counts as the site's `lang`; on a site without `lang`
+  it gets its canonical link but no alternates.
+- A translation without `layout` is never rendered, so it is no alternate target.
 - A page without a `slug` is never matched to anything.
 
 If you write your own template instead of the published one, read
