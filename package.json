@@ -33,7 +33,7 @@
   "dependencies": {
     "@nera-static/nera": "^1.30.0",
     "@nera-static/plugin-canonical-links": "^2.2.3",
-    "@nera-static/plugin-code-blocks": "^1.2.1",
+    "@nera-static/plugin-code-blocks": "^2.0.0",
     "@nera-static/plugin-link-attributes": "^2.1.1",
     "@nera-static/plugin-navigation": "^3.1.1",
     "@nera-static/plugin-page-data": "^1.0.1",

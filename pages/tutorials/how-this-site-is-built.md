@@ -8,11 +8,11 @@ keywords: nera case study, static site example, nera website, dogfooding
 tags: case-study, plugins, advanced
 pagination_order: 13
 createdAt: 2026-07-13
-verified_on: 2026-11-27
+verified_on: 2026-12-01
 verified_with:
     nera: 1.30.0
     plugin-canonical-links: 2.2.4
-    plugin-code-blocks: 1.2.1
+    plugin-code-blocks: 2.0.0
     plugin-link-attributes: 2.1.1
     plugin-navigation: 3.1.1
     plugin-page-pagination: 2.4.0
