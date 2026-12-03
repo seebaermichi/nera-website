@@ -8,6 +8,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { srcsetUrls } from '@nera-static/plugin-utils/urls'
+import { walkFiles } from '@nera-static/plugin-utils/files'
 import { DEMOS, DROPPED_FILES, LEGAL_LINKS, NERA_ORIGIN, demoBasePath, demoOutputDir } from './theme-demos.js'
 
 // Attributes whose value is one URL. `content` only counts when it holds a
@@ -112,12 +113,6 @@ export function checkDemoCss(css, demo, exists) {
     return urlProblems(cssUrls(css), demo, exists)
 }
 
-function filesUnder(dir) {
-    return fs.readdirSync(dir, { recursive: true })
-        .map((file) => path.join(dir, file))
-        .filter((file) => fs.statSync(file).isFile())
-}
-
 // Checks every demo under `publicDir`; returns `file: problem` lines.
 export function checkDemos(publicDir) {
     const exists = (publicPath) => fs.existsSync(path.join(publicDir, publicPath))
@@ -134,11 +129,8 @@ export function checkDemos(publicDir) {
                 problems.push(`${where}: a demo must not ship it (noindex pages, not the domain root)`)
             }
         }
-        for (const file of filesUnder(dir)) {
+        for (const file of walkFiles(dir, { dotfiles: true, ext: ['.html', '.css'] })) {
             const check = { '.html': checkDemoPage, '.css': checkDemoCss }[path.extname(file)]
-            if (!check) {
-                continue
-            }
             const name = path.relative(publicDir, file)
             for (const problem of check(fs.readFileSync(file, 'utf8'), demo, exists)) {
                 problems.push(`${name}: ${problem}`)

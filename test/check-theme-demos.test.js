@@ -125,4 +125,20 @@ ${FOOTER.replace('Stack', demo.theme)}
             'themes/blog/stack/robots.txt: a demo must not ship it (noindex pages, not the domain root)',
         ])
     })
+    it('checks the pages and stylesheets in every subfolder, dot folders too', () => {
+        const publicDir = tempDir('theme-demos-public-')
+        for (const demo of Object.values(DEMOS)) {
+            const dir = demoOutputDir(publicDir, demo)
+            fs.mkdirSync(dir, { recursive: true })
+            fs.writeFileSync(path.join(dir, 'index.html'), minimalHome(demo))
+        }
+        const stack = demoOutputDir(publicDir, DEMOS.stack)
+        fs.mkdirSync(path.join(stack, 'blog/2026'), { recursive: true })
+        fs.writeFileSync(path.join(stack, 'blog/2026/post.html'), '<p>no footer</p>')
+        fs.mkdirSync(path.join(stack, '.well-known'))
+        fs.writeFileSync(path.join(stack, '.well-known/x.css'), "a { background: url('/missing.png') }")
+        const problems = checkDemos(publicDir)
+        expect(problems.some((line) => line.startsWith('themes/blog/stack/blog/2026/post.html: '))).toBe(true)
+        expect(problems.some((line) => line.startsWith('themes/blog/stack/.well-known/x.css: '))).toBe(true)
+    })
 })
