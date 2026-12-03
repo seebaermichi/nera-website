@@ -16,11 +16,11 @@
 //
 // Kept synchronous on purpose: core awaits hooks since 4.3.0, but synchronous
 // is the safe default — see "The hook contract" in pages/docs/plugins.md.
-// Spec: ../nera-cli/ROADMAP-ai.md, slice 4 (L4).
 
-import fs from 'fs'
-import path from 'path'
-import zlib from 'zlib'
+import fs from 'node:fs'
+import path from 'node:path'
+import zlib from 'node:zlib'
+import { walkFiles } from '@nera-static/plugin-utils/files'
 
 export const SKILL_NAME = 'nera'
 export const OUTPUT_PATH = 'downloads/nera-skill.zip'
@@ -29,17 +29,6 @@ const CACHE_DIR = '.nera-cache/skill-zip'
 /** The skill folder inside the site's installed @nera-static/nera. */
 export function skillDir(cwd = process.cwd()) {
     return path.join(cwd, 'node_modules', '@nera-static', 'nera', 'skills', SKILL_NAME)
-}
-
-/** Every file below `dir`, as `/`-separated paths relative to it, sorted. */
-function listFiles(dir, prefix = '') {
-    return fs.readdirSync(dir, { withFileTypes: true })
-        .sort((a, b) => (a.name < b.name ? -1 : 1)) // by code point, not locale
-        .flatMap((entry) => {
-            const rel = prefix ? `${prefix}/${entry.name}` : entry.name
-            if (entry.isDirectory()) return listFiles(path.join(dir, entry.name), rel)
-            return entry.isFile() ? [rel] : []
-        })
 }
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
@@ -126,16 +115,18 @@ export function getAssets() {
     if (!fs.existsSync(path.join(source, 'SKILL.md'))) {
         throw new Error(
             `skill-zip: no Nera skill at ${source}. It ships in @nera-static/nera ` +
-                '>= 1.10.0; run `npm install`.'
+                '>= 1.10.0; run `npm install`.',
         )
     }
 
-    const files = listFiles(source).map((rel) => ({
-        name: `${SKILL_NAME}/${rel}`,
+    // Every file of the skill, dotfiles included and links not followed, each
+    // folder in byte order, so the order (and the zip) is the same everywhere.
+    const files = walkFiles(source, { dotfiles: true, relative: true, symlinks: false }).map((rel) => ({
+        name: `${SKILL_NAME}/${rel.split(path.sep).join('/')}`,
         data: fs.readFileSync(path.join(source, rel)),
     }))
 
-    const target = path.resolve(CACHE_DIR, path.basename(OUTPUT_PATH))
+    const target = path.resolve(process.cwd(), CACHE_DIR, path.basename(OUTPUT_PATH))
     fs.mkdirSync(path.dirname(target), { recursive: true })
     fs.writeFileSync(target, createZip(files))
     return [{ from: target, to: OUTPUT_PATH }]

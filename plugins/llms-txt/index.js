@@ -17,14 +17,21 @@
 // files) and handed to core through `getAssets` (core >= 4.13.0): `public/` is
 // deleted after the plugins run, so anything written there directly would be lost.
 //
+// English only: the files are for AI assistants, which read English best, and
+// one language keeps llms.txt a single index.
+//
 // Kept synchronous on purpose: core awaits hooks since 4.3.0, but synchronous
 // is the safe default — see "The hook contract" in pages/docs/plugins.md.
-// Spec: ../nera-cli/ROADMAP-ai.md, slice 2 (L2), English only (D3).
 
-import fs from 'fs'
-import path from 'path'
-import { getConfig } from '@nera-static/plugin-utils'
+import fs from 'node:fs'
+import path from 'node:path'
+import { loadPluginConfig } from '@nera-static/plugin-utils/config'
+import { splitFrontmatter } from '@nera-static/plugin-utils/frontmatter'
+import { pageLang } from '@nera-static/plugin-utils/lang'
+import { createLogger } from '@nera-static/plugin-utils/log'
+import { resolveOrigin } from '@nera-static/plugin-utils/urls'
 
+const log = createLogger('llms-txt')
 const DEFAULT_ORIGIN = 'https://nera.js.org'
 const DEFAULT_TITLE = 'Nera'
 const DEFAULT_SUMMARY = 'Nera is a lightweight, plugin-based static site generator for Node.js.'
@@ -59,7 +66,7 @@ export function getMetaData({ app, pagesData }) {
     if (!Array.isArray(pagesData)) return pagesData
 
     // getAssets runs the same selection and reports the warnings once.
-    const selected = new Set(selectPages(pagesData, app?.lang, { warn: false }))
+    const selected = new Set(selectPages(pagesData, app, { warn: false }))
     return pagesData.map((page) => selected.has(page.meta)
         ? { ...page, meta: { ...page.meta, markdown_href: `/${markdownPath(page.meta.href)}` } }
         : page)
@@ -69,12 +76,12 @@ export function getAssets({ app, pagesData }) {
     if (!Array.isArray(pagesData)) return []
 
     const cwd = process.cwd()
-    const config = getConfig(path.resolve(cwd, 'config/llms-txt.yaml'))
-    // The site origin from config/app.yaml, unless this plugin's config overrides it.
-    const origin = String(config.origin || app?.origin || DEFAULT_ORIGIN).replace(/\/+$/, '')
+    const config = loadPluginConfig('llms-txt', { cwd, app }) || {}
+    // The site origin by the rule every Nera plugin shares (`origin` in config/app.yaml).
+    const origin = resolveOrigin({ cwd, app }) || DEFAULT_ORIGIN
     const pagesDir = path.resolve(cwd, 'pages')
 
-    const pages = selectPages(pagesData, app?.lang)
+    const pages = selectPages(pagesData, app)
     const pageFiles = pages.map((meta) => [markdownPath(meta.href), renderPage(meta, pagesDir, origin)])
     const full = pageFiles.map(([, text]) => text).join('\n\n')
     const index = renderIndex({
@@ -83,7 +90,7 @@ export function getAssets({ app, pagesData }) {
         origin,
         pages,
         pagesData,
-        defaultLang: app?.lang,
+        app,
     })
 
     const cacheDir = path.resolve(cwd, CACHE_DIR)
@@ -120,19 +127,19 @@ export function markdownPath(href) {
  * as the asset, so only pages in `pages` (the ones emitted) are ever linked —
  * the CLI page included.
  */
-export function renderIndex({ title, summary, origin, pages, pagesData, defaultLang = LANG }) {
+export function renderIndex({ title, summary, origin, pages, pagesData, app }) {
     const pageItem = (meta) => ({
         title: meta.title || meta.href,
         url: `${origin}/${markdownPath(meta.href)}`,
         description: meta.description,
     })
 
-    const plugins = catalogList(pagesData, PLUGINS_PAGE, 'plugins', 'Plugins', defaultLang).map((plugin) => ({
+    const plugins = catalogList(pagesData, PLUGINS_PAGE, 'plugins', 'Plugins', app).map((plugin) => ({
         title: plugin.package || plugin.name,
         url: plugin.url,
         description: plugin.description,
     }))
-    const themes = catalogList(pagesData, THEMES_PAGE, 'themes', 'Themes', defaultLang).map((theme) => ({
+    const themes = catalogList(pagesData, THEMES_PAGE, 'themes', 'Themes', app).map((theme) => ({
         title: theme.package || theme.name,
         url: theme.readme,
         description: [theme.audience, theme.demo && `Demo: ${origin}${theme.demo}`].filter(Boolean).join(' '),
@@ -167,20 +174,21 @@ export function renderIndex({ title, summary, origin, pages, pagesData, defaultL
  * translated fields already resolved to English), or `[]` with a warning that
  * the `<section>` section is left out of llms.txt.
  */
-function catalogList(pagesData, href, key, section, defaultLang) {
+function catalogList(pagesData, href, key, section, app) {
     const page = pagesData
         .map(({ meta }) => meta || {})
-        .find((meta) => meta.href === href && (meta.lang || defaultLang) === LANG)
+        .find((meta) => meta.href === href && pageLang(meta, app) === LANG)
     if (Array.isArray(page?.data?.[key])) return page.data[key]
 
-    console.warn(`⚠️ llms-txt: no ${key} data on ${href} (page_data: ${key}, data/${key}.yaml), the ${section} section is left out of ${INDEX_FILE}`)
+    log.warn(`no ${key} data on ${href} (page_data: ${key}, data/${key}.yaml), `
+        + `the ${section} section is left out of ${INDEX_FILE}`)
     return []
 }
 
 // `- [Title](url): description`, without the colon part when there is none.
 function renderItem({ title, url, description }) {
     if (!description) {
-        console.warn(`⚠️ llms-txt: ${url} has no description in ${INDEX_FILE}`)
+        log.warn(`${url} has no description in ${INDEX_FILE}`)
         return `- [${title}](${url})`
     }
     return `- [${title}](${url}): ${oneLine(description)}`
@@ -198,15 +206,15 @@ function oneLine(text) {
  * listing pages in UNORDERED_PAGES. `warn: false` silences that warning for a
  * second caller.
  */
-export function selectPages(pagesData, defaultLang = LANG, { warn = true } = {}) {
+export function selectPages(pagesData, app, { warn = true } = {}) {
     const pages = pagesData
         .map(({ meta }) => meta || {})
         .filter((meta) => SECTIONS.includes(meta.dirname))
-        .filter((meta) => (meta.lang || defaultLang) === LANG)
+        .filter((meta) => pageLang(meta, app) === LANG)
         .filter((meta) => {
             if (hasOrder(meta.pagination_order)) return true
             if (warn && !UNORDERED_PAGES.includes(meta.href)) {
-                console.warn(`⚠️ llms-txt: ${meta.href} has no pagination_order, left out of ${FULL_FILE}`)
+                log.warn(`${meta.href} has no pagination_order, left out of ${FULL_FILE}`)
             }
             return false
         })
@@ -227,7 +235,11 @@ function hasOrder(value) {
  */
 export function renderPage(meta, pagesDir, origin) {
     const sourceFile = path.join(pagesDir, meta.href.replace(/\.html$/, '.md'))
-    const body = absolutizeLinks(stripFrontmatter(fs.readFileSync(sourceFile, 'utf-8')), origin).trim()
+    const source = fs.readFileSync(sourceFile, 'utf-8')
+    // Core's frontmatter rule: a block that opens on the very first line and
+    // ends at the first `---` line, so a horizontal rule or a YAML code block
+    // further down the body stays intact.
+    const body = absolutizeLinks(splitFrontmatter(source)?.body ?? source, origin).trim()
 
     const [firstLine, ...rest] = body.split('\n')
     const hasHeading = /^# /.test(firstLine)
@@ -235,22 +247,6 @@ export function renderPage(meta, pagesDir, origin) {
     const content = hasHeading ? rest.join('\n').trim() : body
 
     return `${heading}\n\nSource: ${origin}${meta.href}\n\n${content}`
-}
-
-/**
- * Cuts the leading `---` … `---` frontmatter block. Only a block that opens on
- * the very first line counts, and it ends at the first `---` line after it, so
- * a horizontal rule or a YAML code block further down the body stays intact.
- * A source without frontmatter, or with an unclosed block, is returned as is.
- */
-export function stripFrontmatter(source) {
-    const lines = source.split(/\r?\n/)
-    if (lines[0] !== '---') return source
-
-    const end = lines.indexOf('---', 1)
-    if (end === -1) return source
-
-    return lines.slice(end + 1).join('\n')
 }
 
 /**

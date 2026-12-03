@@ -7,6 +7,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { srcsetUrls } from '@nera-static/plugin-utils/urls'
 import { DEMOS, DROPPED_FILES, LEGAL_LINKS, NERA_ORIGIN, demoBasePath, demoOutputDir } from './theme-demos.js'
 
 // Attributes whose value is one URL. `content` only counts when it holds a
@@ -31,7 +32,7 @@ export function pageUrls(html) {
         if (URL_ATTRIBUTES.includes(attribute)) {
             urls.push(value.trim())
         } else if (attribute === 'srcset') {
-            urls.push(...value.split(',').map((candidate) => candidate.trim().split(/\s+/)[0]))
+            urls.push(...srcsetUrls(value))
         }
     }
     return [...urls, ...cssUrls(html)].filter(Boolean)

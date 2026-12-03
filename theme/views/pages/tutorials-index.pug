@@ -19,7 +19,7 @@ block content
           li.tutorials__item
             h2.tutorials__item-title
               a.tutorials__link(href=post.href) #{ post.title }
-              if post.createdAt
-                time.tutorial__date #{ new Date(post.createdAt).toLocaleDateString(post.lang || app.lang) }
+              if post.date
+                time.tutorial__date(datetime=post.date.toISOString().slice(0, 10)) #{ post.date.toLocaleDateString(post.lang, { timeZone: 'UTC' }) }
             if post.description
               p.tutorials__item-desc #{ post.description }

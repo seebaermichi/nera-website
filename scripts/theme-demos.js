@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { walkFiles } from '@nera-static/plugin-utils/files'
 import { parseDocument } from 'yaml'
 
 export const NERA_ORIGIN = 'https://nera.js.org'
@@ -114,12 +115,6 @@ export function demoLegalAdvice(markdown) {
     return markdown.replace(PLACEHOLDER_CLAUSE, 'replace them')
 }
 
-function markdownFiles(dir) {
-    return fs.readdirSync(dir, { recursive: true })
-        .filter((file) => file.endsWith('.md'))
-        .map((file) => path.join(dir, file))
-}
-
 function rewrite(file, transform) {
     fs.writeFileSync(file, transform(fs.readFileSync(file, 'utf8')))
 }
@@ -143,7 +138,7 @@ export function applyDemoOverrides(siteDir, demo) {
     for (const page of SAMPLE_LEGAL_PAGES) {
         fs.rmSync(path.join(pagesDir, page), { force: true })
     }
-    for (const file of markdownFiles(pagesDir)) {
+    for (const file of walkFiles(pagesDir, { ext: '.md' })) {
         rewrite(file, (text) => demoLegalAdvice(demoLegalLinks(text)))
     }
 }
