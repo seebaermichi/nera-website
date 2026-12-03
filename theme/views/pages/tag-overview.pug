@@ -1,6 +1,50 @@
 extends ../layouts/layout
 
+//- The tag pages plugin-tags generates render through this layout. This site
+    writes their markup itself rather than including the plugin's
+    `tag-overview.pug`, for one reason: the heading is one phrase built from a
+    pattern with a `{tag}` slot (`tag_overview_heading` in config/app.yaml),
+    because word order differs by language ("advanced tutorials", "tutoriales
+    advanced"), and its accessible name is the whole phrase, not a bare tag.
+    No English fallback on purpose: `t()` hands back the key when a
+    translation is missing, so a missing language shows on the page instead of
+    hiding behind English. Classes, dates and the "Read more" link are the
+    plugin's.
+
 block content
-  .container
-    //- Generated tag pages (plugin-tags) render through this layout.
-    include ../vendor/plugin-tags/pages/tag-overview
+    -
+        const taggedPages = meta.taggedPages || []
+        const lang = meta.lang || app.lang
+        const headingParts = t('tag_overview_heading').split('{tag}')
+        const headingBefore = headingParts[0].trim()
+        const headingAfter = (headingParts[1] || '').trim()
+        // A page's date, not a moment: read in UTC, the zone core parses a
+        // frontmatter `date` in.
+        const pageDate = (value) => {
+            const date = new Date(value)
+            return Number.isNaN(date.getTime()) ? null : date
+        }
+
+    .container
+        section.tag-overview
+            header.tag-overview__header
+                h1.tag-overview__heading
+                    if headingBefore
+                        span.tag-overview__kind #{ headingBefore }
+                    span.tag-overview__title #{ meta.title }
+                    if headingAfter
+                        span.tag-overview__kind #{ headingAfter }
+
+            if taggedPages.length > 0
+                section.tag-overview__content
+                    each page in taggedPages
+                        article.tag-overview__item
+                            h2.tag-overview__item-title #{ page.meta.title }
+
+                            - const itemDate = page.meta.createdAt ? pageDate(page.meta.createdAt) : null
+                            if itemDate
+                                time.tag-overview__item-date(datetime=itemDate.toISOString().slice(0, 10)) #{ itemDate.toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) }
+
+                            p.tag-overview__item-description #{ page.meta.description }
+
+                            a.tag-overview__item-link(href=page.meta.href) #{ t('Read more') }

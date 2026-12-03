@@ -44,7 +44,7 @@ translations:
         search_placeholder: Search…
         search_no_results: No results
         tag_overview_heading: '{tag} tutorials'
-        tag_overview_read_more: Read more
+        Read more: Read more
         docs_heading: Documentation
         docs_nav_intro: Introduction
         docs_nav_getting_started: Getting started
@@ -87,7 +87,7 @@ translations:
         search_placeholder: Suchen…
         search_no_results: Keine Treffer
         tag_overview_heading: '{tag} Tutorials'
-        tag_overview_read_more: Weiterlesen
+        Read more: Weiterlesen
         docs_heading: Dokumentation
         docs_nav_intro: Einführung
         docs_nav_getting_started: Erste Schritte
@@ -130,7 +130,7 @@ translations:
         search_placeholder: Buscar…
         search_no_results: Sin resultados
         tag_overview_heading: 'tutoriales {tag}'
-        tag_overview_read_more: Leer más
+        Read more: Leer más
         docs_heading: Documentación
         docs_nav_intro: Introducción
         docs_nav_getting_started: Primeros pasos

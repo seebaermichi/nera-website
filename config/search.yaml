@@ -1,4 +1,4 @@
-# Client-side search index. Generates search-index.json; the client is assets/js/search.js.
+# Client-side search index. Generates search-index.json; the client is plugin-search's /_nera/search.js.
 fields:
     - title
     - description

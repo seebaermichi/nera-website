@@ -4,37 +4,25 @@
     // through it unguarded used to fail the whole build.
     const tagsConfig = app.tagsConfig || {}
     const taggedPages = meta.taggedPages || []
-    // Keyed on the slug, with the raw tag name accepted as a fallback so a
-    // config written before slugs existed keeps working for single-word tags.
-    const tagImage = tagsConfig[`tag_overview_${ meta.tagSlug }_image`] || tagsConfig[`tag_overview_${ meta.tag }_image`] || tagsConfig.tag_overview_default_image
+    const lang = meta.lang || app.lang
+    // Keyed on the slug, most specific first: a per-language key, then the
+    // language-agnostic one, then the raw tag name — accepted as a fallback so
+    // a config written before slugs existed keeps working for single-word tags.
+    // The link text goes through the site's translation helper, so a German
+    // site can say "Weiterlesen"; `t` falls back to the key itself.
+    const readMore = typeof t === 'function' ? t('Read more') : 'Read more'
+    // A page's date, not a moment: read in UTC, the zone core parses a
+    // frontmatter `date` in, so the build machine's time zone cannot shift it
+    // to the day before.
+    const pageDate = (value) => {
+        const date = new Date(value)
+        return Number.isNaN(date.getTime()) ? null : date
+    }
+    const tagImage = tagsConfig[`tag_overview_${ lang }_${ meta.tagSlug }_image`] || tagsConfig[`tag_overview_${ meta.tagSlug }_image`] || tagsConfig[`tag_overview_${ meta.tag }_image`] || tagsConfig[`tag_overview_${ lang }_default_image`] || tagsConfig.tag_overview_default_image
 
 section.tag-overview
     header.tag-overview__header
-        //- One heading, so the accessible name is the whole phrase
-        //- ("advanced tutorials") rather than a bare tag.
-        //-
-        //- The wording comes from a pattern with a {tag} slot rather than a
-        //- bare noun, because word order is not the same in every language:
-        //- English and German put the tag first, Spanish puts the noun first
-        //- ("tutoriales advanced"). Keeping the order in the translation means
-        //- a new language is a config entry, not a branch in here.
-        //-
-        //- No fallback on purpose. t() hands back the key when a translation is
-        //- missing, and that is the point: the key showing up on the page is how
-        //- you find out a language is incomplete. Substituting English here would
-        //- hide exactly the defect this heading exists to avoid — a German page
-        //- quietly rendering English.
-        -
-            const headingPattern = t('tag_overview_heading')
-            const headingParts = headingPattern.split('{tag}')
-            const headingBefore = headingParts[0].trim()
-            const headingAfter = (headingParts[1] || '').trim()
-        h1.tag-overview__heading
-            if headingBefore
-                span.tag-overview__kind #{ headingBefore }
-            span.tag-overview__title #{ meta.title }
-            if headingAfter
-                span.tag-overview__kind #{ headingAfter }
+        h1.tag-overview__title #{ meta.title }
 
         if tagImage
             img.tag-overview__image(src=`${ tagImage }` alt='')
@@ -45,13 +33,10 @@ section.tag-overview
                 article.tag-overview__item
                     h2.tag-overview__item-title #{ page.meta.title }
 
-                    if page.meta.createdAt
-                        time.tag-overview__item-date #{ new Date(page.meta.createdAt).toLocaleString(app.lang) }
+                    - const itemDate = page.meta.createdAt ? pageDate(page.meta.createdAt) : null
+                    if itemDate
+                        time.tag-overview__item-date(datetime=itemDate.toISOString().slice(0, 10)) #{ itemDate.toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) }
 
                     p.tag-overview__item-description #{ page.meta.description }
 
-                    //- Upstream hardcodes this in English. Now that overviews are
-                    //- generated per language, that showed on every German and
-                    //- Spanish tag page. Translated, and deliberately without an
-                    //- English fallback — see the note on the heading above.
-                    a.tag-overview__item-link(href=`${ page.meta.href }`) #{ t('tag_overview_read_more') }
+                    a.tag-overview__item-link(href=`${ page.meta.href }`) #{ readMore }

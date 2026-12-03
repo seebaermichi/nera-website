@@ -31,17 +31,17 @@
     "node": ">=22.12.0"
   },
   "dependencies": {
-    "@nera-static/nera": "^1.30.0",
-    "@nera-static/plugin-canonical-links": "^2.2.3",
+    "@nera-static/nera": "^1.31.0",
+    "@nera-static/plugin-canonical-links": "^2.3.0",
     "@nera-static/plugin-code-blocks": "^2.0.0",
-    "@nera-static/plugin-link-attributes": "^2.1.1",
-    "@nera-static/plugin-navigation": "^3.1.1",
-    "@nera-static/plugin-page-data": "^1.0.1",
-    "@nera-static/plugin-page-pagination": "^2.4.0",
-    "@nera-static/plugin-search": "^2.4.0",
-    "@nera-static/plugin-stacks": "^2.4.0",
-    "@nera-static/plugin-tags": "^3.4.0",
-    "@nera-static/plugin-utils": "^1.6.1"
+    "@nera-static/plugin-link-attributes": "^3.0.0",
+    "@nera-static/plugin-navigation": "^3.2.0",
+    "@nera-static/plugin-page-data": "^1.1.0",
+    "@nera-static/plugin-page-pagination": "^2.5.0",
+    "@nera-static/plugin-search": "^3.0.0",
+    "@nera-static/plugin-stacks": "^2.5.0",
+    "@nera-static/plugin-tags": "^3.5.0",
+    "@nera-static/plugin-utils": "^1.11.0"
   },
   "devDependencies": {
     "eslint": "^10.15.0",
