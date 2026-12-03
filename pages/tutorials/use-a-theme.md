@@ -8,14 +8,14 @@ keywords: nera theme, theme-business, theme-blog, theme-stack, theme-ansitz, the
 tags: themes, getting-started
 pagination_order: 14
 createdAt: 2026-11-22
-verified_on: 2026-11-28
+verified_on: 2026-12-03
 verified_with:
-    theme-business: 1.0.3
-    theme-blog: 2.1.0
-    theme-stack: 2.2.0
+    theme-business: 2.0.0
+    theme-blog: 3.0.0
+    theme-stack: 3.0.0
     theme-ansitz: 1.1.0
     theme-umwege: 1.1.1
-    nera: 1.30.0
+    nera: 1.31.0
     core: 4.20.0
 ---
 A Nera theme is an npm package: layouts, page types, partials, a stylesheet
@@ -28,9 +28,9 @@ This tutorial uses `@nera-static/theme-business`, the theme of the business
 and portfolio starters. You change a colour, add a few CSS rules, replace one
 partial, update the theme, and add a theme to a site that has none. Then a
 blog switches between the four blog themes. Every command and output below
-was run in a fresh site with theme-business 1.0.3, `@nera-static/nera` 1.29.0
-and `@nera-static/core` 4.19.1; section 9 in a blog from `--starter blog`
-with theme-blog 2.1.0, theme-stack 2.2.0, theme-ansitz 1.1.0 and
+was run in a fresh site with theme-business 2.0.0, `@nera-static/nera` 1.31.0
+and `@nera-static/core` 4.20.0; section 9 in a blog from `--starter blog`
+with theme-blog 3.0.0, theme-stack 3.0.0, theme-ansitz 1.1.0 and
 theme-umwege 1.1.1.
 
 ## 1. Start a site with a theme
@@ -51,8 +51,8 @@ cd my-site
 
 ```json
 "dependencies": {
-    "@nera-static/nera": "^1.29.0",
-    "@nera-static/theme-business": "^1.0.3"
+    "@nera-static/nera": "^1.31.0",
+    "@nera-static/theme-business": "^2.0.0"
 }
 ```
 
@@ -177,7 +177,7 @@ After `npx nera build`, the `<style>` the theme writes into every page's
     --theme-color-text: #3b2314;
     --theme-color-muted: #6e4b2e;
     --theme-color-accent: #1c5f74;
-    --theme-color-accent-text: #ffffff;
+    --theme-color-accent-text: #fff;
     --theme-color-border: #dcc6a3;
     --theme-color-focus: #a1400f;
     …
@@ -323,7 +323,7 @@ npm ls @nera-static/theme-business
 
 ```text
 my-site@1.0.0 …/my-site
-└── @nera-static/theme-business@1.0.3
+└── @nera-static/theme-business@2.0.0
 ```
 
 An update replaces the files in `node_modules/`, never the ones in your
@@ -342,7 +342,7 @@ diff node_modules/@nera-static/theme-business/views/partials/page-header.pug the
 
 ```text
 1,2c1,2
-< //- The page header of every page type but home (§S3.1 "Header"): the page's
+< //- The page header of every page type but home: the page's
 < //- one <h1> and its lead.
 ---
 > //- Overrides the theme's partials/page-header.pug: adds a kicker line
@@ -421,7 +421,7 @@ cd my-blog
 ```
 
 With `--yes`, `--starter blog` takes the plain blog without asking: the site
-depends on `@nera-static/theme-blog` `^2.1.0`, and `config/app.yaml` says
+depends on `@nera-static/theme-blog` `^3.0.0`, and `config/app.yaml` says
 `theme: blog`.
 
 What the four themes share:

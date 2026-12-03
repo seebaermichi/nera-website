@@ -21,9 +21,9 @@ Starter business und portfolio. Du änderst eine Farbe, fügst ein paar
 CSS-Regeln hinzu, ersetzt ein Partial, aktualisierst das Theme und fügst
 einer Website ohne Theme eines hinzu. Danach wechselt ein Blog zwischen den
 vier Blog-Themes. Jeder Befehl und jede Ausgabe unten stammt aus einer
-frischen Website mit theme-business 1.0.3, `@nera-static/nera` 1.29.0 und
-`@nera-static/core` 4.19.1; Abschnitt 9 aus einem Blog von `--starter blog`
-mit theme-blog 2.1.0, theme-stack 2.2.0, theme-ansitz 1.1.0 und
+frischen Website mit theme-business 2.0.0, `@nera-static/nera` 1.31.0 und
+`@nera-static/core` 4.20.0; Abschnitt 9 aus einem Blog von `--starter blog`
+mit theme-blog 3.0.0, theme-stack 3.0.0, theme-ansitz 1.1.0 und
 theme-umwege 1.1.1.
 
 ## 1. Eine Website mit Theme anlegen
@@ -44,8 +44,8 @@ cd my-site
 
 ```json
 "dependencies": {
-    "@nera-static/nera": "^1.29.0",
-    "@nera-static/theme-business": "^1.0.3"
+    "@nera-static/nera": "^1.31.0",
+    "@nera-static/theme-business": "^2.0.0"
 }
 ```
 
@@ -174,7 +174,7 @@ angefasst hast:
     --theme-color-text: #3b2314;
     --theme-color-muted: #6e4b2e;
     --theme-color-accent: #1c5f74;
-    --theme-color-accent-text: #ffffff;
+    --theme-color-accent-text: #fff;
     --theme-color-border: #dcc6a3;
     --theme-color-focus: #a1400f;
     …
@@ -324,7 +324,7 @@ npm ls @nera-static/theme-business
 
 ```text
 my-site@1.0.0 …/my-site
-└── @nera-static/theme-business@1.0.3
+└── @nera-static/theme-business@2.0.0
 ```
 
 Ein Update ersetzt die Dateien in `node_modules/`, nie die in deinem
@@ -344,7 +344,7 @@ diff node_modules/@nera-static/theme-business/views/partials/page-header.pug the
 
 ```text
 1,2c1,2
-< //- The page header of every page type but home (§S3.1 "Header"): the page's
+< //- The page header of every page type but home: the page's
 < //- one <h1> and its lead.
 ---
 > //- Overrides the theme's partials/page-header.pug: adds a kicker line
@@ -425,7 +425,7 @@ cd my-blog
 ```
 
 Mit `--yes` nimmt `--starter blog` den schlichten Blog, ohne zu fragen: Die
-Website hängt von `@nera-static/theme-blog` `^2.1.0` ab, und in
+Website hängt von `@nera-static/theme-blog` `^3.0.0` ab, und in
 `config/app.yaml` steht `theme: blog`.
 
 Was die vier Themes teilen:
