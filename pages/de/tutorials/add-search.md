@@ -19,20 +19,21 @@ npx nera add search
 ```
 
 `nera add` installiert das Paket, kopiert seine Standardkonfiguration
-`config/search.yaml` in deine Website und veröffentlicht die Dateien des
-Plugins: das Suchfeld nach `theme/views/vendor/plugin-search/` und den Client
-nach `theme/assets/js/search.js`.
+`config/search.yaml` in deine Website und veröffentlicht das Suchfeld nach
+`theme/views/vendor/plugin-search/`. Das Client-Skript wird nicht in deine
+Website kopiert: Jeder Build schreibt das Skript des installierten Plugins nach
+`public/_nera/search.js`, wo das Template es lädt, also erreicht es ein
+Plugin-Update mit einem einfachen `npm update`.
 
-Beide Kopien gehören ab dann dir. Ein erneutes `npx nera add search` oder der
-plugin-eigene Befehl `npx nera-search` überspringt das Template, sobald der
-Ordner `vendor/plugin-search/` existiert, und den Client,
-sobald `search.js` existiert — es verwirft also nie deine Änderungen, bringt aber
-auch eine Template-Änderung aus einem neuen Release nicht von selbst auf deine
-Website. Zum Auffrischen nach einem Update führst du `npx nera-search --force`
-aus, aber nur, wenn du die Kopien nie bearbeitet hast: Es überschreibt beide.
-Hast du sie angepasst, vergleiche sie mit dem Paket und übernimm die Änderungen
-von Hand (der Abschnitt *Template Publishing* in der README des Plugins
-erklärt, wie).
+Das Template gehört ab dann dir. Ein erneutes `npx nera add search` oder der
+plugin-eigene Befehl `npx nera-search` überspringt es, sobald der Ordner
+`vendor/plugin-search/` existiert — es verwirft also nie deine Änderungen, bringt
+aber auch eine Template-Änderung aus einem neuen Release nicht von selbst auf
+deine Website. Zum Auffrischen nach einem Update führst du
+`npx nera-search --force` aus, aber nur, wenn du die Kopie nie bearbeitet hast:
+Es überschreibt sie. Hast du sie angepasst, vergleiche sie mit dem Paket und
+übernimm die Änderungen von Hand (der Abschnitt *Template Publishing* in der
+README des Plugins erklärt, wie).
 
 ## 2. Konfigurieren
 
@@ -56,7 +57,7 @@ include_script: true
 `show_title` und `group_by_lang` kommen in den Schritten 3 und 4 dran.
 `include_script` spielt nur eine Rolle, wenn deine Website oder dein Theme den
 Client selbst lädt, etwa über den Seam `scripts-extra` eines Themes: Setze
-es auf `false`, dann lässt das Template sein `script`-Tag für `/js/search.js` weg,
+es auf `false`, dann lässt das Template sein `script`-Tag für `/_nera/search.js` weg,
 und die Seite lädt das Skript nicht zweimal.
 
 `fields` ersetzt die Standardliste, statt sie zu erweitern — behalte also
@@ -85,9 +86,9 @@ Das Suchfeld ist Pug und gehört deshalb in eine View, nicht ins Markdown. Lege
 extends ../layouts/layout
 
 block content
-  main
-    article!= content
-    include /vendor/plugin-search/search.pug
+    main
+        article!= content
+        include /vendor/plugin-search/search.pug
 ```
 
 Der führende Schrägstrich löst das Include ab `theme/views/` auf. Dann verweist
@@ -168,7 +169,7 @@ Seiten ohne `meta.lang` fallen in die Standardsprache — `lang` in
 
 Jede Seite trägt dann `meta.searchIndexPath`, den Index ihrer eigenen Sprache.
 Das veröffentlichte `search.pug` gibt ihn als `data-search-index` an den Client
-weiter, und `search.js` lädt genau diese URL — dein eigenes Markup bleibt
+weiter, und `/_nera/search.js` lädt genau diese URL — dein eigenes Markup bleibt
 unberührt. Ein Detail dabei: `app.searchIndexPath` existiert weiterhin, zeigt bei
 aktiver Gruppierung aber auf den Index der *Standardsprache*. Baust du das
 Attribut daraus, durchsucht eine deutsche Seite den englischen Index.

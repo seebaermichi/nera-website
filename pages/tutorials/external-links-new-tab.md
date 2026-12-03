@@ -8,10 +8,10 @@ keywords: nera external links, plugin-link-attributes, target blank, noopener
 tags: plugins, links
 pagination_order: 6
 createdAt: 2026-07-16
-verified_on: 2026-11-28
+verified_on: 2026-12-03
 verified_with:
-    nera: 1.30.0
-    plugin-link-attributes: 2.1.1
+    nera: 1.31.0
+    plugin-link-attributes: 3.0.0
     core: 4.20.0
 ---
 `@nera-static/plugin-link-attributes` post-processes your rendered HTML and adds
@@ -40,8 +40,9 @@ attributes:
 ```
 
 These defaults are what this tutorial wants, so you can keep the file as it is.
-Running `nera add` again keeps your edits; to get the defaults back, the plugin's
-own command `npx nera-link-attributes --force` replaces the file with a fresh copy.
+Running `nera add` again keeps your edits; to get the defaults back, copy the
+plugin's file over yours:
+`cp node_modules/@nera-static/plugin-link-attributes/config/link-attributes.yaml config/`.
 
 Without any `attributes` the plugin leaves your pages unchanged — no file, no new
 tabs.

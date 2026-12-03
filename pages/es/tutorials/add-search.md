@@ -19,19 +19,19 @@ npx nera add search
 ```
 
 `nera add` instala el paquete, copia su `config/search.yaml` predeterminado a
-tu sitio y publica los archivos del plugin: la caja de búsqueda en
-`theme/views/vendor/plugin-search/` y el cliente en `theme/assets/js/search.js`.
+tu sitio y publica la caja de búsqueda en `theme/views/vendor/plugin-search/`.
+El script del cliente no se copia a tu sitio: cada build escribe el script del
+plugin instalado en `public/_nera/search.js`, donde lo carga la plantilla, así
+que una actualización del plugin le llega con un simple `npm update`.
 
-A partir de ahí, ambas copias son tuyas. Si vuelves a ejecutar
-`npx nera add search`, o el comando propio del plugin `npx nera-search`, omite
-la plantilla cuando existe la carpeta `vendor/plugin-search/` y el cliente
-cuando existe `search.js`, así que nunca descarta tus ediciones — pero tampoco
-lleva por sí solo a tu sitio un cambio de plantilla de una versión nueva. Para
-actualizarlas tras subir de versión, ejecuta `npx nera-search --force`, pero solo
-si nunca editaste las copias: sobrescribe las dos. Si las editaste, compáralas
-con el paquete y combina los cambios a mano (la sección *Template Publishing* del
-README del plugin
-explica cómo).
+A partir de ahí, la plantilla es tuya. Si vuelves a ejecutar
+`npx nera add search`, o el comando propio del plugin `npx nera-search`, la
+omite cuando existe la carpeta `vendor/plugin-search/`, así que nunca descarta
+tus ediciones — pero tampoco lleva por sí solo a tu sitio un cambio de plantilla
+de una versión nueva. Para actualizarla tras subir de versión, ejecuta
+`npx nera-search --force`, pero solo si nunca editaste la copia: la sobrescribe.
+Si la editaste, compárala con el paquete y combina los cambios a mano (la
+sección *Template Publishing* del README del plugin explica cómo).
 
 ## 2. Configura
 
@@ -55,7 +55,7 @@ include_script: true
 `show_title` y `group_by_lang` aparecen en los pasos 3 y 4. `include_script`
 solo importa si tu sitio o tu tema carga el cliente por su cuenta, por ejemplo
 a través del seam `scripts-extra` de un tema: ponlo en `false` y la
-plantilla omite su etiqueta `script` para `/js/search.js`, así la página no carga el
+plantilla omite su etiqueta `script` para `/_nera/search.js`, así la página no carga el
 script dos veces.
 
 `fields` sustituye la lista por defecto en lugar de ampliarla, así que conserva
@@ -85,9 +85,9 @@ La caja de búsqueda es Pug, así que va en una vista, no en el Markdown. Crea
 extends ../layouts/layout
 
 block content
-  main
-    article!= content
-    include /vendor/plugin-search/search.pug
+    main
+        article!= content
+        include /vendor/plugin-search/search.pug
 ```
 
 La barra inicial resuelve el include desde `theme/views/`. Después apunta una
@@ -166,7 +166,7 @@ Las páginas sin `meta.lang` caen en el idioma por defecto — `lang` en
 
 Cada página lleva entonces `meta.searchIndexPath`, el índice de su propio idioma.
 La plantilla `search.pug` publicada se lo pasa al cliente como
-`data-search-index` y `search.js` pide esa URL, de modo que tu propio marcado no
+`data-search-index` y `/_nera/search.js` pide esa URL, de modo que tu propio marcado no
 necesita cambios. Un detalle: `app.searchIndexPath` sigue existiendo, pero con la
 agrupación activa apunta al índice del idioma *por defecto*, así que construir el
 atributo a partir de él haría que una página en alemán buscara en inglés.

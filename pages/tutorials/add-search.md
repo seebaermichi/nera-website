@@ -8,10 +8,10 @@ keywords: nera search, static site search, client-side search
 tags: plugins, search
 pagination_order: 4
 createdAt: 2026-07-18
-verified_on: 2026-11-27
+verified_on: 2026-12-03
 verified_with:
-    nera: 1.30.0
-    plugin-search: 2.4.0
+    nera: 1.31.0
+    plugin-search: 3.0.0
 ---
 `@nera-static/plugin-search` builds a JSON index at render time and ships a small
 client script — no server required.
@@ -23,17 +23,18 @@ npx nera add search
 ```
 
 `nera add` installs the package, copies its default `config/search.yaml` into
-your site and publishes the plugin's files: the search box into
-`theme/views/vendor/plugin-search/` and the client into
-`theme/assets/js/search.js`.
+your site and publishes the search box into
+`theme/views/vendor/plugin-search/`. The client script is not copied into your
+site: every build writes the installed plugin's script to
+`public/_nera/search.js`, where the template loads it, so a plugin update
+reaches it with a plain `npm update`.
 
-Both copies are yours from then on. Running `npx nera add search` again, or
-the plugin's own `npx nera-search`, skips the template if the
-`vendor/plugin-search/` folder exists and the client if `search.js` exists, so
-it never discards your edits — and a template change in a
+The template is yours from then on. Running `npx nera add search` again, or
+the plugin's own `npx nera-search`, skips it if the `vendor/plugin-search/`
+folder exists, so it never discards your edits — and a template change in a
 new release never reaches your site on its own. To refresh after an upgrade, run
-`npx nera-search --force`, but only if you never edited the copies: it overwrites
-both. If you did, diff them against the package and merge the changes by hand
+`npx nera-search --force`, but only if you never edited the copy: it overwrites
+it. If you did, diff it against the package and merge the changes by hand
 (the plugin README's *Template Publishing* section explains how).
 
 ## 2. Configure
@@ -57,7 +58,7 @@ include_script: true
 `show_title` and `group_by_lang` come up in steps 3 and 4. `include_script`
 matters only if your site or theme loads the client itself, for example through
 a theme's `scripts-extra` seam: set it to `false` and the template leaves out
-its `script` tag for `/js/search.js`, so the page does not load the script twice.
+its `script` tag for `/_nera/search.js`, so the page does not load the script twice.
 
 `fields` replaces the default list rather than extending it, so keep `content`
 (the page body) and `href` (the result link). Any other frontmatter key works if
@@ -84,9 +85,9 @@ The search box is Pug, so it belongs in a view, not in the Markdown. Create
 extends ../layouts/layout
 
 block content
-  main
-    article!= content
-    include /vendor/plugin-search/search.pug
+    main
+        article!= content
+        include /vendor/plugin-search/search.pug
 ```
 
 The leading slash resolves the include from `theme/views/`. Then point a page at
@@ -163,7 +164,7 @@ Pages without a `meta.lang` fall into the default language — `lang` in
 
 Every page then carries `meta.searchIndexPath`, the index for its own language.
 The published `search.pug` passes it to the client as `data-search-index` and
-`search.js` fetches that URL, so your own markup needs no change. Watch one
+`/_nera/search.js` fetches that URL, so your own markup needs no change. Watch one
 detail — `app.searchIndexPath` still exists, but with grouping on it points at
 the *default* language's index, so building the attribute from it would search
 English from a German page. `app.searchIndexPaths` has every language keyed by

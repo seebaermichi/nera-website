@@ -37,8 +37,8 @@ attributes:
 
 Diese Standardwerte sind genau das, was dieses Tutorial will — du kannst die Datei
 also lassen, wie sie ist. Ein erneuter Aufruf von `nera add` behält deine Änderungen;
-um die Standardwerte zurückzubekommen, ersetzt der Befehl des Plugins,
-`npx nera-link-attributes --force`, die Datei durch eine frische Kopie.
+um die Standardwerte zurückzubekommen, kopierst du die Datei des Plugins über deine:
+`cp node_modules/@nera-static/plugin-link-attributes/config/link-attributes.yaml config/`.
 
 Ohne `attributes` lässt das Plugin deine Seiten unverändert — keine Datei, keine neuen Tabs.
 

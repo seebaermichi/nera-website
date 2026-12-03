@@ -36,8 +36,8 @@ attributes:
 
 Estos valores por defecto son justo lo que quiere este tutorial, así que puedes
 dejar el archivo tal cual. Volver a ejecutar `nera add` conserva tus cambios; para
-recuperar los valores por defecto, el comando del propio plugin,
-`npx nera-link-attributes --force`, reemplaza el archivo por una copia nueva.
+recuperar los valores por defecto, copia el archivo del plugin sobre el tuyo:
+`cp node_modules/@nera-static/plugin-link-attributes/config/link-attributes.yaml config/`.
 
 Sin ningún atributo en `attributes`, el plugin deja tus páginas sin cambios — sin archivo,
 no hay pestañas nuevas.
