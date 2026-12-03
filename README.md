@@ -48,7 +48,10 @@ loads them into `meta.data` for the pages that name them in `page_data:`, and
 - `plugins/table-scroll` — a **local** plugin that wraps Markdown tables in a
   `.table-scroll` box
 
-Published plugin templates live under `theme/views/vendor/` and are safe to edit.
+Published plugin templates live under `theme/views/vendor/`, as byte copies of
+the installed plugins' `views/` (the weekly style check compares them). After a
+plugin update, copy them again; a change of this site's own goes into its own
+view instead (`theme/views/pages/tag-overview.pug` is one).
 
 ## Develop
 
@@ -57,10 +60,11 @@ npm install
 npm run dev        # build + live-reload preview on http://localhost:3000
 npm run build      # one-off production build into public/
 npm run validate   # check layouts, includes and YAML
-npm test           # tests of the local plugins
+npm run lint       # nera-stan: code, CSS, Pug and structure
+npm test           # vitest: the local plugins and the theme demo scripts
 ```
 
-CI runs `npm run lint`, `npm test`, `npm run validate` and
+CI runs `npm run lint`, `npx vitest run`, `npm run validate` and
 `npm run build -- --check`. A push to `main` deploys the site to GitHub Pages.
 
 ## Theme demos

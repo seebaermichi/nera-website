@@ -5,11 +5,13 @@ const TABLE = '<table>\n<thead>\n<tr>\n<th>Plugin</th>\n</tr>\n</thead>\n<tbody>
 
 describe('table-scroll', () => {
     it('a Markdown table is wrapped in a .table-scroll box', () => {
-        expect(wrapTables(`<p>Before</p>\n${TABLE}\n<p>After</p>`)).toBe(`<p>Before</p>\n<div class="table-scroll">${TABLE}</div>\n<p>After</p>`)
+        expect(wrapTables(`<p>Before</p>\n${TABLE}\n<p>After</p>`))
+            .toBe(`<p>Before</p>\n<div class="table-scroll">${TABLE}</div>\n<p>After</p>`)
     })
 
     it('every table on a page gets its own box', () => {
-        expect(wrapTables(`${TABLE}\n${TABLE}`)).toBe(`<div class="table-scroll">${TABLE}</div>\n<div class="table-scroll">${TABLE}</div>`)
+        expect(wrapTables(`${TABLE}\n${TABLE}`))
+            .toBe(`<div class="table-scroll">${TABLE}</div>\n<div class="table-scroll">${TABLE}</div>`)
     })
 
     it('a table with attributes and an escaped table in code are left alone', () => {

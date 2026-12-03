@@ -1,25 +1,25 @@
 extends ../layouts/layout
 
 block content
-  section.tutorials.container
-    header.tutorials__header
-      h1.tutorials__title #{ meta.title }
-      p.tutorials__intro !{ content }
+    section.tutorials.container
+        header.tutorials__header
+            h1.tutorials__title #{ meta.title }
+            p.tutorials__intro !{ content }
 
-    //- Browse-by-topic tag cloud (plugin-tags, app.tagCloud)
-    if app.tagCloud
-      include ../vendor/plugin-tags/partials/tag-cloud
+        //- Browse-by-topic tag cloud (plugin-tags, app.tagCloud)
+        if app.tagCloud
+            include ../vendor/plugin-tags/partials/tag-cloud
 
-    //- Tutorials in the current language, newest first. `app.tutorials` is
-    //- built in plugins/tutorials-list (curLang comes from layout.pug).
-    - const posts = (app.tutorials || []).filter(post => post.lang === curLang)
-    if posts.length
-      ul.tutorials__list
-        each post in posts
-          li.tutorials__item
-            h2.tutorials__item-title
-              a.tutorials__link(href=post.href) #{ post.title }
-              if post.date
-                time.tutorial__date(datetime=post.date.toISOString().slice(0, 10)) #{ post.date.toLocaleDateString(post.lang, { timeZone: 'UTC' }) }
-            if post.description
-              p.tutorials__item-desc #{ post.description }
+        //- Tutorials in the current language, newest first. `app.tutorials` is
+        //- built in plugins/tutorials-list (curLang comes from layout.pug).
+        - const posts = (app.tutorials || []).filter(post => post.lang === curLang)
+        if posts.length
+            ul.tutorials__list
+                each post in posts
+                    li.tutorials__item
+                        h2.tutorials__item-title
+                            a.tutorials__link(href=post.href) #{ post.title }
+                            if post.date
+                                time.tutorial__date(datetime=post.date.toISOString().slice(0, 10)) #{ post.date.toLocaleDateString(post.lang, { timeZone: 'UTC' }) }
+                        if post.description
+                            p.tutorials__item-desc #{ post.description }

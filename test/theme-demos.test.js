@@ -127,7 +127,9 @@ describe('theme-demos', () => {
         expect(source).toMatch(/are placeholders\./)
         const result = demoLegalAdvice(demoLegalLinks(source))
         expect(result).not.toMatch(/placeholder/i)
-        expect(result).toMatch(/^3\. \*\*The legal pages:\*\* replace them with your\n {3}own texts before you publish\.$/m)
+        expect(result).toMatch(
+            /^3\. \*\*The legal pages:\*\* replace them with your\n {3}own texts before you publish\.$/m,
+        )
         expect(demoLegalAdvice(result)).toBe(result)
         // only that clause changes: the rest of the home is the starter's
         expect(result.replace(/^3\..*\n.*\n/m, '')).toBe(demoLegalLinks(source).replace(/^3\..*\n.*\n.*\n/m, ''))

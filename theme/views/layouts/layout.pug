@@ -10,46 +10,46 @@
 - const hiddenLangs = ['es']
 <!DOCTYPE html>
 html(lang=curLang)
-  head
-    meta(charset="UTF-8")
-    meta(name="viewport", content="width=device-width, initial-scale=1.0")
-    title #{ meta.title } | #{ app.name }
-    meta(name="description", content=`${ meta.description || t('app_description') }`)
-    meta(name="keywords", content=`${ meta.keywords || t('app_keywords') }`)
-    meta(name="generator" content=`nera - ${ process.env.npm_package_version }`)
-    meta(name="robots" content=(hiddenLangs.includes(curLang) ? 'noindex,follow' : (meta.robots || app.robots)))
-    // Canonical + alternate language links (plugin-canonical-links)
-    include /vendor/plugin-canonical-links/index
-    //- The page as plain Markdown for AI assistants, set by plugins/llms-txt
-    //- on the English docs and tutorials only.
-    if meta.markdown_href
-      link(rel="alternate", type="text/markdown", href=meta.markdown_href)
+    head
+        meta(charset='UTF-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1.0')
+        title #{ meta.title } | #{ app.name }
+        meta(name='description', content=`${ meta.description || t('app_description') }`)
+        meta(name='keywords', content=`${ meta.keywords || t('app_keywords') }`)
+        meta(name='generator' content=`nera - ${ process.env.npm_package_version }`)
+        meta(name='robots' content=(hiddenLangs.includes(curLang) ? 'noindex,follow' : (meta.robots || app.robots)))
+        // Canonical + alternate language links (plugin-canonical-links)
+        include /vendor/plugin-canonical-links/index
+        //- The page as plain Markdown for AI assistants, set by plugins/llms-txt
+        //- on the English docs and tutorials only.
+        if meta.markdown_href
+            link(rel='alternate', type='text/markdown', href=meta.markdown_href)
 
-    //- Brand favicon / app icons. SVG first for modern browsers (it carries its
-    //- own light/dark swap), PNG fallbacks, .ico for legacy, apple-touch for
-    //- the iOS home screen. Served from the site root via assets/.
-    link(rel="icon", href="/favicon.ico", sizes="32x32")
-    link(rel="icon", type="image/svg+xml", href="/favicon.svg")
-    link(rel="icon", type="image/png", sizes="32x32", href="/favicon-32.png")
-    link(rel="icon", type="image/png", sizes="16x16", href="/favicon-16.png")
-    link(rel="apple-touch-icon", href="/apple-touch-icon.png")
-    link(rel="manifest", href="/site.webmanifest")
-    meta(name="theme-color", content="#b45309")
+        //- Brand favicon / app icons. SVG first for modern browsers (it carries its
+        //- own light/dark swap), PNG fallbacks, .ico for legacy, apple-touch for
+        //- the iOS home screen. Served from the site root via assets/.
+        link(rel='icon', href='/favicon.ico', sizes='32x32')
+        link(rel='icon', type='image/svg+xml', href='/favicon.svg')
+        link(rel='icon', type='image/png', sizes='32x32', href='/favicon-32.png')
+        link(rel='icon', type='image/png', sizes='16x16', href='/favicon-16.png')
+        link(rel='apple-touch-icon', href='/apple-touch-icon.png')
+        link(rel='manifest', href='/site.webmanifest')
+        meta(name='theme-color', content='#b45309')
 
-    //- Code-block card + copy button (@nera-static/plugin-code-blocks, copied to
-    //- public/_nera/ by its getAssets hook). Before main.css, whose .nera-code
-    //- rules map the card onto the site's tokens.
-    link(rel="stylesheet", href="/_nera/code-blocks.css")
-    link(rel="stylesheet", href="/css/main.css")
-    script(src="/_nera/code-blocks.js", defer)
+        //- Code-block card + copy button (@nera-static/plugin-code-blocks, copied to
+        //- public/_nera/ by its getAssets hook). Before main.css, whose .nera-code
+        //- rules map the card onto the site's tokens.
+        link(rel='stylesheet', href='/_nera/code-blocks.css')
+        link(rel='stylesheet', href='/css/main.css')
+        script(src='/_nera/code-blocks.js', defer)
 
-  body
-    //- First focusable element, so keyboard users can jump past the header
-    //- (WCAG 2.4.1, `a11y-skip-link` in `nera build --check`).
-    a.skip-link(href="#main") #{ t('skip_link') }
-    include ../partials/site-header
+    body
+        //- First focusable element, so keyboard users can jump past the header
+        //- (WCAG 2.4.1, `a11y-skip-link` in `nera build --check`).
+        a.skip-link(href='#main') #{ t('skip_link') }
+        include ../partials/site-header
 
-    main#main.site-main(tabindex="-1")
-      block content
+        main#main.site-main(tabindex='-1')
+            block content
 
-    include ../partials/site-footer
+        include ../partials/site-footer

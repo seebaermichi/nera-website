@@ -4,37 +4,37 @@ include ../vendor/plugin-navigation/partials/link-list-navigation
 - const footerNav = app.nav['footer' + (curLang === 'en' ? '' : '_' + curLang)]
 
 footer.site-footer
-  .container
-    .site-footer__inner
-      .site-footer__brand
-        span.site-footer__name
-          svg.site-footer__logo(viewBox="0 0 32 32", width="18", height="18", aria-hidden="true", focusable="false")
-            rect(x="7", y="4", width="8", height="12", fill="currentColor")
-            rect(x="15", y="16", width="10", height="12", fill="currentColor")
-          | #{ app.name }
-        p.site-footer__tagline #{ t('tagline') }
+    .container
+        .site-footer__inner
+            .site-footer__brand
+                span.site-footer__name
+                    svg.site-footer__logo(viewBox='0 0 32 32', width='18', height='18', aria-hidden='true', focusable='false')
+                        rect(x='7', y='4', width='8', height='12', fill='currentColor')
+                        rect(x='15', y='16', width='10', height='12', fill='currentColor')
+                    | #{ app.name }
+                p.site-footer__tagline #{ t('tagline') }
 
-      .site-footer__nav
-        if footerNav
-          nav.nav--footer(aria-label=t('footer_col_site'))
-            p.site-footer__nav-heading #{ t('footer_col_site') }
-            +linkListNav(footerNav.elements, '', langPrefix || '/')
-        nav.nav--footer(aria-label=t('footer_col_project'))
-          p.site-footer__nav-heading #{ t('footer_col_project') }
-          ul.nav.nav--list
-            li.nav__item
-              a.nav__link(href=app.repo_url, target="_blank", rel="noopener noreferrer") GitHub
-            li.nav__item
-              a.nav__link(href=app.npm_org_url, target="_blank", rel="noopener noreferrer") npm
+            .site-footer__nav
+                if footerNav
+                    nav.nav--footer(aria-label=t('footer_col_site'))
+                        p.site-footer__nav-heading #{ t('footer_col_site') }
+                        +linkListNav(footerNav.elements, '', langPrefix || '/')
+                nav.nav--footer(aria-label=t('footer_col_project'))
+                    p.site-footer__nav-heading #{ t('footer_col_project') }
+                    ul.nav.nav--list
+                        li.nav__item
+                            a.nav__link(href=app.repo_url, target='_blank', rel='noopener noreferrer') GitHub
+                        li.nav__item
+                            a.nav__link(href=app.npm_org_url, target='_blank', rel='noopener noreferrer') npm
 
-    .site-footer__meta
-      //- Legal links belong on every page, not just one: an Impressum has to be
-      //- reachable directly from wherever a visitor happens to be.
-      nav.site-footer__legal(aria-label=t('footer_legal_label'))
-        a(href=`${ langPrefix }/legal-notice.html`) #{ t('footer_legal_notice') }
-        a(href=`${ langPrefix }/privacy.html`) #{ t('footer_privacy') }
-        span MIT
-      span
-        | #{ t('footer_built_with') } ·
-        |
-        a(href=app.site_repo_url, target="_blank", rel="noopener noreferrer") #{ t('footer_source') }
+        .site-footer__meta
+            //- Legal links belong on every page, not just one: an Impressum has to be
+            //- reachable directly from wherever a visitor happens to be.
+            nav.site-footer__legal(aria-label=t('footer_legal_label'))
+                a(href=`${ langPrefix }/legal-notice.html`) #{ t('footer_legal_notice') }
+                a(href=`${ langPrefix }/privacy.html`) #{ t('footer_privacy') }
+                span MIT
+            span
+                | #{ t('footer_built_with') } ·
+                |
+                a(href=app.site_repo_url, target='_blank', rel='noopener noreferrer') #{ t('footer_source') }

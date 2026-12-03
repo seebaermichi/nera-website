@@ -107,7 +107,9 @@ describe('llms-txt', () => {
         expect(pageAssets.map(({ to }) => to)).toEqual(['docs/index.md', 'docs/cli.md', 'tutorials/blog.md'])
         const sections = pageAssets.map(({ from }) => fs.readFileSync(from, 'utf-8').replace(/\n$/, ''))
         expect(`${sections.join('\n\n')}\n`).toBe(text)
-        expect(sections[0]).toBe(`# Intro\n\nSource: ${ORIGIN}/docs/index.html\n\nDocs one, see [CLI](${ORIGIN}/docs/cli.html).`)
+        expect(sections[0]).toBe(
+            `# Intro\n\nSource: ${ORIGIN}/docs/index.html\n\nDocs one, see [CLI](${ORIGIN}/docs/cli.html).`,
+        )
         expect(!sections[1].includes('layout:'), sections[1]).toBeTruthy()
     })
 
@@ -154,7 +156,10 @@ describe('llms-txt', () => {
 
         const { text } = build([meta('/tutorials/blog.html', { title: 'Build a blog', pagination_order: 1 })])
 
-        expect(text).toBe(`# Build a blog\n\nSource: ${ORIGIN}/tutorials/blog.html\n\nBody with a [link](${ORIGIN}/docs/index.html).\n`)
+        expect(text).toBe(
+            `# Build a blog\n\nSource: ${ORIGIN}/tutorials/blog.html\n\n`
+            + `Body with a [link](${ORIGIN}/docs/index.html).\n`,
+        )
     })
 
     it('frontmatter never reaches llms-full.txt, a body --- does', () => {
@@ -289,7 +294,8 @@ describe('llms-txt', () => {
             '- [@nera-static/nera on npm](https://www.npmjs.com/package/@nera-static/nera): The one package a site depends on: the `nera` CLI with `new`, `build`, `dev`, `serve`, `validate`, `check` and `update`.',
         ])
         expect(section(index, 'Optional')).toEqual([
-            `- [llms-full.txt](${ORIGIN}/llms-full.txt): Every English docs page, style guide page and tutorial above as one Markdown file, in reading order.`,
+            `- [llms-full.txt](${ORIGIN}/llms-full.txt): Every English docs page, style guide page and tutorial `
+            + 'above as one Markdown file, in reading order.',
         ])
         expect(warnings()).toEqual([])
     })
@@ -311,7 +317,7 @@ describe('llms-txt', () => {
             '- [@nera-static/nera on npm](https://www.npmjs.com/package/@nera-static/nera): The one package a site depends on: the `nera` CLI with `new`, `build`, `dev`, `serve`, `validate`, `check` and `update`.',
         ])
         expect(section(index, 'Docs')).toBe(null)
-        expect(warnings().some((message) => /no plugins data on \/plugins\/index\.html/.test(message)), warnings()).toBeTruthy()
+        expect(warnings()).toContainEqual(expect.stringMatching(/no plugins data on \/plugins\/index\.html/))
         expect(warnings().includes('⚠️ llms-txt: no themes data on /themes/index.html (page_data: themes, data/themes.yaml), the Themes section is left out of llms.txt'), warnings()).toBeTruthy()
     })
 

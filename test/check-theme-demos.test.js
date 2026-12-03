@@ -36,7 +36,8 @@ const GOOD = `<!doctype html><html lang="en"><head>
 <a href="https://github.com/seebaermichi">GitHub</a>
 <a href="#top">Top</a>
 <div data-search-index="/themes/blog/stack/search-index.json"></div>
-<img src="/themes/blog/stack/img/a-800.webp" srcset="/themes/blog/stack/img/a-400.webp 400w, /themes/blog/stack/img/a-800.webp 800w">
+<img src="/themes/blog/stack/img/a-800.webp" srcset="/themes/blog/stack/img/a-400.webp 400w,
+    /themes/blog/stack/img/a-800.webp 800w">
 ${FOOTER}
 </body></html>`
 

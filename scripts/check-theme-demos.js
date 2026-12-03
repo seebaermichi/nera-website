@@ -130,7 +130,8 @@ export function checkDemos(publicDir) {
         }
         for (const file of DROPPED_FILES) {
             if (fs.existsSync(path.join(dir, file))) {
-                problems.push(`${path.relative(publicDir, path.join(dir, file))}: a demo must not ship it (noindex pages, not the domain root)`)
+                const where = path.relative(publicDir, path.join(dir, file))
+                problems.push(`${where}: a demo must not ship it (noindex pages, not the domain root)`)
             }
         }
         for (const file of filesUnder(dir)) {

@@ -109,7 +109,11 @@ export function demoLegalLinks(markdown) {
 
 // starter-blog's home calls its legal pages placeholders; in the demo they
 // are nera.js.org's real ones, so that clause goes and the advice stays.
-const PLACEHOLDER_CLAUSE = /the \[imprint\]\([^)]*\) and the\s+\[privacy policy\]\([^)]*\) are placeholders\.\s+Replace them/g
+const PLACEHOLDER_CLAUSE = new RegExp(
+    /the \[imprint\]\([^)]*\) and the\s+\[privacy policy\]\([^)]*\)/.source
+        + / are placeholders\.\s+Replace them/.source,
+    'g',
+)
 
 export function demoLegalAdvice(markdown) {
     return markdown.replace(PLACEHOLDER_CLAUSE, 'replace them')
