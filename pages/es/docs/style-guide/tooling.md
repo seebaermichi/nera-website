@@ -162,9 +162,13 @@ Desde la 1.1.0 hay tres familias de reglas más junto a las reglas de código:
 
   `ignores` es para archivos que no son código de Nera, como fixtures
   generadas o una demo incluida. `variants` elige una variante con nombre
-  de un archivo canónico, y `skip` desactiva una regla con su motivo. El
-  [README](https://github.com/seebaermichi/nera-stan#readme) nombra los
-  valores permitidos.
+  de un archivo canónico, y `skip` desactiva una regla con su motivo. Otras
+  tres claves acotan una regla en lugar de desactivarla: `nested` para un
+  paquete que vive en una carpeta de un repositorio más grande y, solo para
+  plugins, `configless` (ningún archivo de configuración que entregar) y
+  `exports` (una exportación pública junto a los hooks), cada una con su
+  motivo. El [README](https://github.com/seebaermichi/nera-stan#readme) nombra
+  los valores permitidos.
 - **Una sola línea** puede exceptuarse con un comentario de ESLint que
   nombre la regla y diga por qué:
 

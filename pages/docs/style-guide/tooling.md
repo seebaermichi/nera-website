@@ -154,7 +154,11 @@ Since 1.1.0 three more rule families stand next to the code rules:
 
   `ignores` is for files that are not Nera code, such as generated fixtures
   or a vendored demo. `variants` picks a named variant of a canonical file,
-  and `skip` switches a rule off with its reason. The
+  and `skip` switches a rule off with its reason. Three more keys narrow a
+  rule instead of switching it off: `nested` for a package that lives in a
+  folder of a larger repository, and, for plugins only, `configless` (no
+  config file to ship) and `exports` (a public export beside the hooks),
+  each with its reason. The
   [README](https://github.com/seebaermichi/nera-stan#readme) lists the
   allowed values.
 - **A single line** can be excepted with an ESLint comment that names the

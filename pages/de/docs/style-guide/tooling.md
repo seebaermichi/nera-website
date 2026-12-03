@@ -164,7 +164,11 @@ Seit 1.1.0 stehen drei weitere Regelfamilien neben den Code-Regeln:
   `ignores` ist für Dateien, die kein Nera-Code sind, etwa generierte
   Fixtures oder eine mitgelieferte Demo. `variants` wählt eine benannte
   Variante einer kanonischen Datei, und `skip` schaltet eine Regel mit
-  Begründung ab. Die erlaubten Werte nennt die
+  Begründung ab. Drei weitere Schlüssel engen eine Regel ein, statt sie
+  abzuschalten: `nested` für ein Paket, das in einem Ordner eines größeren
+  Repositorys liegt, und, nur für Plugins, `configless` (keine
+  Konfigurationsdatei auszuliefern) und `exports` (ein öffentlicher Export
+  neben den Hooks), jeweils mit Begründung. Die erlaubten Werte nennt die
   [README](https://github.com/seebaermichi/nera-stan#readme).
 - **Eine einzelne Zeile** lässt sich mit einem ESLint-Kommentar ausnehmen,
   der die Regel nennt und sagt warum:
