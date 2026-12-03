@@ -8,11 +8,13 @@ keywords: nera stacks, plugin-stacks, reusable content, content blocks, stack gr
 tags: plugins, stacks
 pagination_order: 9
 createdAt: 2026-10-23
-verified_on: 2026-11-27
+verified_on: 2026-12-03
 verified_with:
-    nera: 1.30.0
-    plugin-stacks: 2.4.1
-    validate: 1.8.0
+    nera: 1.31.0
+    plugin-stacks: 2.5.0
+    plugin-statistics: 2.3.0
+    plugin-simple-page-list: 3.0.0
+    validate: 1.11.0
 ---
 Some content belongs to no single page: a call to action under every article,
 a newsletter box, the feature grid on a homepage. `@nera-static/plugin-stacks`

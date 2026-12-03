@@ -21,8 +21,9 @@ npx nera add page-pagination
 
 `nera add` installiert das Paket, kopiert seine `config/page-pagination.yaml` in
 deine Website und veröffentlicht das Template nach
-`theme/views/vendor/plugin-page-pagination/`. Die Standardwerte brauchen keine
-Einstellung, deshalb ist der eine Schlüssel in dieser Datei auskommentiert.
+`theme/views/vendor/plugin-page-pagination/`. Der eine Schlüssel der Datei,
+`order_property`, steht auf seinem Standardwert, sie ändert also nichts, bis du
+sie bearbeitest.
 
 ## 2. Die Seiten ordnen
 
@@ -35,13 +36,16 @@ pagination_order: 2
 ---
 ```
 
-Seiten werden zuerst nach `pagination_order` geordnet, dann nach Erstellungsdatum, dann nach
-Pfad — sodass eine Seite ohne explizite Reihenfolge trotzdem an einer stabilen Position landet.
+Seiten werden zuerst nach `pagination_order` geordnet, dann nach Datum, dann nach
+Pfad — sodass eine Seite ohne explizite Reihenfolge trotzdem an einer stabilen
+Position landet, auf jedem Rechner derselben. Das Datum ist das `date` der Seite
+(oder `datePublished`, `published`), sonst ihr Erstellungsdatum; schreib es als
+`2026-10-01`, denn ein Datum in einer anderen Form wird mit einer Warnung
+übersprungen.
 
 > Die Ordnung kann bei `0` beginnen, wenn du das möchtest: Das Plugin behandelt `0` als echten Wert,
-> nicht als "fehlend". Soll es einen anderen Schlüssel lesen, entferne in
-> `config/page-pagination.yaml` das Kommentarzeichen vor `order_property` und
-> trage dort dessen Namen ein.
+> nicht als "fehlend". Soll es einen anderen Schlüssel lesen, trage dessen Namen
+> in `config/page-pagination.yaml` als `order_property` ein.
 
 ## 3. Die Links rendern
 

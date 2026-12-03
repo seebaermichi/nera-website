@@ -114,8 +114,11 @@ sortOrder: descending
 `page_paths` gruppiert die Liste nach dem letzten Segment jedes Pfads, deine
 Beiträge landen also in `app.pageList.posts`. Trägst du hier später weitere
 Ordner ein, bekommt jeder seinen eigenen Schlüssel. `sortBy: date` liest das
-`date` eines Beitrags aus dem Frontmatter und weicht auf `createdAt` aus, deine
-Beiträge werden also nach den Daten sortiert, die du gerade gesetzt hast.
+`date` eines Beitrags aus dem Frontmatter (oder `datePublished`, `published`)
+und weicht auf `createdAt` aus, deine Beiträge werden also nach den Daten
+sortiert, die du gerade gesetzt hast. Schreib ein Datum als `2026-10-01`, die
+eine Form, die jedes Nera-Plugin liest; ein Datum in einer anderen Form wird mit
+einer Warnung im Build übersprungen.
 
 Jetzt ein Seiten-Template, das den Inhalt der Seite und darunter die Liste
 rendert. Erstelle `theme/views/pages/blog.pug`:

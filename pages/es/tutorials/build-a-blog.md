@@ -113,8 +113,10 @@ sortOrder: descending
 `page_paths` agrupa la lista por el último segmento de cada ruta, así que tus
 entradas llegan a `app.pageList.posts`. Si más adelante añades otras carpetas
 aquí, cada una tendrá su propia clave. `sortBy: date` lee el `date` de una
-entrada en el frontmatter y, si no lo hay, usa `createdAt`, así que tus entradas
-se ordenan por las fechas que acabas de poner.
+entrada en el frontmatter (o `datePublished`, `published`) y, si no lo hay, usa
+`createdAt`, así que tus entradas se ordenan por las fechas que acabas de poner.
+Escribe una fecha como `2026-10-01`, la única forma que leen todos los plugins de
+Nera; una fecha en otra forma se omite con un aviso en el build.
 
 Ahora una plantilla de página que renderiza el contenido propio de la página y,
 debajo, la lista. Crea `theme/views/pages/blog.pug`:

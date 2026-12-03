@@ -8,12 +8,12 @@ keywords: nera blog tutorial, static blog, markdown blog, plugin-simple-page-lis
 tags: getting-started, blog, plugins
 pagination_order: 1
 createdAt: 2026-07-21
-verified_on: 2026-11-28
+verified_on: 2026-12-03
 verified_with:
-    nera: 1.30.0
+    nera: 1.31.0
     core: 4.20.0
-    plugin-simple-page-list: 2.3.3
-    starter-blog: 1.4.0
+    plugin-simple-page-list: 3.0.0
+    starter-blog: 1.5.0
 ---
 In this tutorial you'll scaffold a Nera site, write two posts, and turn the home
 page into a blog index that lists them newest-first. Every file is shown in
@@ -114,8 +114,10 @@ sortOrder: descending
 
 `page_paths` groups the list by the last segment of each path, so your posts
 arrive in `app.pageList.posts`. Add more folders here later, and each gets its
-own key. `sortBy: date` reads a post's `date` from the frontmatter and falls
-back to `createdAt`, so your posts sort by the dates you just set.
+own key. `sortBy: date` reads a post's `date` from the frontmatter (or
+`datePublished`, `published`) and falls back to `createdAt`, so your posts sort
+by the dates you just set. Write a date as `2026-10-01`, the one form every Nera
+plugin reads; a date in another form is skipped with a warning in the build.
 
 Now a page template that renders the page's own content and the list below it.
 Create `theme/views/pages/blog.pug`:

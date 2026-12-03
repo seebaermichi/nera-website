@@ -22,7 +22,7 @@ Comenzó con la CLI de nera, que crea un sitio cuya única dependencia de Nera e
 npx @nera-static/nera new nera-website
 ```
 
-## Trece plugins, cada uno haciendo una cosa
+## Catorce plugins, cada uno haciendo una cosa
 
 | Plugin | Trabajo | Configuración |
 | --- | --- | --- |
@@ -33,6 +33,7 @@ npx @nera-static/nera new nera-website
 | `plugin-canonical-links` | Etiquetas `<link>` canónicas para SEO | `config/canonical-links.yaml` |
 | `plugin-link-attributes` | Los enlaces externos se abren en una pestaña nueva | `config/link-attributes.yaml` |
 | `plugin-code-blocks` | Resaltado de sintaxis en la compilación, con botón de copiar | `config/code-blocks.yaml` |
+| `plugin-page-data` | Los catálogos de [plugins](/es/plugins/index.html) y [temas](/es/themes/index.html), leídos de `data/plugins.yaml` y `data/themes.yaml` | — |
 | `plugin-stacks` | La cuadrícula de funciones de la portada, un archivo Markdown por función en `pages/es/stacks/home-features/` (ver [Bloques de contenido reutilizables](/es/tutorials/reusable-content-blocks.html)) | — |
 | `tutorials-list` (local) | Construye `app.tutorials` para el índice | — |
 | `llms-txt` (local) | `llms.txt`, `llms-full.txt` y un `.md` por página para asistentes de IA | `config/llms-txt.yaml` |
@@ -72,8 +73,11 @@ orden de los plugins es determinante en este sitio.
 Los plugins que incluyen vistas se publicaron en `theme/views/vendor/` con comandos como
 `npx nera-navigation`. Hoy `npx nera add <name>` ejecuta ese comando por ti, en el
 mismo paso que la instalación y la copia de la configuración predeterminada del
-plugin. Esas copias son nuestras para editar y dar estilo — nada
-importante está oculto dentro de `node_modules`.
+plugin. Mantenemos esas copias tal como las entregan los plugins instalados y damos
+estilo a sus clases BEM desde nuestro propio CSS; el marcado propio va en nuestras
+propias vistas (las páginas de etiquetas se renderizan con
+`theme/views/pages/tag-overview.pug`). Nada importante está oculto dentro de
+`node_modules`.
 
 ## El contenido es solo Markdown
 
@@ -96,8 +100,8 @@ ejecutar en local:
 
 ```bash
 npm ci
-npm run lint              # eslint
-npm test                  # node --test con los tests de los plugins locales y los scripts
+npm run lint              # nera-stan: código, CSS, Pug y estructura
+npm test                  # vitest con los tests de los plugins locales y los scripts
 npm run validate          # nera validate: layouts, includes, frontmatter
 npm run build -- --check  # nera build --check
 ```

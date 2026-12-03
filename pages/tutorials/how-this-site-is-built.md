@@ -8,17 +8,18 @@ keywords: nera case study, static site example, nera website, dogfooding
 tags: case-study, plugins, advanced
 pagination_order: 13
 createdAt: 2026-07-13
-verified_on: 2026-12-01
+verified_on: 2026-12-03
 verified_with:
-    nera: 1.30.0
+    nera: 1.31.0
     plugin-canonical-links: 2.3.0
     plugin-code-blocks: 2.0.0
-    plugin-link-attributes: 2.1.1
-    plugin-navigation: 3.1.1
-    plugin-page-pagination: 2.4.0
-    plugin-search: 2.4.0
-    plugin-stacks: 2.4.1
-    plugin-tags: 3.4.1
+    plugin-link-attributes: 3.0.0
+    plugin-navigation: 3.2.0
+    plugin-page-data: 1.1.0
+    plugin-page-pagination: 2.5.0
+    plugin-search: 3.0.0
+    plugin-stacks: 2.5.0
+    plugin-tags: 3.5.0
 ---
 This whole site is built with Nera. Nothing here is special-cased — it's the same
 generator and the same public plugins you'd install. Here's the full recipe.
@@ -32,7 +33,7 @@ It started with the nera CLI, which scaffolds a site whose one Nera dependency i
 npx @nera-static/nera new nera-website
 ```
 
-## Thirteen plugins, each doing one thing
+## Fourteen plugins, each doing one thing
 
 | Plugin | Job | Config |
 | --- | --- | --- |
@@ -43,6 +44,7 @@ npx @nera-static/nera new nera-website
 | `plugin-canonical-links` | Canonical `<link>` tags for SEO | `config/canonical-links.yaml` |
 | `plugin-link-attributes` | External links open in a new tab | `config/link-attributes.yaml` |
 | `plugin-code-blocks` | Build-time syntax highlighting with a copy button | `config/code-blocks.yaml` |
+| `plugin-page-data` | The [plugin](/plugins/index.html) and [theme](/themes/index.html) catalogs, read from `data/plugins.yaml` and `data/themes.yaml` | — |
 | `plugin-stacks` | The homepage feature grid, one Markdown file per feature in `pages/stacks/home-features/` (see [Reusable content blocks](/tutorials/reusable-content-blocks.html)) | — |
 | `tutorials-list` (local) | Builds `app.tutorials` for the index | — |
 | `llms-txt` (local) | `llms.txt`, `llms-full.txt` and a `.md` per page for AI assistants | `config/llms-txt.yaml` |
@@ -79,8 +81,11 @@ ordering is load-bearing on this site.
 
 Plugins that ship views were published into `theme/views/vendor/` with commands like
 `npx nera-navigation`. Today `npx nera add <name>` runs that command for you, in the
-same step as the install and the copy of the plugin's default config. Those copies
-are ours to edit and style — nothing important is hidden inside `node_modules`.
+same step as the install and the copy of the plugin's default config. We keep
+those copies exactly as the installed plugins ship them and style their BEM
+classes from our own CSS; markup of our own goes into our own views (the tag
+pages render through `theme/views/pages/tag-overview.pug`). Nothing important is
+hidden inside `node_modules`.
 
 ## Content is just Markdown
 
@@ -103,8 +108,8 @@ locally:
 
 ```bash
 npm ci
-npm run lint              # eslint
-npm test                  # node --test on the local plugins' and scripts' tests
+npm run lint              # nera-stan: code, CSS, Pug and structure
+npm test                  # vitest on the local plugins' and scripts' tests
 npm run validate          # nera validate: layouts, includes, frontmatter
 npm run build -- --check  # nera build --check
 ```

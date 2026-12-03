@@ -8,15 +8,15 @@ keywords: nera one-page, landing page, plugin-one-page, plugin-page-navigation, 
 tags: plugins, one-page, forms
 pagination_order: 11
 createdAt: 2026-10-25
-verified_on: 2026-11-27
+verified_on: 2026-12-03
 verified_with:
-    nera: 1.30.0
-    plugin-one-page: 3.0.2
-    plugin-page-navigation: 2.5.0
-    plugin-contact-form: 1.1.2
-    plugin-social-media-links: 2.3.1
-    starter-business: 1.1.1
-    validate: 1.8.0
+    nera: 1.31.0
+    plugin-one-page: 3.1.0
+    plugin-page-navigation: 2.6.0
+    plugin-contact-form: 2.0.0
+    plugin-social-media-links: 3.0.0
+    starter-business: 1.2.0
+    validate: 1.11.0
 ---
 A freelancer or a small business often needs one page, not a site: a hero, the
 services, a few words about who you are, and a way to get in touch, all on one
@@ -53,7 +53,8 @@ npx nera add social-media-links
 Nera then finds on its own, and copies the plugin's default config into
 `config/`. Three of the four ship templates, and `nera add` publishes them into
 `theme/views/vendor/plugin-<name>/`, where they are yours to edit. The contact
-form's client script lands in `theme/assets/js/contact-form.js`.
+form's client script is not copied into your site: every build writes it to
+`public/_nera/contact-form.js`, where the form's template loads it.
 `plugin-one-page` ships no template. Its copied `config/one-page.yaml` only
 names the frontmatter keys it reads (`add_to_page`, `add_to_page_order`,
 `anchor_id` and the others). Leave it as it is, and
@@ -198,7 +199,7 @@ starts with `/` and ends in `.html`: `pages/index.md` is `/index.html`,
 is merged, and the build says so:
 
 ```text
-⚠️ one-page: no page has href "index.html" — 1 section(s) targeting it were not merged. `add_to_page` must match a page's href exactly, e.g. "/index.html" for pages/index.md
+⚠️ plugin-one-page: no page has href "index.html" — 1 section(s) targeting it were not merged. `add_to_page` must match a page's href exactly, e.g. "/index.html" for pages/index.md
 ```
 
 ## 4. Anchors
@@ -411,7 +412,7 @@ The built form (shortened):
         <div class="contact-form__decoy" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label for="contact-website">website</label><input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" /></div>
         <div class="contact-form__status" role="alert" aria-live="polite" data-contact-status="data-contact-status"></div><button class="contact-form__submit" type="submit">Open in my email program</button>
       </form>
-      <script src="/js/contact-form.js"></script>
+      <script src="/_nera/contact-form.js"></script>
 ```
 
 Submitted with every field filled in, the form opened this link:

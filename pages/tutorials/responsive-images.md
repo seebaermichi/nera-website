@@ -8,11 +8,11 @@ keywords: nera images, plugin-images, responsive images, avif, webp, srcset, pic
 tags: plugins, images, privacy
 pagination_order: 12
 createdAt: 2026-11-22
-verified_on: 2026-12-01
+verified_on: 2026-12-03
 verified_with:
     plugin-images: 1.1.0
     core: 4.20.0
-    nera: 1.30.0
+    nera: 1.31.0
 ---
 A photo straight from a camera or a phone is several megabytes and thousands
 of pixels wide, and it carries metadata: the camera model, the time, often

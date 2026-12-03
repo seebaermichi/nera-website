@@ -8,10 +8,10 @@ keywords: nera navigation, plugin-navigation, active menu, static site nav
 tags: plugins, navigation
 pagination_order: 2
 createdAt: 2026-07-20
-verified_on: 2026-11-27
+verified_on: 2026-12-03
 verified_with:
-    nera: 1.30.0
-    plugin-navigation: 3.1.1
+    nera: 1.31.0
+    plugin-navigation: 3.2.0
 ---
 `@nera-static/plugin-navigation` turns a YAML list into a navigation menu and marks
 the link for the current page — no JavaScript required.

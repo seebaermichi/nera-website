@@ -21,8 +21,8 @@ npx nera add page-pagination
 
 `nera add` instala el paquete, copia su `config/page-pagination.yaml` a tu
 sitio y publica la plantilla en `theme/views/vendor/plugin-page-pagination/`.
-Los valores predeterminados no necesitan ajuste, así que la única clave de ese
-archivo está comentada.
+La única clave del archivo, `order_property`, tiene su valor predeterminado, así
+que no cambia nada hasta que lo edites.
 
 ## 2. Ordenar las páginas
 
@@ -35,12 +35,15 @@ pagination_order: 2
 ---
 ```
 
-Las páginas se ordenan primero por `pagination_order`, luego por fecha de creación, luego por
-ruta — así una página sin un orden explícito acaba en algún lugar estable.
+Las páginas se ordenan primero por `pagination_order`, luego por fecha, luego por
+ruta — así una página sin un orden explícito acaba en algún lugar estable, el
+mismo en cada máquina. La fecha es el `date` de la página (o `datePublished`,
+`published`), si no su fecha de creación; escríbela como `2026-10-01`, porque una
+fecha en otra forma se omite con un aviso.
 
 > El orden puede empezar en `0` si lo deseas: el plugin trata `0` como un valor real,
-> no como "ausente". Para leer otra clave, quita el comentario de `order_property`
-> en `config/page-pagination.yaml` y pon su nombre.
+> no como "ausente". Para leer otra clave, pon su nombre como `order_property` en
+> `config/page-pagination.yaml`.
 
 ## 3. Renderizar los enlaces
 

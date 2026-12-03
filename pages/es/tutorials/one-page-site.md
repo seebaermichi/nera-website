@@ -46,8 +46,9 @@ npx nera add social-media-links
 Nera encuentra luego por sí solo, y copia la configuración por defecto del
 plugin en `config/`. Tres de los cuatro traen plantillas, y `nera add` las
 publica en `theme/views/vendor/plugin-<name>/`, donde son tuyas para editarlas.
-El script de cliente del formulario de contacto acaba en
-`theme/assets/js/contact-form.js`. `plugin-one-page` no trae plantilla. Su
+El script de cliente del formulario de contacto no se copia a tu sitio: cada
+build lo escribe en `public/_nera/contact-form.js`, donde lo carga la plantilla
+del formulario. `plugin-one-page` no trae plantilla. Su
 `config/one-page.yaml` copiado solo nombra las claves del frontmatter que lee
 (`add_to_page`, `add_to_page_order`, `anchor_id` y las demás), y este tutorial
 lo deja tal cual; lo mismo vale para `config/page-navigation.yaml`, que fija la
@@ -192,7 +193,7 @@ que siempre empieza por `/` y termina en `.html`: `pages/index.md` es
 `add_to_page: index.html` no se integra nada, y la compilación lo dice:
 
 ```text
-⚠️ one-page: no page has href "index.html" — 1 section(s) targeting it were not merged. `add_to_page` must match a page's href exactly, e.g. "/index.html" for pages/index.md
+⚠️ plugin-one-page: no page has href "index.html" — 1 section(s) targeting it were not merged. `add_to_page` must match a page's href exactly, e.g. "/index.html" for pages/index.md
 ```
 
 ## 4. Anclas
@@ -412,7 +413,7 @@ El formulario compilado (abreviado):
         <div class="contact-form__decoy" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label for="contact-website">website</label><input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" /></div>
         <div class="contact-form__status" role="alert" aria-live="polite" data-contact-status="data-contact-status"></div><button class="contact-form__submit" type="submit">Open in my email program</button>
       </form>
-      <script src="/js/contact-form.js"></script>
+      <script src="/_nera/contact-form.js"></script>
 ```
 
 Enviado con todos los campos rellenados, el formulario abrió este enlace:
