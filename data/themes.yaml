@@ -59,3 +59,10 @@
       en: The home page of the Umwege demo travel blog
       de: Die Startseite des Umwege-Demo-Reiseblogs
       es: La página de inicio del blog de viajes de demostración Umwege
+- name: Werkbank
+  package: '@nera-static/theme-werkbank'
+  audience:
+      en: A business site for trades — joiners, roofers, plumbers and fitters.
+      de: Eine Firmenwebsite für Handwerksbetriebe — Tischlereien, Dachdecker, Installateure und Monteure.
+      es: Un sitio de empresa para oficios — carpinteros, techadores, fontaneros e instaladores.
+  readme: https://github.com/seebaermichi/nera-theme-werkbank#readme
