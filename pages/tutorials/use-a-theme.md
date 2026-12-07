@@ -8,9 +8,9 @@ keywords: nera theme, theme-business, theme-blog, theme-stack, theme-ansitz, the
 tags: themes, getting-started
 pagination_order: 14
 createdAt: 2026-11-22
-verified_on: 2026-12-03
+verified_on: 2026-12-07
 verified_with:
-    theme-business: 2.0.0
+    theme-business: 2.1.0
     theme-blog: 3.0.0
     theme-stack: 3.0.0
     theme-ansitz: 1.1.0
