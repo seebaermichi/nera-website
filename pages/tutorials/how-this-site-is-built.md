@@ -69,13 +69,17 @@ would run before `tags`. `config/plugin-order.yaml` says so:
 
 ```yaml
 plugin-order:
+    - start:
+          - plugin-page-data
     - end:
           - plugin-canonical-links
           - plugin-search
 ```
 
-Everything else runs alphabetically in between. This is the one place plugin
-ordering is load-bearing on this site.
+`plugin-page-data` runs first for the opposite reason: the local `llms-txt`
+reads the plugin and theme catalogs it builds, and alphabetically `llms-txt`
+would run before it. Everything else runs alphabetically in between. These
+two lists are the only places plugin ordering is load-bearing on this site.
 
 ## Templates we own
 

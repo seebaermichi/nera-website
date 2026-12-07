@@ -11,7 +11,7 @@ createdAt: 2026-11-22
 verified_on: 2026-12-07
 verified_with:
     plugin-images: 1.1.0
-    core: 4.20.0
+    core: 4.21.0
     nera: 1.33.0
 ---
 A photo straight from a camera or a phone is several megabytes and thousands

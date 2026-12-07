@@ -21,8 +21,8 @@ inicio business y portfolio. Cambias un color, añades unas reglas CSS,
 sustituyes un partial, actualizas el tema y añades un tema a un sitio que no
 tiene ninguno. Después, un blog cambia entre los cuatro temas de blog. Cada
 comando y cada salida de abajo se ejecutó en un sitio recién creado con
-theme-business 3.0.0, `@nera-static/nera` 1.31.0 y `@nera-static/core`
-4.20.0; la sección 9, en un blog creado con `--starter blog` con theme-blog
+theme-business 3.0.0, `@nera-static/nera` 1.33.0 y `@nera-static/core`
+4.21.0; la sección 9, en un blog creado con `--starter blog` con theme-blog
 3.0.0, theme-stack 3.0.0, theme-ansitz 1.1.0 y theme-umwege 1.1.1.
 
 ## 1. Arrancar un sitio con un tema
@@ -43,7 +43,7 @@ cd my-site
 
 ```json
 "dependencies": {
-    "@nera-static/nera": "^1.31.0",
+    "@nera-static/nera": "^1.33.0",
     "@nera-static/theme-business": "^3.0.0"
 }
 ```

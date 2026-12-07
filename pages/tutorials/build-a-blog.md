@@ -11,7 +11,7 @@ createdAt: 2026-07-21
 verified_on: 2026-12-07
 verified_with:
     nera: 1.33.0
-    core: 4.20.0
+    core: 4.21.0
     plugin-simple-page-list: 3.0.0
     starter-blog: 1.5.0
 ---

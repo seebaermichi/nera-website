@@ -12,7 +12,7 @@ verified_on: 2026-12-07
 verified_with:
     nera: 1.33.0
     plugin-link-attributes: 3.0.0
-    core: 4.20.0
+    core: 4.21.0
 ---
 `@nera-static/plugin-link-attributes` post-processes your rendered HTML and adds
 attributes to outbound links — so every external link opens in a new tab, safely,

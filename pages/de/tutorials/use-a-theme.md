@@ -21,8 +21,8 @@ Starter business und portfolio. Du änderst eine Farbe, fügst ein paar
 CSS-Regeln hinzu, ersetzt ein Partial, aktualisierst das Theme und fügst
 einer Website ohne Theme eines hinzu. Danach wechselt ein Blog zwischen den
 vier Blog-Themes. Jeder Befehl und jede Ausgabe unten stammt aus einer
-frischen Website mit theme-business 3.0.0, `@nera-static/nera` 1.31.0 und
-`@nera-static/core` 4.20.0; Abschnitt 9 aus einem Blog von `--starter blog`
+frischen Website mit theme-business 3.0.0, `@nera-static/nera` 1.33.0 und
+`@nera-static/core` 4.21.0; Abschnitt 9 aus einem Blog von `--starter blog`
 mit theme-blog 3.0.0, theme-stack 3.0.0, theme-ansitz 1.1.0 und
 theme-umwege 1.1.1.
 
@@ -44,7 +44,7 @@ cd my-site
 
 ```json
 "dependencies": {
-    "@nera-static/nera": "^1.31.0",
+    "@nera-static/nera": "^1.33.0",
     "@nera-static/theme-business": "^3.0.0"
 }
 ```

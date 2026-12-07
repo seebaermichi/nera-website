@@ -13,10 +13,10 @@ verified_with:
     theme-business: 3.0.0
     theme-blog: 3.0.0
     theme-stack: 3.0.0
-    theme-ansitz: 1.1.0
-    theme-umwege: 1.1.1
+    theme-ansitz: 2.0.0
+    theme-umwege: 2.0.0
     nera: 1.33.0
-    core: 4.20.0
+    core: 4.21.0
 ---
 A Nera theme is an npm package: layouts, page types, partials, a stylesheet
 and a set of design tokens. Your site does not copy it. It installs the
@@ -28,8 +28,8 @@ This tutorial uses `@nera-static/theme-business`, the theme of the business
 and portfolio starters. You change a colour, add a few CSS rules, replace one
 partial, update the theme, and add a theme to a site that has none. Then a
 blog switches between the four blog themes. Every command and output below
-was run in a fresh site with theme-business 3.0.0, `@nera-static/nera` 1.31.0
-and `@nera-static/core` 4.20.0; section 9 in a blog from `--starter blog`
+was run in a fresh site with theme-business 3.0.0, `@nera-static/nera` 1.33.0
+and `@nera-static/core` 4.21.0; section 9 in a blog from `--starter blog`
 with theme-blog 3.0.0, theme-stack 3.0.0, theme-ansitz 1.1.0 and
 theme-umwege 1.1.1.
 
@@ -51,7 +51,7 @@ cd my-site
 
 ```json
 "dependencies": {
-    "@nera-static/nera": "^1.31.0",
+    "@nera-static/nera": "^1.33.0",
     "@nera-static/theme-business": "^3.0.0"
 }
 ```

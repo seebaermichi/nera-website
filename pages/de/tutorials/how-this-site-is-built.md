@@ -60,13 +60,18 @@ liefe `canonical-links` vor `tags`. `config/plugin-order.yaml` legt das fest:
 
 ```yaml
 plugin-order:
+    - start:
+          - plugin-page-data
     - end:
           - plugin-canonical-links
           - plugin-search
 ```
 
-Alles andere läuft dazwischen alphabetisch. Dies ist die eine Stelle, an der die
-Plugin-Reihenfolge auf dieser Seite tragend ist.
+`plugin-page-data` läuft aus dem umgekehrten Grund zuerst: Das lokale `llms-txt`
+liest die Plugin- und Theme-Kataloge, die es aufbaut, und alphabetisch liefe
+`llms-txt` davor. Alles andere läuft dazwischen alphabetisch. Diese beiden
+Listen sind die einzigen Stellen, an denen die Plugin-Reihenfolge auf dieser
+Seite tragend ist.
 
 ## Templates, die uns gehören
 

@@ -60,13 +60,18 @@ que `tags`. `config/plugin-order.yaml` así lo indica:
 
 ```yaml
 plugin-order:
+    - start:
+          - plugin-page-data
     - end:
           - plugin-canonical-links
           - plugin-search
 ```
 
-Todo lo demás se ejecuta alfabéticamente en medio. Este es el único lugar donde el
-orden de los plugins es determinante en este sitio.
+`plugin-page-data` se ejecuta primero por la razón contraria: el plugin local
+`llms-txt` lee los catálogos de plugins y temas que construye, y por orden
+alfabético `llms-txt` se ejecutaría antes. Todo lo demás se ejecuta
+alfabéticamente en medio. Estas dos listas son los únicos lugares donde el orden
+de los plugins es determinante en este sitio.
 
 ## Plantillas que nos pertenecen
 
