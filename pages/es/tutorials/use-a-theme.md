@@ -21,7 +21,7 @@ inicio business y portfolio. Cambias un color, añades unas reglas CSS,
 sustituyes un partial, actualizas el tema y añades un tema a un sitio que no
 tiene ninguno. Después, un blog cambia entre los cuatro temas de blog. Cada
 comando y cada salida de abajo se ejecutó en un sitio recién creado con
-theme-business 2.0.0, `@nera-static/nera` 1.31.0 y `@nera-static/core`
+theme-business 3.0.0, `@nera-static/nera` 1.31.0 y `@nera-static/core`
 4.20.0; la sección 9, en un blog creado con `--starter blog` con theme-blog
 3.0.0, theme-stack 3.0.0, theme-ansitz 1.1.0 y theme-umwege 1.1.1.
 
@@ -44,7 +44,7 @@ cd my-site
 ```json
 "dependencies": {
     "@nera-static/nera": "^1.31.0",
-    "@nera-static/theme-business": "^2.0.0"
+    "@nera-static/theme-business": "^3.0.0"
 }
 ```
 
@@ -144,8 +144,8 @@ Las secciones 4 a 6 recorren esta tabla de arriba abajo.
 
 Cada token del `config/theme.yaml` del tema se convierte en una propiedad
 personalizada de CSS: `tokens.color.accent` se convierte en
-`--theme-color-accent`. Cambia el color de acento (enlaces, botones, la línea
-superior) a un verde azulado oscuro y da al contorno de foco el antiguo color
+`--theme-color-accent`. Cambia el color de acento (enlaces, botones, el enlace
+de salto) del negro a un verde azulado oscuro y da al contorno de foco un rojo
 óxido:
 
 ```yaml:config/theme.yaml
@@ -167,13 +167,13 @@ tocado:
 ```html
 <style>
   :root {
-    --theme-color-bg: #fbf2e3;
-    --theme-color-surface: #f1e0c3;
-    --theme-color-text: #3b2314;
-    --theme-color-muted: #6e4b2e;
+    --theme-color-bg: #fff;
+    --theme-color-surface: #f5f5f4;
+    --theme-color-text: #141414;
+    --theme-color-muted: #676767;
     --theme-color-accent: #1c5f74;
     --theme-color-accent-text: #fff;
-    --theme-color-border: #dcc6a3;
+    --theme-color-border: #e4e4e2;
     --theme-color-focus: #a1400f;
     …
   }
@@ -181,9 +181,9 @@ tocado:
 ```
 
 Mantén el contraste cuando cambies colores: el acento es texto sobre el fondo
-de la página y sobre las tarjetas, y el fondo de los botones. `#1c5f74`
-alcanza 6,4:1 sobre el fondo, 5,5:1 sobre el color de las tarjetas y 7,1:1
-bajo el texto blanco de los botones, todos por encima del 4,5:1 que pide
+de la página y sobre el color de superficie, y el fondo de los botones.
+`#1c5f74` alcanza 7,1:1 sobre el fondo, 6,6:1 sobre el color de superficie y
+7,1:1 bajo el texto blanco de los botones, todos por encima del 4,5:1 que pide
 WCAG. El README del tema enumera cada token y cada par de colores que
 comprueba.
 
@@ -319,7 +319,7 @@ npm ls @nera-static/theme-business
 
 ```text
 my-site@1.0.0 …/my-site
-└── @nera-static/theme-business@2.0.0
+└── @nera-static/theme-business@3.0.0
 ```
 
 Una actualización sustituye los archivos de `node_modules/`, nunca los de tu

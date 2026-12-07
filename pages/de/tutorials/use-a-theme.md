@@ -21,7 +21,7 @@ Starter business und portfolio. Du änderst eine Farbe, fügst ein paar
 CSS-Regeln hinzu, ersetzt ein Partial, aktualisierst das Theme und fügst
 einer Website ohne Theme eines hinzu. Danach wechselt ein Blog zwischen den
 vier Blog-Themes. Jeder Befehl und jede Ausgabe unten stammt aus einer
-frischen Website mit theme-business 2.0.0, `@nera-static/nera` 1.31.0 und
+frischen Website mit theme-business 3.0.0, `@nera-static/nera` 1.31.0 und
 `@nera-static/core` 4.20.0; Abschnitt 9 aus einem Blog von `--starter blog`
 mit theme-blog 3.0.0, theme-stack 3.0.0, theme-ansitz 1.1.0 und
 theme-umwege 1.1.1.
@@ -45,7 +45,7 @@ cd my-site
 ```json
 "dependencies": {
     "@nera-static/nera": "^1.31.0",
-    "@nera-static/theme-business": "^2.0.0"
+    "@nera-static/theme-business": "^3.0.0"
 }
 ```
 
@@ -147,8 +147,8 @@ Die Abschnitte 4 bis 6 gehen diese Tabelle hinunter.
 
 Jedes Token in der `config/theme.yaml` des Themes wird zu einer CSS Custom
 Property: `tokens.color.accent` wird zu `--theme-color-accent`. Ändere den
-Akzent (Links, Buttons, die Linie oben) in ein dunkles Petrol und gib dem
-Fokusrahmen die alte Rostfarbe:
+Akzent (Links, Buttons, den Skip-Link) von Schwarz in ein dunkles Petrol und
+gib dem Fokusrahmen ein Rostrot:
 
 ```yaml:config/theme.yaml
 tokens:
@@ -169,13 +169,13 @@ angefasst hast:
 ```html
 <style>
   :root {
-    --theme-color-bg: #fbf2e3;
-    --theme-color-surface: #f1e0c3;
-    --theme-color-text: #3b2314;
-    --theme-color-muted: #6e4b2e;
+    --theme-color-bg: #fff;
+    --theme-color-surface: #f5f5f4;
+    --theme-color-text: #141414;
+    --theme-color-muted: #676767;
     --theme-color-accent: #1c5f74;
     --theme-color-accent-text: #fff;
-    --theme-color-border: #dcc6a3;
+    --theme-color-border: #e4e4e2;
     --theme-color-focus: #a1400f;
     …
   }
@@ -183,9 +183,9 @@ angefasst hast:
 ```
 
 Behalte den Kontrast im Blick, wenn du Farben änderst: Der Akzent ist Text
-auf dem Seitenhintergrund und auf Karten und der Hintergrund von Buttons.
-`#1c5f74` erreicht 6,4:1 auf dem Hintergrund, 5,5:1 auf der Kartenfarbe und
-7,1:1 unter weißem Button-Text, alles über den 4,5:1, die die WCAG
+auf dem Seitenhintergrund und auf der Flächenfarbe und der Hintergrund von
+Buttons. `#1c5f74` erreicht 7,1:1 auf dem Hintergrund, 6,6:1 auf der
+Flächenfarbe und 7,1:1 unter weißem Button-Text, alles über den 4,5:1, die die WCAG
 verlangen. Die README des Themes führt jedes Token und jedes Farbpaar auf,
 das es prüft.
 
@@ -324,7 +324,7 @@ npm ls @nera-static/theme-business
 
 ```text
 my-site@1.0.0 …/my-site
-└── @nera-static/theme-business@2.0.0
+└── @nera-static/theme-business@3.0.0
 ```
 
 Ein Update ersetzt die Dateien in `node_modules/`, nie die in deinem

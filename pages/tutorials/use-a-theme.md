@@ -10,7 +10,7 @@ pagination_order: 14
 createdAt: 2026-11-22
 verified_on: 2026-12-07
 verified_with:
-    theme-business: 2.1.0
+    theme-business: 3.0.0
     theme-blog: 3.0.0
     theme-stack: 3.0.0
     theme-ansitz: 1.1.0
@@ -28,7 +28,7 @@ This tutorial uses `@nera-static/theme-business`, the theme of the business
 and portfolio starters. You change a colour, add a few CSS rules, replace one
 partial, update the theme, and add a theme to a site that has none. Then a
 blog switches between the four blog themes. Every command and output below
-was run in a fresh site with theme-business 2.0.0, `@nera-static/nera` 1.31.0
+was run in a fresh site with theme-business 3.0.0, `@nera-static/nera` 1.31.0
 and `@nera-static/core` 4.20.0; section 9 in a blog from `--starter blog`
 with theme-blog 3.0.0, theme-stack 3.0.0, theme-ansitz 1.1.0 and
 theme-umwege 1.1.1.
@@ -52,7 +52,7 @@ cd my-site
 ```json
 "dependencies": {
     "@nera-static/nera": "^1.31.0",
-    "@nera-static/theme-business": "^2.0.0"
+    "@nera-static/theme-business": "^3.0.0"
 }
 ```
 
@@ -151,8 +151,8 @@ Sections 4 to 6 go down this table.
 
 Every token in the theme's `config/theme.yaml` becomes a CSS custom property:
 `tokens.color.accent` becomes `--theme-color-accent`. Change the accent (links,
-buttons, the top rule) to a dark teal and give the focus outline the old rust
-colour:
+buttons, the skip link) from black to a dark teal and give the focus outline a
+rust red:
 
 ```yaml:config/theme.yaml
 tokens:
@@ -172,13 +172,13 @@ After `npx nera build`, the `<style>` the theme writes into every page's
 ```html
 <style>
   :root {
-    --theme-color-bg: #fbf2e3;
-    --theme-color-surface: #f1e0c3;
-    --theme-color-text: #3b2314;
-    --theme-color-muted: #6e4b2e;
+    --theme-color-bg: #fff;
+    --theme-color-surface: #f5f5f4;
+    --theme-color-text: #141414;
+    --theme-color-muted: #676767;
     --theme-color-accent: #1c5f74;
     --theme-color-accent-text: #fff;
-    --theme-color-border: #dcc6a3;
+    --theme-color-border: #e4e4e2;
     --theme-color-focus: #a1400f;
     …
   }
@@ -186,9 +186,9 @@ After `npx nera build`, the `<style>` the theme writes into every page's
 ```
 
 Keep the contrast when you change colours: the accent is text on the page
-background and on cards, and the background of buttons. `#1c5f74` reaches
-6.4:1 on the background, 5.5:1 on the card colour and 7.1:1 under white
-button text, all above the 4.5:1 that WCAG asks for. The theme's README lists
+background and on the surface colour, and the background of buttons. `#1c5f74`
+reaches 7.1:1 on the background, 6.6:1 on the surface colour and 7.1:1 under
+white button text, all above the 4.5:1 that WCAG asks for. The theme's README lists
 every token and every colour pair it checks.
 
 ## 5. Add your own CSS
@@ -323,7 +323,7 @@ npm ls @nera-static/theme-business
 
 ```text
 my-site@1.0.0 …/my-site
-└── @nera-static/theme-business@2.0.0
+└── @nera-static/theme-business@3.0.0
 ```
 
 An update replaces the files in `node_modules/`, never the ones in your
