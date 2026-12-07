@@ -220,6 +220,10 @@ sobrescribe la carpeta con la plantilla incluida y descarta tus cambios.
   [Añadir enlaces canónicos para SEO](/es/tutorials/canonical-links-seo.html) y
   añade después `@nera-static/plugin-sitemap` desde el
   [catálogo de plugins](/es/plugins/index.html).
+- **Feed:** deja que los lectores sigan el blog en un lector de feeds con
+  [Añadir un feed RSS o Atom](/es/tutorials/add-a-feed.html). El feed lee el
+  `date:` de una entrada, no `createdAt`, así que dale uno a cada entrada, y
+  recoge las entradas de este tutorial por URL con `include: ['/posts/*']`.
 - **Imágenes y código:** `@nera-static/plugin-images` convierte tus fotos en
   imágenes responsive ([tutorial](/es/tutorials/responsive-images.html)), y
   `@nera-static/plugin-code-blocks` (resaltado de sintaxis) también está en el

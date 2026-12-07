@@ -223,6 +223,11 @@ Du willst die Liste lieber selbst schreiben? Sieh dir
   [Canonical-Links für SEO hinzufügen](/de/tutorials/canonical-links-seo.html) und
   füge dann `@nera-static/plugin-sitemap` aus dem
   [Plugin-Katalog](/de/plugins/index.html) hinzu.
+- **Feed:** Lass Leser dem Blog in einem Feedreader folgen, mit
+  [Einen RSS- oder Atom-Feed hinzufügen](/de/tutorials/add-a-feed.html). Der Feed
+  liest das `date:` eines Beitrags, nicht `createdAt`, also gib jedem Beitrag
+  eines, und nimm die Beiträge dieses Tutorials per URL mit
+  `include: ['/posts/*']` auf.
 - **Bilder und Code:** `@nera-static/plugin-images` macht aus deinen Fotos
   responsive Bilder ([Tutorial](/de/tutorials/responsive-images.html)), und
   `@nera-static/plugin-code-blocks` (Syntax-Highlighting) findest du ebenfalls im

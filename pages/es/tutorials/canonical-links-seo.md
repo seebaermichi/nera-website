@@ -55,6 +55,10 @@ una sola advertencia durante la compilación:
 ⚠️ plugin-canonical-links: no origin configured, so no canonical links were generated. Set `origin` in config/app.yaml, or `app_origin` in config/canonical-links.yaml.
 ```
 
+`@nera-static/plugin-feed` lee el mismo origen (`origin`, si no, `app_origin`),
+así que una sola configuración sirve para ambos: consulta
+[Añadir un feed RSS o Atom](/es/tutorials/add-a-feed.html).
+
 Si tu sitio se sirve desde un subdirectorio, `base_path` de `config/app.yaml` también
 forma parte de la URL. Las URLs canónicas y alternativas se construyen como origen +
 ruta base + ruta de la página:
