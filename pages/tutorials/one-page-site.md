@@ -10,7 +10,7 @@ pagination_order: 11
 createdAt: 2026-10-25
 verified_on: 2026-12-07
 verified_with:
-    nera: 1.31.0
+    nera: 1.33.0
     plugin-one-page: 3.1.0
     plugin-page-navigation: 2.6.0
     plugin-contact-form: 2.0.0

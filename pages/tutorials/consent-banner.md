@@ -12,7 +12,7 @@ verified_on: 2026-12-07
 verified_with:
     plugin-consent: 2.0.0
     validate: 1.12.0
-    nera: 1.31.0
+    nera: 1.33.0
 ---
 A consent banner asks visitors to agree before something on the site that
 needs their consent runs: an analytics script, a YouTube video, a map. A site

@@ -209,6 +209,13 @@ ein Name wählt einen anderen. Mit `--yes` oder ohne Terminal ist
 `--starter blog` ohne Nachfrage der schlichte Blog. `--starter stack`, `ansitz`
 oder `umwege` wählt direkt einen der anderen drei.
 
+Ein Starter kann mehrere Looks mitbringen, seine **Varianten**
+(`nera.starter.variants` in seiner `package.json`). `--variant <id>` wählt
+einen; in einem Terminal ohne `--yes` oder `--variant` fragt `nera new` nach
+dem Download des Starters „Which look?“ (Enter nimmt den Standard des
+Starters). Mit `--yes` oder ohne Terminal gilt der Standard-Look. `--variant`
+braucht `--starter`, und ein Starter ohne Varianten lehnt es ab.
+
 Die offiziellen Starter:
 
 | Starter | Was du bekommst | Demo |

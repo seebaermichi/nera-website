@@ -199,6 +199,13 @@ picks another. With `--yes`, or without a terminal, `--starter blog` is the
 plain blog without asking. `--starter stack`, `ansitz` or `umwege` chooses
 one of the other three directly.
 
+A starter can carry several looks, its **variants** (`nera.starter.variants`
+in its `package.json`). `--variant <id>` picks one; on a terminal, without
+`--yes` or `--variant`, `nera new` asks "Which look?" after downloading the
+starter (Enter takes the starter's default). With `--yes`, or without a
+terminal, the default look is used. `--variant` needs `--starter`, and a
+starter without variants refuses it.
+
 The official starters:
 
 | Starter | What you get | Demo |
