@@ -34,7 +34,7 @@ shell, `pages/default.pug` renders a page into it), and `config/` for settings.
 
 Want a finished blog to edit instead? A blog starter sets one up with a
 theme, sample posts in a series, tags, an archive, search, an Atom feed, a
-sitemap and structured data:
+sitemap and [structured data](/tutorials/structured-data.html):
 
 ```bash
 npx @nera-static/nera new my-blog --starter blog
@@ -223,6 +223,10 @@ Prefer to write the list yourself? See
   [Add an RSS or Atom feed](/tutorials/add-a-feed.html). The feed reads a
   post's `date:`, not `createdAt`, so give each post one, and pick up the
   posts of this tutorial by URL with `include: ['/posts/*']`.
+- **Structured data:** tell search engines who writes the blog and when each
+  post was published with
+  [Structured data for search engines](/tutorials/structured-data.html). Mark
+  each post with `is_blog_en: true` and, as for the feed, a `date:`.
 - **Images and code:** `@nera-static/plugin-images` turns your photos into
   responsive images ([tutorial](/tutorials/responsive-images.html)), and
   `@nera-static/plugin-code-blocks` (syntax highlighting) is in the

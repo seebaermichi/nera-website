@@ -60,6 +60,8 @@ one warning during the build:
 
 `@nera-static/plugin-feed` reads the same origin (`origin`, else `app_origin`),
 so one setting serves both: see [Add an RSS or Atom feed](/tutorials/add-a-feed.html).
+`@nera-static/plugin-structured-data` reads it too, for the absolute URLs in
+its JSON-LD: see [Structured data for search engines](/tutorials/structured-data.html).
 
 If your site is served from a subdirectory, `base_path` in `config/app.yaml` is
 part of the URL too. Canonical and alternate URLs are built as origin + base path

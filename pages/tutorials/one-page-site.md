@@ -654,6 +654,9 @@ particular spot of a layout.
 
 ## Next
 
+- [Structured data for search engines](/tutorials/structured-data.html)
+  tells search engines who runs the page: your business, its address and
+  opening hours.
 - [Build a navigation with active states](/tutorials/custom-navigation.html)
   adds a main menu, once the one page grows into a few.
 - [How this website is built](/tutorials/how-this-site-is-built.html) shows a
