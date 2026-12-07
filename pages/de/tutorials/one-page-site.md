@@ -246,26 +246,11 @@ sie nur innerhalb von `/index.html`. Ergänzt du `layout: pages/default.pug` in
 Abschnitt erscheint weiterhin auf der Startseite. Lass `layout` weg, wenn du
 diese zweite URL nicht willst.
 
-`nera validate` weiß nicht, dass das fehlende Layout Absicht ist:
-
-```text
-pages/sections/about.md
-  :1    warning  page has no `layout` — the build skips it silently; add `layout: pages/default.pug` to its frontmatter (a template in theme/views), or, if it has none on purpose (a fragment or draft), add `ignore: { layout-missing: [pages/sections/about.md] }` to config/validate.yaml  layout-missing
-…
-0 error(s), 3 warning(s)
-```
-
-Weil alle Abschnitte in einem Ordner liegen, bringt ein einziger Eintrag sie
-alle zum Schweigen:
-
-```yaml:config/validate.yaml
-ignore:
-    layout-missing:
-        - pages/sections
-```
-
-Ein Ordner deckt alles darunter ab. `nera validate` meldet jetzt
-`✓ No problems found.`
+`nera validate` (ab 1.12.0) weiß, dass das fehlende Layout Absicht ist: Eine
+Seite, die `add_to_page` setzt, ist ein Abschnitt, bekommt also keine Warnung
+und braucht keinen Eintrag in `config/validate.yaml`. Benennst du den
+Schlüssel mit `property_name` in `config/one-page.yaml` um, liest der
+Validator den neuen Namen von dort.
 
 ## 6. Navigation innerhalb der Seite
 
@@ -613,16 +598,6 @@ mit `anchor_id: about` und `anchor_id: contact`. Die Anker bleiben in beiden
 Sprachen gleich, also passt das CSS für beide, und ein Link auf `#contact`
 funktioniert auf jeder der beiden Seiten.
 
-Erweitere den `ignore`-Eintrag auf jeden Sprachordner; `*` steht für genau
-einen Ordnernamen:
-
-```yaml:config/validate.yaml
-ignore:
-    layout-missing:
-        - pages/sections
-        - pages/*/sections
-```
-
 Übersetze die Schlüssel aus den Schritten 6 und 7 unter `de:` in
 `config/app.yaml`:
 
@@ -679,8 +654,8 @@ melden `nera validate` und `nera build --check` beide `✓ No problems found.`
 [plugin-stacks](/de/tutorials/reusable-content-blocks.html) macht ebenfalls
 Markdown-Dateien zu Teilen anderer Seiten, nur andersherum. Ein Stack ist ein
 Block, den eine **View** über `app.stacks` platziert, an beliebiger Stelle und
-so oft du willst; er kennzeichnet sich mit `type: stack` und braucht keinen
-Eintrag in `validate.yaml`. Ein One-Page-Abschnitt nennt in `add_to_page`
+so oft du willst; er kennzeichnet sich mit `type: stack`. Ein
+One-Page-Abschnitt nennt in `add_to_page`
 **seine Zielseite**, und das Plugin hängt ihn an den Inhalt dieser Seite an, in
 Reihenfolge, mit Anker und Wrapper, ohne dass du ein Template anfasst. Nimm
 One-Page, wenn eine Seite eine Folge von Abschnitten ist. Nimm Stacks, wenn

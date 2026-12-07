@@ -244,26 +244,11 @@ compilación también escribe `/sections/about.html`, mientras la sección sigue
 apareciendo en la página de inicio. Deja `layout` fuera salvo que quieras esa
 segunda URL.
 
-`nera validate` no sabe que el layout falta a propósito:
-
-```text
-pages/sections/about.md
-  :1    warning  page has no `layout` — the build skips it silently; add `layout: pages/default.pug` to its frontmatter (a template in theme/views), or, if it has none on purpose (a fragment or draft), add `ignore: { layout-missing: [pages/sections/about.md] }` to config/validate.yaml  layout-missing
-…
-0 error(s), 3 warning(s)
-```
-
-Como todas las secciones están en una carpeta, una sola entrada las silencia
-todas:
-
-```yaml:config/validate.yaml
-ignore:
-    layout-missing:
-        - pages/sections
-```
-
-Una carpeta cubre todo lo que hay debajo. `nera validate` muestra ahora
-`✓ No problems found.`
+`nera validate` (desde 1.12.0) sabe que el layout falta a propósito: una
+página que define `add_to_page` es una sección, así que no recibe ningún aviso
+y no necesita entrada en `config/validate.yaml`. Si renombras la clave con
+`property_name` en `config/one-page.yaml`, el validador lee el nuevo nombre de
+ahí.
 
 ## 6. Navegación dentro de la página
 
@@ -609,16 +594,6 @@ content_wrapper_attributes:
 idiomas, así que el CSS sirve para los dos y un enlace a `#contact` funciona en
 cualquiera de las dos páginas.
 
-Amplía la entrada de `ignore` a cada carpeta de idioma; `*` equivale a un
-nombre de carpeta:
-
-```yaml:config/validate.yaml
-ignore:
-    layout-missing:
-        - pages/sections
-        - pages/*/sections
-```
-
 Traduce las claves de los pasos 6 y 7 bajo `de:` en `config/app.yaml`:
 
 ```yaml:config/app.yaml
@@ -675,8 +650,8 @@ y añade `Social media: Soziale Medien` bajo `de:`. Con todo esto en su sitio,
 [plugin-stacks](/es/tutorials/reusable-content-blocks.html) también convierte
 archivos Markdown en piezas de otras páginas, pero al revés. Un stack es un
 bloque que una **vista** coloca a través de `app.stacks`, donde quieras y
-tantas veces como quieras; se marca con `type: stack` y no necesita entrada en
-`validate.yaml`. Una sección de one-page indica **su página de destino** en
+tantas veces como quieras; se marca con `type: stack`. Una sección de
+one-page indica **su página de destino** en
 `add_to_page`, y el plugin la añade al contenido de esa página, en orden, con
 un ancla y un envoltorio, sin tocar ninguna plantilla. Usa one-page cuando una
 página es una secuencia de secciones. Usa stacks cuando el mismo bloque va en

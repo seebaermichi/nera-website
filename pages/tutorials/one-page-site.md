@@ -8,7 +8,7 @@ keywords: nera one-page, landing page, plugin-one-page, plugin-page-navigation, 
 tags: plugins, one-page, forms
 pagination_order: 11
 createdAt: 2026-10-25
-verified_on: 2026-12-03
+verified_on: 2026-12-07
 verified_with:
     nera: 1.31.0
     plugin-one-page: 3.1.0
@@ -16,7 +16,7 @@ verified_with:
     plugin-contact-form: 2.0.0
     plugin-social-media-links: 3.0.0
     starter-business: 1.2.0
-    validate: 1.11.0
+    validate: 1.12.0
 ---
 A freelancer or a small business often needs one page, not a site: a hero, the
 services, a few words about who you are, and a way to get in touch, all on one
@@ -248,25 +248,11 @@ A section is still a page of its own. Nera writes a page only if it has a
 writes `/sections/about.html`, while the section still appears on the home page.
 Leave `layout` out unless you want that second URL.
 
-`nera validate` does not know that the missing layout is on purpose:
-
-```text
-pages/sections/about.md
-  :1    warning  page has no `layout` — the build skips it silently; add `layout: pages/default.pug` to its frontmatter (a template in theme/views), or, if it has none on purpose (a fragment or draft), add `ignore: { layout-missing: [pages/sections/about.md] }` to config/validate.yaml  layout-missing
-…
-0 error(s), 3 warning(s)
-```
-
-Because all sections live in one folder, one entry silences them all:
-
-```yaml:config/validate.yaml
-ignore:
-    layout-missing:
-        - pages/sections
-```
-
-A folder covers everything below it. `nera validate` now prints
-`✓ No problems found.`
+`nera validate` (1.12.0 and later) knows that the missing layout is on
+purpose: a page that sets `add_to_page` is a section, so it gets no warning
+and needs no entry in `config/validate.yaml`. If you rename the key with
+`property_name` in `config/one-page.yaml`, the validator reads the new name
+from there.
 
 ## 6. In-page navigation
 
@@ -604,16 +590,6 @@ with `anchor_id: about` and `anchor_id: contact`. The anchors stay the same in
 both languages, so the CSS works for both and a link to `#contact` works on
 either page.
 
-Extend the `ignore` entry to every language folder; `*` stands for one folder
-name:
-
-```yaml:config/validate.yaml
-ignore:
-    layout-missing:
-        - pages/sections
-        - pages/*/sections
-```
-
 Translate the keys from steps 6 and 7 under `de:` in `config/app.yaml`:
 
 ```yaml:config/app.yaml
@@ -669,8 +645,8 @@ and add `Social media: Soziale Medien` under `de:`. With all of this in place,
 [plugin-stacks](/tutorials/reusable-content-blocks.html) also turns Markdown
 files into pieces of other pages, but the other way round. A stack is a block
 that a **view** places, anywhere and as often as you like, through
-`app.stacks`; it marks itself with `type: stack` and needs no `validate.yaml`
-entry. A one-page section names **its target page** in `add_to_page`, and the
+`app.stacks`; it marks itself with `type: stack`. A one-page section names
+**its target page** in `add_to_page`, and the
 plugin appends it to that page's content, in order, with an anchor and a
 wrapper, without touching a template. Use one-page when a page is a sequence
 of sections. Use stacks when the same block belongs in several places or in a
