@@ -29,7 +29,7 @@ esqueleto HTML y `pages/default.pug` renderiza una página dentro de él) y
 
 ¿Prefieres un blog terminado que solo tengas que editar? Un starter de blog crea
 uno con tema, entradas de ejemplo en una serie, etiquetas, archivo, búsqueda,
-feed Atom, sitemap y datos estructurados:
+feed Atom, sitemap y [datos estructurados](/es/tutorials/structured-data.html):
 
 ```bash
 npx @nera-static/nera new my-blog --starter blog
@@ -224,6 +224,11 @@ sobrescribe la carpeta con la plantilla incluida y descarta tus cambios.
   [Añadir un feed RSS o Atom](/es/tutorials/add-a-feed.html). El feed lee el
   `date:` de una entrada, no `createdAt`, así que dale uno a cada entrada, y
   recoge las entradas de este tutorial por URL con `include: ['/posts/*']`.
+- **Datos estructurados:** di a los buscadores quién escribe el blog y cuándo
+  se publicó cada entrada con
+  [Datos estructurados para buscadores](/es/tutorials/structured-data.html).
+  Marca cada entrada con `is_blog_en: true` y, como para el feed, con un
+  `date:`.
 - **Imágenes y código:** `@nera-static/plugin-images` convierte tus fotos en
   imágenes responsive ([tutorial](/es/tutorials/responsive-images.html)), y
   `@nera-static/plugin-code-blocks` (resaltado de sintaxis) también está en el

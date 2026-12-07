@@ -659,6 +659,9 @@ varios sitios o en un lugar concreto de un layout.
 
 ## Siguiente
 
+- [Datos estructurados para buscadores](/es/tutorials/structured-data.html)
+  dice a los buscadores quién lleva la página: tu negocio, su dirección y su
+  horario.
 - [Construye una navegación con estados activos](/es/tutorials/custom-navigation.html)
   añade un menú principal cuando la única página se convierta en unas cuantas.
 - [Cómo está construido este sitio web](/es/tutorials/how-this-site-is-built.html)

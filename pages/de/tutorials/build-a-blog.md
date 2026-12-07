@@ -30,7 +30,7 @@ Seite hinein) und `config/` für Einstellungen.
 
 Lieber einen fertigen Blog, den du nur noch anpasst? Ein Blog-Starter legt
 einen an, mit Theme, Beispielbeiträgen in einer Serie, Tags, Archiv, Suche,
-Atom-Feed, Sitemap und strukturierten Daten:
+Atom-Feed, Sitemap und [strukturierten Daten](/de/tutorials/structured-data.html):
 
 ```bash
 npx @nera-static/nera new my-blog --starter blog
@@ -228,6 +228,11 @@ Du willst die Liste lieber selbst schreiben? Sieh dir
   liest das `date:` eines Beitrags, nicht `createdAt`, also gib jedem Beitrag
   eines, und nimm die Beiträge dieses Tutorials per URL mit
   `include: ['/posts/*']` auf.
+- **Strukturierte Daten:** Sag Suchmaschinen, wer den Blog schreibt und wann
+  jeder Beitrag erschienen ist, mit
+  [Strukturierte Daten für Suchmaschinen](/de/tutorials/structured-data.html).
+  Markiere jeden Beitrag mit `is_blog_en: true` und gib ihm, wie für den Feed,
+  ein `date:`.
 - **Bilder und Code:** `@nera-static/plugin-images` macht aus deinen Fotos
   responsive Bilder ([Tutorial](/de/tutorials/responsive-images.html)), und
   `@nera-static/plugin-code-blocks` (Syntax-Highlighting) findest du ebenfalls im

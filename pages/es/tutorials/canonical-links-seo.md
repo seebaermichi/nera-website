@@ -58,6 +58,9 @@ una sola advertencia durante la compilación:
 `@nera-static/plugin-feed` lee el mismo origen (`origin`, si no, `app_origin`),
 así que una sola configuración sirve para ambos: consulta
 [Añadir un feed RSS o Atom](/es/tutorials/add-a-feed.html).
+`@nera-static/plugin-structured-data` también lo lee, para las URLs absolutas
+de su JSON-LD: consulta
+[Datos estructurados para buscadores](/es/tutorials/structured-data.html).
 
 Si tu sitio se sirve desde un subdirectorio, `base_path` de `config/app.yaml` también
 forma parte de la URL. Las URLs canónicas y alternativas se construyen como origen +

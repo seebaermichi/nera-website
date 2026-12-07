@@ -664,6 +664,9 @@ einem Layout.
 
 ## Weiter
 
+- [Strukturierte Daten für Suchmaschinen](/de/tutorials/structured-data.html)
+  sagt Suchmaschinen, wer die Seite betreibt: dein Unternehmen, seine Adresse
+  und seine Öffnungszeiten.
 - [Eine Navigation mit aktiven Zuständen bauen](/de/tutorials/custom-navigation.html)
   ergänzt ein Hauptmenü, sobald aus der einen Seite ein paar werden.
 - [Wie diese Website gebaut ist](/de/tutorials/how-this-site-is-built.html)
