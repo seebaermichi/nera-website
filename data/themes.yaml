@@ -66,3 +66,10 @@
       de: Eine Firmenwebsite für Handwerksbetriebe — Tischlereien, Dachdecker, Installateure und Monteure.
       es: Un sitio de empresa para oficios — carpinteros, techadores, fontaneros e instaladores.
   readme: https://github.com/seebaermichi/nera-theme-werkbank#readme
+- name: Tresen
+  package: '@nera-static/theme-tresen'
+  audience:
+      en: A business site for cafés and restaurants — picture first, menu cards and opening hours.
+      de: Eine Website für Cafés und Restaurants — Bild zuerst, Speisekarten und Öffnungszeiten.
+      es: Un sitio para cafeterías y restaurantes — la imagen primero, cartas y horarios.
+  readme: https://github.com/seebaermichi/nera-theme-tresen#readme
