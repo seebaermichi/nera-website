@@ -231,3 +231,6 @@ ruta listada coincide con ella, así que no hay nada que excluir.
 muestra cómo plugin-stacks trabaja junto con los demás plugins de este sitio.
 Para unir secciones enteras en una sola página con scroll, consulta
 [Construye un sitio de una sola página](/es/tutorials/one-page-site.html).
+Para elegir páginas para una lista "Entradas populares" o "Empieza aquí"
+marcándolas en su frontmatter, consulta
+[Destaca tu contenido más popular](/es/tutorials/highlight-popular-content.html).

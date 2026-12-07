@@ -235,3 +235,6 @@ zeigt, wie plugin-stacks auf dieser Website mit den anderen Plugins
 zusammenspielt. Wie du stattdessen ganze Abschnitte zu einer scrollenden Seite
 zusammenfügst, zeigt
 [Eine One-Page-Website bauen](/de/tutorials/one-page-site.html).
+Wie du Seiten für eine Liste "Beliebte Beiträge" oder "Hier anfangen"
+auswählst, indem du sie in ihrem Frontmatter markierst, zeigt
+[Hebe deine beliebtesten Inhalte hervor](/de/tutorials/highlight-popular-content.html).
