@@ -230,4 +230,6 @@ matches it, so nothing needs excluding.
 [How this website is built](/tutorials/how-this-site-is-built.html) shows how
 plugin-stacks works together with the other plugins on this site. To merge
 whole sections into one scrolling page instead, see
-[Build a one-page site](/tutorials/one-page-site.html).
+[Build a one-page site](/tutorials/one-page-site.html). To pick pages for
+a "Popular posts" or "Start here" list by marking them in their frontmatter,
+see [Highlight your popular content](/tutorials/highlight-popular-content.html).
