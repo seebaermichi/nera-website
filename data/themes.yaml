@@ -66,6 +66,13 @@
       de: Eine Firmenwebsite für Handwerksbetriebe — Tischlereien, Dachdecker, Installateure und Monteure.
       es: Un sitio de empresa para oficios — carpinteros, techadores, fontaneros e instaladores.
   readme: https://github.com/seebaermichi/nera-theme-werkbank#readme
+- name: Sprechzeit
+  package: '@nera-static/theme-sprechzeit'
+  audience:
+      en: A quiet business site for practices and consultancies — team portraits, a first visit and opening hours.
+      de: Eine ruhige Website für Praxen und Beratungen — Teamporträts, der erste Besuch und Sprechzeiten.
+      es: Un sitio tranquilo para consultas y asesorías — retratos del equipo, la primera visita y horarios.
+  readme: https://github.com/seebaermichi/nera-theme-sprechzeit#readme
 - name: Tresen
   package: '@nera-static/theme-tresen'
   audience:
