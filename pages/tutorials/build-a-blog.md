@@ -219,6 +219,10 @@ Prefer to write the list yourself? See
 - **Sitemap:** set your site's origin as in
   [Add canonical links for SEO](/tutorials/canonical-links-seo.html), then add
   `@nera-static/plugin-sitemap` from the [plugin catalog](/plugins/index.html).
+- **Feed:** let readers follow the blog in a feed reader with
+  [Add an RSS or Atom feed](/tutorials/add-a-feed.html). The feed reads a
+  post's `date:`, not `createdAt`, so give each post one, and pick up the
+  posts of this tutorial by URL with `include: ['/posts/*']`.
 - **Images and code:** `@nera-static/plugin-images` turns your photos into
   responsive images ([tutorial](/tutorials/responsive-images.html)), and
   `@nera-static/plugin-code-blocks` (syntax highlighting) is in the
