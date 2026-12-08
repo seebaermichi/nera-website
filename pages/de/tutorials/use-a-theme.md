@@ -61,8 +61,10 @@ Ordner (`views/layouts/`, `views/pages/` und `assets/`), und jede View kommt
 aus dem Paket in `node_modules/`.
 
 Du willst auch Beispielseiten für Leistungen, Öffnungszeiten und Kontakt? Der
-Starter business bringt dasselbe Theme mit ihnen:
-`npx @nera-static/nera new my-site --starter business`.
+Starter business bringt dasselbe Theme mit ihnen, in seinem Standard-Look
+Plain: `npx @nera-static/nera new my-site --starter business --variant plain`,
+oder drück bei seiner Frage „Which look?“ Enter. Seine anderen Looks nutzen
+andere Themes (siehe [Starter-Kits](/de/docs/cli.html#starter-kits)).
 
 ## 2. Den ersten Build sauber machen
 

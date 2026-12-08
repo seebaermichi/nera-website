@@ -8,9 +8,9 @@ keywords: nera one-page, landing page, plugin-one-page, plugin-page-navigation, 
 tags: plugins, one-page, forms
 pagination_order: 11
 createdAt: 2026-10-25
-verified_on: 2026-12-07
+verified_on: 2026-12-08
 verified_with:
-    nera: 1.33.0
+    nera: 1.33.1
     plugin-one-page: 3.1.0
     plugin-page-navigation: 2.6.0
     plugin-contact-form: 2.0.0

@@ -8,14 +8,14 @@ keywords: nera theme, theme-business, theme-blog, theme-stack, theme-ansitz, the
 tags: themes, getting-started
 pagination_order: 14
 createdAt: 2026-11-22
-verified_on: 2026-12-07
+verified_on: 2026-12-08
 verified_with:
     theme-business: 3.0.0
     theme-blog: 3.0.0
     theme-stack: 3.0.0
     theme-ansitz: 2.0.0
     theme-umwege: 2.0.0
-    nera: 1.33.0
+    nera: 1.33.1
     core: 4.21.0
 ---
 A Nera theme is an npm package: layouts, page types, partials, a stylesheet
@@ -68,8 +68,10 @@ layout of its own: `theme/` holds only empty folders (`views/layouts/`,
 `node_modules/`.
 
 Want sample pages for services, opening hours and contact as well? The
-business starter brings the same theme with them:
-`npx @nera-static/nera new my-site --starter business`.
+business starter brings the same theme with them in its default look, Plain:
+`npx @nera-static/nera new my-site --starter business --variant plain`, or
+press Enter at its question "Which look?". Its other looks use other themes
+(see [starter kits](/docs/cli.html#starter-kits)).
 
 ## 2. Make the first build clean
 

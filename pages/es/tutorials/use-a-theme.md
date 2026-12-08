@@ -60,8 +60,10 @@ recibe ningún layout propio: `theme/` contiene solo carpetas vacías
 en `node_modules/`.
 
 ¿Quieres también páginas de ejemplo para servicios, horario y contacto? El
-kit de inicio business trae el mismo tema con ellas:
-`npx @nera-static/nera new my-site --starter business`.
+kit de inicio business trae el mismo tema con ellas en su look por defecto,
+Plain: `npx @nera-static/nera new my-site --starter business --variant plain`,
+o pulsa Enter en su pregunta «Which look?». Sus otros looks usan otros temas
+(consulta [starter kits](/es/docs/cli.html#starter-kits)).
 
 ## 2. Una primera compilación limpia
 
