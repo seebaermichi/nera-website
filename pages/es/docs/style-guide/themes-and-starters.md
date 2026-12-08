@@ -199,6 +199,7 @@ nera-starter-<name>/
 ├── config/                   # app.yaml, theme.yaml y la configuración de cada plugin
 ├── theme/                    # los archivos propios del sitio de ejemplo: overrides de seams, vistas vendor, imágenes
 ├── assets/  plugins/  .neraignore   # solo cuando el sitio de ejemplo los necesita
+├── variants/<id>/            # solo en un starter con varios looks: los archivos propios de cada look
 ├── test/
 │   ├── package.test.js       # el paquete: nombre, files, nera.starter, dependencias
 │   └── scaffold.test.js      # nera new --starter sobre este repositorio, luego un build limpio
@@ -227,6 +228,64 @@ nera-starter-<name>/
   versión con la que se creó.
 - `files` lista las carpetas copiadas y `CHANGELOG.md`, y deja fuera lo que
   escribe un build, como `!theme/assets/search-index*.json`.
+- **Un starter con varios looks los declara como variantes del starter.**
+  Los archivos que comparten todos los looks quedan en la raíz; cada look
+  guarda los suyos en `variants/<id>/`, el look por defecto incluido, y
+  `files` lista `variants`:
+
+  ```text
+  nera-starter-business/
+  ├── pages/  config/  theme/   # compartidos por todos los looks
+  └── variants/
+      ├── plain/                # el look por defecto: sus propios config/, pages/, theme/
+      ├── werkbank/
+      ├── sprechzeit/
+      └── tresen/
+  ```
+
+  `nera new` copia primero las entradas comunes y luego, encima, las mismas
+  entradas (`pages/`, `config/`, `theme/`, `assets/`, `plugins/`,
+  `.neraignore`) del `variants/<id>/` elegido, archivo por archivo; nada más
+  de `variants/` se copia. Por eso el `config/app.yaml` de una variante
+  sustituye entero al de la raíz y lleva todas las claves, `theme:`
+  incluida. Los looks se declaran en `nera.starter.variants`, con un
+  `default` (se muestran dos de los cuatro del starter business):
+
+  ```json
+  "nera": {
+      "starter": {
+          "label": "Business",
+          "description": "A ready-to-edit Nera site for a small business in four looks: …",
+          "default": "plain",
+          "variants": [
+              {
+                  "id": "plain",
+                  "label": "Plain",
+                  "description": "Shops and studios",
+                  "dependencies": ["@nera-static/theme-business"]
+              },
+              {
+                  "id": "werkbank",
+                  "label": "Werkbank",
+                  "description": "Trades",
+                  "dependencies": ["@nera-static/theme-werkbank"]
+              }
+          ]
+      }
+  }
+  ```
+
+  Un `id` son letras minúsculas, dígitos y guiones, sin empezar por guion, y
+  es lo que acepta `--variant`; `label` es obligatorio y `description`
+  opcional, y ambos aparecen en la pregunta «Which look?»; `default` nombra
+  el look que `nera new` toma sin elección. Las `dependencies` de una
+  variante son **nombres** de paquete: los rangos viven solo en las
+  `dependencies` de primer nivel, que contienen los paquetes de todos los
+  looks. Un sitio nuevo recibe las comunes (las que ninguna variante
+  nombra) más las del look elegido, así que el tema de otro look se queda
+  fuera. `nera new` rechaza una declaración no válida (sin `default`, uno
+  desconocido, un id repetido, un nombre que falta en `dependencies`) antes
+  de escribir nada.
 - **Un starter no copia ningún script de plugin.** Un script como el de la
   búsqueda o el del formulario de contacto viene de su plugin mediante
   `getAssets`, servido en `public/_nera/<plugin>.js`, y el layout lo enlaza
@@ -264,6 +323,11 @@ también donde termina el README, con el mismo texto que el nuevo
 propietario acaba de ver. Es una lista
 numerada corta de lo que el nuevo propietario debe cambiar primero: el
 `origin` del sitio, los textos legales, el autor.
+
+Una variante del starter puede traer su propia sección `## First steps` en
+`variants/<id>/README.md` (solo se lee esa sección, y el archivo no se copia
+al sitio); `nera new` la imprime entonces en lugar de la del starter. Sin
+ella, se imprime la sección del README del starter para cada look.
 
 ## Versiones
 

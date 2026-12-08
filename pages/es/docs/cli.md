@@ -28,6 +28,8 @@ y `--name "<site name>"` y `--lang <code>` fijan `name` y `lang` en `config/app.
 npx @nera-static/nera new my-blog --starter blog --name "Mi blog" --lang es
 ```
 
+`--variant <id>` elige uno de los looks de un starter que tiene varios, por
+ejemplo `--starter business --variant werkbank`; necesita `--starter`.
 `--no-install` omite el `npm install` del final; ejecútalo tú más tarde.
 
 En una terminal, sin `--starter` ni `--yes`, `nera new` pregunta qué estás
@@ -170,8 +172,9 @@ ninguna página muestra una clave de traducción sin traducir.
 Los paquetes y repositorios de GitHub se descargan con
 `npm pack --ignore-scripts`, así que no se ejecuta ningún script del starter.
 Un starter es un paquete cuyo `package.json` tiene un campo `nera.starter`
-(`{ "label": "…", "description": "…" }`); cualquier otra cosa se rechaza antes
-de escribir nada. Un starter que fija `theme:` en su `config/app.yaml` omite
+(`{ "label": "…", "description": "…" }`, más `variants` y `default` en un
+starter con varios looks, ver abajo); cualquier otra cosa se rechaza antes de
+escribir nada. Un starter que fija `theme:` en su `config/app.yaml` omite
 las plantillas de inicio del andamiaje, igual que `--theme`.
 
 Ejecuta `nera new my-site` en una terminal y, en cambio, pregunta:
@@ -209,11 +212,36 @@ sencillo sin preguntar. `--starter stack`, `ansitz` o `umwege` elige
 directamente uno de los otros tres.
 
 Un starter puede traer varios looks, sus **variantes**
-(`nera.starter.variants` en su `package.json`). `--variant <id>` elige uno; en
-una terminal, sin `--yes` ni `--variant`, `nera new` pregunta «Which look?»
-después de descargar el starter (Enter toma el valor por defecto del starter).
-Con `--yes`, o sin terminal, se usa el look por defecto. `--variant` necesita
-`--starter`, y un starter sin variantes lo rechaza.
+(`nera.starter.variants` en su `package.json`): páginas de ejemplo comunes y,
+para cada look, su propio tema, su configuración y sus imágenes. `nera new`
+copia los archivos comunes, luego los del look elegido encima, añade las
+dependencias comunes más las del look elegido (el tema de otro look se queda
+fuera del sitio) e imprime la sección `## First steps` propia del look cuando
+la tiene, si no la del starter. `--variant <id>` elige el look:
+
+```bash
+npx @nera-static/nera new shop --starter business --variant werkbank
+```
+
+En una terminal, sin `--yes` ni `--variant`, `nera new` pregunta después de
+descargar el starter (en el selector completo, después del nombre y el idioma
+del sitio):
+
+```text
+Which look?
+  1) Plain — Shops and studios (plain)
+  2) Werkbank — Trades (werkbank)
+  3) Sprechzeit — Practices and consultancies (sprechzeit)
+  4) Tresen — Cafés and restaurants (tresen)
+Choose 1–4 [1]:
+```
+
+El look por defecto del starter va primero y Enter lo elige; un número o un id
+elige otro, y Ctrl-C no crea nada. Con `--yes`, o sin terminal, se usa el look
+por defecto y no se pregunta nada. `--variant` necesita `--starter`. Un id que
+el starter no declara falla nombrando los que sí declara
+(`Choose one of: plain, werkbank, sprechzeit, tresen.`), y un starter sin
+variantes rechaza `--variant`; ambos fallan antes de escribir nada.
 
 Los starters oficiales:
 
@@ -222,7 +250,7 @@ Los starters oficiales:
 | `ansitz` | Un blog de fotografía sobre `@nera-static/theme-ansitz` con fotografías, una serie, etiquetas, un archivo, búsqueda, un feed Atom y un sitemap | [Ansitz](/themes/blog/ansitz/) |
 | `blank` | Un layout accesible, sin tema | — |
 | `blog` | Un blog sobre `@nera-static/theme-blog` 2.x con una serie, etiquetas, un archivo por años, búsqueda, un feed Atom y un sitemap | [Plain](/themes/blog/plain/) |
-| `business` | Un sitio para una pequeña empresa sobre `@nera-static/theme-business` con servicios, horario de apertura y un formulario de contacto | — |
+| `business` | Un sitio para una pequeña empresa con servicios, horario de apertura y un formulario de contacto, en cuatro looks: `plain` (el predeterminado, `@nera-static/theme-business`) para tiendas y estudios, `werkbank` (`@nera-static/theme-werkbank`) para oficios, `sprechzeit` (`@nera-static/theme-sprechzeit`) para consultas y asesorías, `tresen` (`@nera-static/theme-tresen`) para cafés y restaurantes | — |
 | `portfolio` | El portfolio de un diseñador sobre `@nera-static/theme-business` con proyectos en galerías de imágenes, una página «sobre mí» y un formulario de contacto | — |
 | `stack` | Un blog para desarrolladores sobre `@nera-static/theme-stack` con dos series, código resaltado, etiquetas, un archivo, búsqueda, un feed Atom y un sitemap | [Stack](/themes/blog/stack/) |
 | `umwege` | Un blog de viajes sobre `@nera-static/theme-umwege` con datos del viaje, lugares, una serie, fotografías, etiquetas, un archivo, búsqueda, un feed Atom y un sitemap | [Umwege](/themes/blog/umwege/) |

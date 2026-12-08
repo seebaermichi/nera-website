@@ -202,6 +202,7 @@ nera-starter-<name>/
 ├── config/                   # app.yaml, theme.yaml und die Konfiguration jedes Plugins
 ├── theme/                    # die eigenen Dateien der Beispiel-Website: Seam-Overrides, Vendor-Views, Bilder
 ├── assets/  plugins/  .neraignore   # nur wenn die Beispiel-Website sie braucht
+├── variants/<id>/            # nur bei einem Starter mit mehreren Looks: die eigenen Dateien jedes Looks
 ├── test/
 │   ├── package.test.js       # das Paket: Name, files, nera.starter, Abhängigkeiten
 │   └── scaffold.test.js      # nera new --starter auf dieses Repository, dann ein sauberer Build
@@ -230,6 +231,65 @@ nera-starter-<name>/
   Website die Version, mit der sie angelegt wurde.
 - `files` führt die kopierten Ordner und `CHANGELOG.md` und lässt weg, was
   ein Build schreibt, etwa `!theme/assets/search-index*.json`.
+- **Ein Starter mit mehreren Looks deklariert sie als Starter-Varianten.**
+  Die Dateien, die alle Looks teilen, bleiben im Wurzelverzeichnis; jeder
+  Look hat seine eigenen unter `variants/<id>/`, der Standard-Look
+  eingeschlossen, und `files` führt `variants`:
+
+  ```text
+  nera-starter-business/
+  ├── pages/  config/  theme/   # von allen Looks geteilt
+  └── variants/
+      ├── plain/                # der Standard-Look: eigene config/, pages/, theme/
+      ├── werkbank/
+      ├── sprechzeit/
+      └── tresen/
+  ```
+
+  `nera new` kopiert zuerst die gemeinsamen Einträge, dann dieselben
+  Einträge (`pages/`, `config/`, `theme/`, `assets/`, `plugins/`,
+  `.neraignore`) aus dem gewählten `variants/<id>/` darüber, Datei für
+  Datei; sonst wird nichts unter `variants/` kopiert. Die
+  `config/app.yaml` einer Variante ersetzt deshalb die aus dem
+  Wurzelverzeichnis ganz und trägt jeden Schlüssel, `theme:` eingeschlossen.
+  Die Looks stehen in `nera.starter.variants`, mit einem `default` (zwei der
+  vier Looks des Business-Starters gezeigt):
+
+  ```json
+  "nera": {
+      "starter": {
+          "label": "Business",
+          "description": "A ready-to-edit Nera site for a small business in four looks: …",
+          "default": "plain",
+          "variants": [
+              {
+                  "id": "plain",
+                  "label": "Plain",
+                  "description": "Shops and studios",
+                  "dependencies": ["@nera-static/theme-business"]
+              },
+              {
+                  "id": "werkbank",
+                  "label": "Werkbank",
+                  "description": "Trades",
+                  "dependencies": ["@nera-static/theme-werkbank"]
+              }
+          ]
+      }
+  }
+  ```
+
+  Eine `id` besteht aus Kleinbuchstaben, Ziffern und Bindestrichen, beginnt
+  nicht mit einem Bindestrich und ist das, was `--variant` nimmt; `label` ist
+  Pflicht und `description` optional, beide zeigt die Frage „Which look?“;
+  `default` nennt den Look, den `nera new` ohne Auswahl nimmt. Die
+  `dependencies` einer Variante sind Paket**namen**: Die Versionsbereiche
+  stehen nur in den `dependencies` auf oberster Ebene, die die Pakete aller
+  Looks enthalten. Eine neue Website bekommt die gemeinsamen (die keine
+  Variante nennt) und die des gewählten Looks, sodass das Theme eines anderen
+  Looks draußen bleibt. `nera new` lehnt eine ungültige Deklaration (kein
+  `default`, ein unbekannter, eine doppelte ID, ein Name, der in
+  `dependencies` fehlt) ab, bevor irgendetwas geschrieben wird.
 - **Ein Starter kopiert kein Plugin-Skript.** Ein Skript wie das der Suche
   oder des Kontaktformulars kommt von seinem Plugin über `getAssets`,
   ausgeliefert unter `public/_nera/<plugin>.js`, und das Layout bindet es
@@ -268,6 +328,12 @@ letzter Abschnitt ist er auch das Ende der README, mit demselben Text, den
 der neue Besitzer eben gesehen hat. Er ist eine kurze
 nummerierte Liste dessen, was der neue Besitzer zuerst ändern muss: die
 `origin` der Website, die Rechtstexte, der Autor.
+
+Eine Starter-Variante kann eigene `## First steps` in
+`variants/<id>/README.md` mitbringen (nur dieser Abschnitt wird gelesen, und
+die Datei wird nicht in die Website kopiert); `nera new` gibt dann sie aus
+statt der des Starters. Ohne sie wird für jeden Look der Abschnitt aus der
+README des Starters ausgegeben.
 
 ## Versionierung
 

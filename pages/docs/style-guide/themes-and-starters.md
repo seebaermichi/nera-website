@@ -193,6 +193,7 @@ nera-starter-<name>/
 ├── config/                   # app.yaml, theme.yaml and every plugin's config
 ├── theme/                    # the sample site's own files: seam overrides, vendor views, images
 ├── assets/  plugins/  .neraignore   # only when the sample site needs them
+├── variants/<id>/            # only for a starter with several looks: each look's own files
 ├── test/
 │   ├── package.test.js       # the package: name, files, nera.starter, dependencies
 │   └── scaffold.test.js      # nera new --starter on this repo, then a clean build
@@ -221,6 +222,63 @@ nera-starter-<name>/
   version it was created with.
 - `files` lists the copied folders and `CHANGELOG.md`, and leaves out what a
   build writes, such as `!theme/assets/search-index*.json`.
+- **A starter with several looks declares them as starter variants.** The
+  files every look shares stay at the root; each look keeps its own under
+  `variants/<id>/`, the default look included, and `files` lists
+  `variants`:
+
+  ```text
+  nera-starter-business/
+  ├── pages/  config/  theme/   # shared by every look
+  └── variants/
+      ├── plain/                # the default look: its own config/, pages/, theme/
+      ├── werkbank/
+      ├── sprechzeit/
+      └── tresen/
+  ```
+
+  `nera new` copies the shared entries first, then the same entries
+  (`pages/`, `config/`, `theme/`, `assets/`, `plugins/`, `.neraignore`) of
+  the chosen `variants/<id>/` over them, file by file; nothing else under
+  `variants/` is copied. A variant's `config/app.yaml` therefore replaces the
+  root's whole, so it carries every key, `theme:` included. The looks are
+  declared in `nera.starter.variants`, with a `default` (two of the business
+  starter's four shown):
+
+  ```json
+  "nera": {
+      "starter": {
+          "label": "Business",
+          "description": "A ready-to-edit Nera site for a small business in four looks: …",
+          "default": "plain",
+          "variants": [
+              {
+                  "id": "plain",
+                  "label": "Plain",
+                  "description": "Shops and studios",
+                  "dependencies": ["@nera-static/theme-business"]
+              },
+              {
+                  "id": "werkbank",
+                  "label": "Werkbank",
+                  "description": "Trades",
+                  "dependencies": ["@nera-static/theme-werkbank"]
+              }
+          ]
+      }
+  }
+  ```
+
+  An `id` is lowercase letters, digits and dashes, not starting with a dash,
+  and is what `--variant` takes; `label` is required and `description`
+  optional, both shown by the "Which look?" question; `default` names the
+  look `nera new` takes without a choice. A variant's `dependencies` are
+  package **names**: the ranges live only in the top-level `dependencies`,
+  which hold every look's packages. A new site gets the shared ones (those
+  no variant names) plus the chosen look's, so another look's theme stays
+  out. `nera new` refuses an invalid declaration (no `default`, an unknown
+  one, a duplicate id, a name missing from `dependencies`) before anything
+  is written.
 - **A starter copies no plugin script.** A script such as the search or the
   contact form script comes from its plugin through `getAssets`, served under
   `public/_nera/<plugin>.js`, and the layout links it there. A copy in
@@ -256,6 +314,11 @@ the site is created, from its heading to the next `#` or `##` heading, its
 `###` subsections included; as the last section it is also where the README
 ends, with the same text the new owner just saw. It is a short numbered
 list of what the new owner must change first: the site's `origin`, the legal pages, the author.
+
+A starter variant may bring its own `## First steps` in
+`variants/<id>/README.md` (only that section is read, and the file is not
+copied into the site); `nera new` then prints it instead of the starter's.
+Without one, the starter's README's section is printed for every look.
 
 ## Versioning
 

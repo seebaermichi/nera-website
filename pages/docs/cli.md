@@ -29,6 +29,8 @@ and `--name "<site name>"` and `--lang <code>` set `name` and `lang` in
 npx @nera-static/nera new my-blog --starter blog --name "My Blog" --lang de
 ```
 
+`--variant <id>` picks one look of a starter that has several, such as
+`--starter business --variant werkbank`; it needs `--starter`.
 `--no-install` skips the `npm install` at the end; run it yourself later.
 
 On a terminal, without `--starter` or `--yes`, `nera new` asks what you are
@@ -161,7 +163,8 @@ shows a raw translation key.
 Packages and GitHub repositories are downloaded with
 `npm pack --ignore-scripts`, so no script of the starter runs. A starter is a
 package whose `package.json` has a `nera.starter` field
-(`{ "label": "…", "description": "…" }`); anything else is refused before
+(`{ "label": "…", "description": "…" }`, plus `variants` and `default`
+for a starter with several looks, see below); anything else is refused before
 anything is written. A starter that sets `theme:` in its `config/app.yaml`
 leaves out the scaffold's starter templates, as `--theme` does.
 
@@ -199,12 +202,37 @@ picks another. With `--yes`, or without a terminal, `--starter blog` is the
 plain blog without asking. `--starter stack`, `ansitz` or `umwege` chooses
 one of the other three directly.
 
-A starter can carry several looks, its **variants** (`nera.starter.variants`
-in its `package.json`). `--variant <id>` picks one; on a terminal, without
-`--yes` or `--variant`, `nera new` asks "Which look?" after downloading the
-starter (Enter takes the starter's default). With `--yes`, or without a
-terminal, the default look is used. `--variant` needs `--starter`, and a
-starter without variants refuses it.
+A starter can carry several looks, its **variants**
+(`nera.starter.variants` in its `package.json`): shared sample pages, and
+each look's own theme, config and pictures. `nera new` copies the shared
+files, then the chosen look's over them, adds the shared dependencies plus
+the chosen look's (another look's theme stays out of the site), and prints
+the look's own `## First steps` when it has one, else the starter's.
+`--variant <id>` picks the look:
+
+```bash
+npx @nera-static/nera new shop --starter business --variant werkbank
+```
+
+On a terminal, without `--yes` or `--variant`, `nera new` asks after
+downloading the starter (in the full picker, after the site name and
+language):
+
+```text
+Which look?
+  1) Plain — Shops and studios (plain)
+  2) Werkbank — Trades (werkbank)
+  3) Sprechzeit — Practices and consultancies (sprechzeit)
+  4) Tresen — Cafés and restaurants (tresen)
+Choose 1–4 [1]:
+```
+
+The starter's default look comes first and Enter takes it; a number or an id
+picks another, and Ctrl-C creates nothing. With `--yes`, or without a
+terminal, the default look is used and nothing is asked. `--variant` needs
+`--starter`. An id the starter does not declare fails with the ones it does
+(`Choose one of: plain, werkbank, sprechzeit, tresen.`), and a starter
+without variants refuses `--variant`; both fail before anything is written.
 
 The official starters:
 
@@ -213,7 +241,7 @@ The official starters:
 | `ansitz` | A photo blog on `@nera-static/theme-ansitz` with photographs, a series, tags, an archive, search, an Atom feed and a sitemap | [Ansitz](/themes/blog/ansitz/) |
 | `blank` | One accessible layout, no theme | — |
 | `blog` | A blog on `@nera-static/theme-blog` 2.x with a series, tags, an archive by year, search, an Atom feed and a sitemap | [Plain](/themes/blog/plain/) |
-| `business` | A small-business site on `@nera-static/theme-business` with services, opening hours and a contact form | — |
+| `business` | A small-business site with services, opening hours and a contact form, in four looks: `plain` (the default, `@nera-static/theme-business`) for shops and studios, `werkbank` (`@nera-static/theme-werkbank`) for trades, `sprechzeit` (`@nera-static/theme-sprechzeit`) for practices and consultancies, `tresen` (`@nera-static/theme-tresen`) for cafés and restaurants | — |
 | `portfolio` | A designer's portfolio on `@nera-static/theme-business` with projects in image galleries, an about page and a contact form | — |
 | `stack` | A blog for developers on `@nera-static/theme-stack` with two series, highlighted code, tags, an archive, search, an Atom feed and a sitemap | [Stack](/themes/blog/stack/) |
 | `umwege` | A travel blog on `@nera-static/theme-umwege` with trip facts, places, a series, photographs, tags, an archive, search, an Atom feed and a sitemap | [Umwege](/themes/blog/umwege/) |

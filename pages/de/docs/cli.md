@@ -30,6 +30,8 @@ stattdessen mit einem fertigen Starter-Kit zum Anpassen (`ansitz`, `blank`,
 npx @nera-static/nera new my-blog --starter blog --name "Mein Blog" --lang de
 ```
 
+`--variant <id>` wählt einen Look eines Starters, der mehrere hat, etwa
+`--starter business --variant werkbank`; es braucht `--starter`.
 `--no-install` lässt das `npm install` am Ende weg; führe es später selbst aus.
 
 In einem Terminal, ohne `--starter` oder `--yes`, fragt `nera new`, was du
@@ -171,8 +173,9 @@ sodass keine Seite einen rohen Übersetzungsschlüssel zeigt.
 Pakete und GitHub-Repositories werden mit `npm pack --ignore-scripts`
 heruntergeladen, es läuft also kein Skript des Starters. Ein Starter ist ein
 Paket, dessen `package.json` ein Feld `nera.starter` hat
-(`{ "label": "…", "description": "…" }`); alles andere wird abgelehnt, bevor
-irgendetwas geschrieben wird. Ein Starter, der in seiner `config/app.yaml`
+(`{ "label": "…", "description": "…" }`, dazu `variants` und `default` bei
+einem Starter mit mehreren Looks, siehe unten); alles andere wird abgelehnt,
+bevor irgendetwas geschrieben wird. Ein Starter, der in seiner `config/app.yaml`
 `theme:` setzt, lässt die Starter-Templates des Scaffolds weg, wie `--theme`.
 
 Führst du `nera new my-site` in einem Terminal aus, fragt es stattdessen:
@@ -210,11 +213,39 @@ ein Name wählt einen anderen. Mit `--yes` oder ohne Terminal ist
 oder `umwege` wählt direkt einen der anderen drei.
 
 Ein Starter kann mehrere Looks mitbringen, seine **Varianten**
-(`nera.starter.variants` in seiner `package.json`). `--variant <id>` wählt
-einen; in einem Terminal ohne `--yes` oder `--variant` fragt `nera new` nach
-dem Download des Starters „Which look?“ (Enter nimmt den Standard des
-Starters). Mit `--yes` oder ohne Terminal gilt der Standard-Look. `--variant`
-braucht `--starter`, und ein Starter ohne Varianten lehnt es ab.
+(`nera.starter.variants` in seiner `package.json`): gemeinsame Beispielseiten
+und für jeden Look sein eigenes Theme, seine Config und seine Bilder.
+`nera new` kopiert die gemeinsamen Dateien, dann die des gewählten Looks
+darüber, ergänzt die gemeinsamen Abhängigkeiten und die des gewählten Looks
+(das Theme eines anderen Looks bleibt draußen) und gibt die eigenen
+`## First steps` des Looks aus, wenn er welche hat, sonst die des Starters.
+`--variant <id>` wählt den Look:
+
+```bash
+npx @nera-static/nera new shop --starter business --variant werkbank
+```
+
+In einem Terminal ohne `--yes` oder `--variant` fragt `nera new` nach dem
+Download des Starters (in der vollen Auswahl nach Name und Sprache der
+Website):
+
+```text
+Which look?
+  1) Plain — Shops and studios (plain)
+  2) Werkbank — Trades (werkbank)
+  3) Sprechzeit — Practices and consultancies (sprechzeit)
+  4) Tresen — Cafés and restaurants (tresen)
+Choose 1–4 [1]:
+```
+
+Der Standard-Look des Starters steht zuerst, und Enter nimmt ihn; eine Nummer
+oder eine ID wählt einen anderen, und Strg-C erstellt nichts. Mit `--yes`
+oder ohne Terminal gilt der Standard-Look, und es wird nichts gefragt.
+`--variant` braucht `--starter`. Eine ID, die der Starter nicht deklariert,
+scheitert mit den IDs, die er hat
+(`Choose one of: plain, werkbank, sprechzeit, tresen.`), und ein Starter ohne
+Varianten lehnt `--variant` ab; beides scheitert, bevor irgendetwas
+geschrieben wird.
 
 Die offiziellen Starter:
 
@@ -223,7 +254,7 @@ Die offiziellen Starter:
 | `ansitz` | Ein Fotoblog auf `@nera-static/theme-ansitz` mit Fotografien, einer Serie, Tags, einem Archiv, Suche, einem Atom-Feed und einer Sitemap | [Ansitz](/themes/blog/ansitz/) |
 | `blank` | Ein barrierefreies Layout, kein Theme | — |
 | `blog` | Ein Blog auf `@nera-static/theme-blog` 2.x mit einer Serie, Tags, einem Archiv nach Jahren, Suche, einem Atom-Feed und einer Sitemap | [Plain](/themes/blog/plain/) |
-| `business` | Eine Website für ein kleines Unternehmen auf `@nera-static/theme-business` mit Leistungen, Öffnungszeiten und einem Kontaktformular | — |
+| `business` | Eine Website für ein kleines Unternehmen mit Leistungen, Öffnungszeiten und einem Kontaktformular, in vier Looks: `plain` (der Standard, `@nera-static/theme-business`) für Läden und Studios, `werkbank` (`@nera-static/theme-werkbank`) für Handwerksbetriebe, `sprechzeit` (`@nera-static/theme-sprechzeit`) für Praxen und Beratungen, `tresen` (`@nera-static/theme-tresen`) für Cafés und Restaurants | — |
 | `portfolio` | Ein Designer-Portfolio auf `@nera-static/theme-business` mit Projekten in Bildergalerien, einer Über-mich-Seite und einem Kontaktformular | — |
 | `stack` | Ein Blog für Entwickler auf `@nera-static/theme-stack` mit zwei Serien, hervorgehobenem Code, Tags, einem Archiv, Suche, einem Atom-Feed und einer Sitemap | [Stack](/themes/blog/stack/) |
 | `umwege` | Ein Reiseblog auf `@nera-static/theme-umwege` mit Reisedaten, Orten, einer Serie, Fotografien, Tags, einem Archiv, Suche, einem Atom-Feed und einer Sitemap | [Umwege](/themes/blog/umwege/) |
