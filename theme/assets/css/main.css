@@ -696,7 +696,20 @@ img, svg, video { max-width: 100%; height: auto; }
 }
 .plugin-card--cta { border-style: dashed; border-color: var(--color-border-strong); background: none; box-shadow: none; }
 
-/* Theme catalog: the plugin-card look with a screenshot on top. */
+/* Theme catalog: the plugin-card look with a screenshot on top, grouped
+   under one heading per kind of site (blog, business). */
+.theme-group__title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: var(--leading-tight);
+    color: var(--color-ink);
+    margin: var(--space-6) 0 0;
+}
+
+/* The cards above already end in their bottom padding. */
+.theme-group + .theme-group .theme-group__title { margin-top: 0; }
+
 .theme-cards {
     list-style: none;
     margin: 0;

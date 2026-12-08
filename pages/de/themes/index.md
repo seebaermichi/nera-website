@@ -3,7 +3,7 @@ layout: pages/themes.pug
 title: Themes
 slug: themes
 lang: de
-description: Die offiziellen @nera-static-Themes — vier Blog-Themes mit einem gemeinsamen Vertrag und Werkbank für Handwerksbetriebe.
+description: Die offiziellen @nera-static-Themes — vier Blog-Themes und vier Business-Themes, jede Gruppe mit einem gemeinsamen Vertrag, jedes mit Live-Demo.
 keywords: nera themes, nera-static, Static-Site-Generator-Themes, Blog-Theme, Business-Theme
 page_data: themes
 ---
@@ -17,7 +17,10 @@ für ein eigenes Theme; das Tutorial
 [Ein Theme verwenden und anpassen](/de/tutorials/use-a-theme.html) zeigt, wie
 Themes funktionieren.
 
-Werkbank ist ein Business-Theme für Handwerksbetriebe: Tischlereien,
-Dachdecker, Installateure und Monteure. Es übernimmt den Vertrag von
-`@nera-static/theme-business`, eine Firmenwebsite wechselt also allein über
-`theme:` dorthin. Ein Starter dafür folgt.
+Plain, Werkbank, Sprechzeit und Tresen sind für Firmenwebsites gemacht und
+teilen den Vertrag von `@nera-static/theme-business`, eine Firmenwebsite
+wechselt also allein über `theme:` zwischen ihnen. Der Business-Starter legt
+eine Website auf jedem der vier an: `--variant` wählt den Look, von der
+Bäckerei auf Plain über die Tischlerei auf Werkbank und die
+Physiotherapiepraxis auf Sprechzeit bis zum Café auf Tresen. In beiden
+Gruppen heißt der schlichte Look Plain.

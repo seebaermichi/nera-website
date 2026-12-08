@@ -1,5 +1,6 @@
 # The theme catalog of /themes/ and llms.txt, read by plugin-page-data.
 - name: Plain
+  group: blog
   package: '@nera-static/theme-blog'
   audience:
       en: A plain, general-purpose blog — black on white, system fonts, dates in the margin.
@@ -15,6 +16,7 @@
       de: Die Startseite des Plain-Demo-Blogs
       es: La página de inicio del blog de demostración Plain
 - name: Stack
+  group: blog
   package: '@nera-static/theme-stack'
   audience:
       en: A blog for developers, with series and highlighted code.
@@ -30,6 +32,7 @@
       de: Die Startseite des Stack-Demo-Blogs
       es: La página de inicio del blog de demostración Stack
 - name: Ansitz
+  group: blog
   package: '@nera-static/theme-ansitz'
   audience:
       en: A photo blog that puts large photographs first.
@@ -45,6 +48,7 @@
       de: Die Startseite des Ansitz-Demo-Fotoblogs
       es: La página de inicio del blog de fotografía de demostración Ansitz
 - name: Umwege
+  group: blog
   package: '@nera-static/theme-umwege'
   audience:
       en: A travel blog with trip facts, places and photographs.
@@ -59,24 +63,71 @@
       en: The home page of the Umwege demo travel blog
       de: Die Startseite des Umwege-Demo-Reiseblogs
       es: La página de inicio del blog de viajes de demostración Umwege
+- name: Plain
+  group: business
+  package: '@nera-static/theme-business'
+  audience:
+      en: A plain business site for shops, studios and small firms — black on white, system fonts, hairlines instead of boxes.
+      de: Eine schlichte Firmenwebsite für Läden, Studios und kleine Betriebe — schwarz auf weiß, Systemschriften, Haarlinien statt Kästen.
+      es: Un sitio de empresa sencillo para tiendas, estudios y pequeños negocios — negro sobre blanco, fuentes del sistema, líneas finas en lugar de cajas.
+  starters:
+      - business
+  variant: plain
+  demo: /themes/business/plain/
+  readme: https://github.com/seebaermichi/nera-theme-business#readme
+  image: /img/themes/business-plain.webp
+  alt:
+      en: The home page of the Plain demo business site, a bakery
+      de: Die Startseite der Plain-Demo-Firmenwebsite, einer Bäckerei
+      es: La página de inicio del sitio de empresa de demostración Plain, una panadería
 - name: Werkbank
+  group: business
   package: '@nera-static/theme-werkbank'
   audience:
       en: A business site for trades — joiners, roofers, plumbers and fitters.
       de: Eine Firmenwebsite für Handwerksbetriebe — Tischlereien, Dachdecker, Installateure und Monteure.
       es: Un sitio de empresa para oficios — carpinteros, techadores, fontaneros e instaladores.
+  starters:
+      - business
+  variant: werkbank
+  demo: /themes/business/werkbank/
   readme: https://github.com/seebaermichi/nera-theme-werkbank#readme
+  image: /img/themes/werkbank.webp
+  alt:
+      en: The home page of the Werkbank demo business site, a joinery
+      de: Die Startseite der Werkbank-Demo-Firmenwebsite, einer Tischlerei
+      es: La página de inicio del sitio de empresa de demostración Werkbank, una carpintería
 - name: Sprechzeit
+  group: business
   package: '@nera-static/theme-sprechzeit'
   audience:
       en: A quiet business site for practices and consultancies — team portraits, a first visit and opening hours.
       de: Eine ruhige Website für Praxen und Beratungen — Teamporträts, der erste Besuch und Sprechzeiten.
       es: Un sitio tranquilo para consultas y asesorías — retratos del equipo, la primera visita y horarios.
+  starters:
+      - business
+  variant: sprechzeit
+  demo: /themes/business/sprechzeit/
   readme: https://github.com/seebaermichi/nera-theme-sprechzeit#readme
+  image: /img/themes/sprechzeit.webp
+  alt:
+      en: The home page of the Sprechzeit demo business site, a physiotherapy practice
+      de: Die Startseite der Sprechzeit-Demo-Firmenwebsite, einer Physiotherapiepraxis
+      es: La página de inicio del sitio de empresa de demostración Sprechzeit, una consulta de fisioterapia
 - name: Tresen
+  group: business
   package: '@nera-static/theme-tresen'
   audience:
       en: A business site for cafés and restaurants — picture first, menu cards and opening hours.
       de: Eine Website für Cafés und Restaurants — Bild zuerst, Speisekarten und Öffnungszeiten.
       es: Un sitio para cafeterías y restaurantes — la imagen primero, cartas y horarios.
+  starters:
+      - business
+  variant: tresen
+  demo: /themes/business/tresen/
   readme: https://github.com/seebaermichi/nera-theme-tresen#readme
+  image: /img/themes/tresen.webp
+  alt:
+      en: The home page of the Tresen demo business site, a café
+      de: Die Startseite der Tresen-Demo-Firmenwebsite, eines Cafés
+      es: La página de inicio del sitio de empresa de demostración Tresen, una cafetería

@@ -33,6 +33,8 @@ translations:
         cta_browse_themes: Browse themes
         theme_card_demo: Demo
         theme_card_readme: README
+        themes_group_blog: Blog themes
+        themes_group_business: Business themes
         footer_built_with: Built with Nera
         footer_source: Source on GitHub
         footer_legal_label: Legal
@@ -76,6 +78,8 @@ translations:
         cta_browse_themes: Themes ansehen
         theme_card_demo: Demo
         theme_card_readme: README
+        themes_group_blog: Blog-Themes
+        themes_group_business: Business-Themes
         footer_built_with: Erstellt mit Nera
         footer_source: Quellcode auf GitHub
         footer_legal_label: Rechtliches
@@ -119,6 +123,8 @@ translations:
         cta_browse_themes: Ver temas
         theme_card_demo: Demo
         theme_card_readme: README
+        themes_group_blog: Temas de blog
+        themes_group_business: Temas de empresa
         footer_built_with: Creado con Nera
         footer_source: Código en GitHub
         footer_legal_label: Legal
