@@ -2,7 +2,8 @@
 // Each demo is scaffolded from its published starter (in the demo's variant,
 // for a starter with several looks) into a temp site, the overrides below turn
 // it into a demo (base path, noindex, nera.js.org's legal pages, a note in the
-// footer), and its build is copied into public/.
+// footer, a contact form that sends nothing), and its build is copied into
+// public/.
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -21,6 +22,22 @@ export const DEMOS = Object.freeze({
     stack: { id: 'stack', group: 'blog', name: 'stack', starter: '@nera-static/starter-stack', theme: 'Stack' },
     ansitz: { id: 'ansitz', group: 'blog', name: 'ansitz', starter: '@nera-static/starter-ansitz', theme: 'Ansitz' },
     umwege: { id: 'umwege', group: 'blog', name: 'umwege', starter: '@nera-static/starter-umwege', theme: 'Umwege' },
+    'business-plain': {
+        id: 'business-plain', group: 'business', name: 'plain',
+        starter: '@nera-static/starter-business', variant: 'plain', theme: 'Plain',
+    },
+    werkbank: {
+        id: 'werkbank', group: 'business', name: 'werkbank',
+        starter: '@nera-static/starter-business', variant: 'werkbank', theme: 'Werkbank',
+    },
+    sprechzeit: {
+        id: 'sprechzeit', group: 'business', name: 'sprechzeit',
+        starter: '@nera-static/starter-business', variant: 'sprechzeit', theme: 'Sprechzeit',
+    },
+    tresen: {
+        id: 'tresen', group: 'business', name: 'tresen',
+        starter: '@nera-static/starter-business', variant: 'tresen', theme: 'Tresen',
+    },
 })
 
 // nera.js.org's own legal pages, which every demo links instead of the
@@ -36,6 +53,11 @@ const SAMPLE_LEGAL_PAGES = ['imprint.md', 'privacy.md']
 
 const FOOTER_EXTRA = 'theme/views/partials/footer-extra.pug'
 const HEAD_EXTRA = 'theme/views/partials/head-extra.pug'
+const CONTACT_FORM_SEAM = 'theme/views/partials/contact-form.pug'
+
+// The starter's copy of plugin-contact-form's view, which the demo switches
+// off (starter-business ships one; the blog starters have no contact form).
+export const CONTACT_FORM_VIEW = 'theme/views/vendor/plugin-contact-form/contact-form.pug'
 
 // Every demo page stays out of search results. It goes through the
 // head-extra seam, not `app.robots`: plugin-feed treats a site-wide noindex
@@ -102,12 +124,15 @@ export function demoHeadExtra(source) {
     return appendToSeam(source, DEMO_ROBOTS)
 }
 
-// Markdown links to the deleted sample legal pages (starter-blog's home
-// names them) go to nera.js.org's pages instead.
-export function demoLegalLinks(markdown) {
+// Links to the deleted sample legal pages go to nera.js.org's pages
+// instead: Markdown links (starter-blog's home names them) and HTML hrefs
+// (starter-business's contact_consent translation links the privacy page).
+export function demoLegalLinks(source) {
     return LEGAL_LINKS.reduce(
-        (text, { sample, href }) => text.replaceAll(`](${sample})`, `](${href})`),
-        markdown,
+        (text, { sample, href }) => text
+            .replaceAll(`](${sample})`, `](${href})`)
+            .replaceAll(`href="${sample}"`, `href="${href}"`),
+        source,
     )
 }
 
@@ -123,6 +148,34 @@ export function demoLegalAdvice(markdown) {
     return markdown.replace(PLACEHOLDER_CLAUSE, 'replace them')
 }
 
+// The demo's contact form is shown but sends nothing: its submit button is
+// disabled and the client script, which would open a mail client addressed to
+// the starter's placeholder recipient, is not loaded. Each line must match
+// exactly once, so a changed view fails the build instead of shipping a live
+// form.
+const SUBMIT_BUTTON = /^([ \t]*button\.contact-form__submit\(type='submit')\)/gm
+const CLIENT_SCRIPT = /^[ \t]*script\(src='\/_nera\/contact-form\.js'\)[ \t]*(?:\n|$)/gm
+
+export const CONTACT_FORM_NOTE = 'p This is a demo: the form is switched off and sends nothing.'
+
+function replaceOnce(source, pattern, replacement, what) {
+    const found = source.match(pattern)?.length ?? 0
+    if (found !== 1) {
+        throw new Error(`${CONTACT_FORM_VIEW}: expected the ${what} once, found it ${found} times`)
+    }
+    return source.replace(pattern, replacement)
+}
+
+export function demoContactForm(source) {
+    const disabled = replaceOnce(source, SUBMIT_BUTTON, '$1, disabled)', 'submit button')
+    return replaceOnce(disabled, CLIENT_SCRIPT, '', 'client script')
+}
+
+// The contact-form seam: the starter's include stays, the note follows it.
+export function demoContactFormSeam(source) {
+    return appendToSeam(source, CONTACT_FORM_NOTE)
+}
+
 function rewrite(file, transform) {
     fs.writeFileSync(file, transform(fs.readFileSync(file, 'utf8')))
 }
@@ -136,11 +189,16 @@ function rewriteSeam(file, transform) {
 
 // Applies every override to a freshly scaffolded demo site in `siteDir`.
 export function applyDemoOverrides(siteDir, demo) {
-    rewrite(path.join(siteDir, 'config/app.yaml'), (text) => demoAppYaml(text, demo))
+    rewrite(path.join(siteDir, 'config/app.yaml'), (text) => demoLegalLinks(demoAppYaml(text, demo)))
     rewrite(path.join(siteDir, 'config/theme.yaml'), demoThemeYaml)
 
     rewriteSeam(path.join(siteDir, FOOTER_EXTRA), (text) => demoFooterExtra(text, demo))
     rewriteSeam(path.join(siteDir, HEAD_EXTRA), demoHeadExtra)
+
+    if (fs.existsSync(path.join(siteDir, CONTACT_FORM_VIEW))) {
+        rewrite(path.join(siteDir, CONTACT_FORM_VIEW), demoContactForm)
+        rewriteSeam(path.join(siteDir, CONTACT_FORM_SEAM), demoContactFormSeam)
+    }
 
     const pagesDir = path.join(siteDir, 'pages')
     for (const page of SAMPLE_LEGAL_PAGES) {

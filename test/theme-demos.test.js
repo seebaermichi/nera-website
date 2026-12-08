@@ -4,11 +4,15 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { parse } from 'yaml'
 import {
+    CONTACT_FORM_NOTE,
+    CONTACT_FORM_VIEW,
     DEMOS,
     DEMO_ROBOTS,
     applyDemoOverrides,
     demoAppYaml,
     demoBasePath,
+    demoContactForm,
+    demoContactFormSeam,
     demoFooterExtra,
     demoHeadExtra,
     demoLegalAdvice,
@@ -22,6 +26,15 @@ import {
 const FIXTURE = path.join(import.meta.dirname, 'fixtures/starter-blog')
 const fixture = (file) => fs.readFileSync(path.join(FIXTURE, file), 'utf8')
 
+// Real files of @nera-static/starter-business 2.0.0, as `nera new --variant
+// werkbank` lays them out: variants/werkbank/config/app.yaml and
+// pages/contact.md at the root (legal pages as stubs).
+const BUSINESS = path.join(import.meta.dirname, 'fixtures/starter-business')
+const business = (file) => fs.readFileSync(path.join(BUSINESS, file), 'utf8')
+
+const SUBMIT = 'button.contact-form__submit(type=\'submit\') #{tr(cf.submitLabel)}'
+const SCRIPT = 'script(src=\'/_nera/contact-form.js\')'
+
 const without = (object, ...keys) =>
     Object.fromEntries(Object.entries(object).filter(([key]) => !keys.includes(key)))
 
@@ -32,7 +45,9 @@ const LEGAL_LINKS = [
 
 describe('theme-demos', () => {
     it('every demo names its id, group, folder, starter and theme', () => {
-        expect(Object.keys(DEMOS)).toEqual(['plain', 'stack', 'ansitz', 'umwege'])
+        expect(Object.keys(DEMOS)).toEqual([
+            'plain', 'stack', 'ansitz', 'umwege', 'business-plain', 'werkbank', 'sprechzeit', 'tresen',
+        ])
         for (const [id, demo] of Object.entries(DEMOS)) {
             expect(demo.id).toBe(id)
             expect(demo.group).toMatch(/^(blog|business)$/)
@@ -53,6 +68,21 @@ describe('theme-demos', () => {
             expect(DEMOS[id].variant).toBeUndefined()
             expect(demoBasePath(DEMOS[id])).toBe(`/themes/blog/${id}`)
         }
+    })
+
+    it('the business demos are starter-business\'s four variants under /themes/business/<variant>', () => {
+        for (const [id, variant] of [
+            ['business-plain', 'plain'], ['werkbank', 'werkbank'], ['sprechzeit', 'sprechzeit'], ['tresen', 'tresen'],
+        ]) {
+            expect(DEMOS[id]).toMatchObject({
+                id, group: 'business', name: variant, starter: '@nera-static/starter-business', variant,
+            })
+            expect(demoBasePath(DEMOS[id])).toBe(`/themes/business/${variant}`)
+            expect(newArgs(DEMOS[id])).toEqual([
+                'new', id, '--starter', '@nera-static/starter-business', '--variant', variant, '--yes',
+            ])
+        }
+        expect(DEMOS['business-plain'].theme).toBe('Plain')
     })
 
     it('the base path is /themes/<group>/<name>, independent of the id', () => {
@@ -193,5 +223,92 @@ describe('theme-demos', () => {
         const seam = (name) => fs.readFileSync(path.join(site, `theme/views/partials/${name}.pug`), 'utf8')
         expect(seam('footer-extra')).toBe(`${demoNote(DEMOS.stack)}\n`)
         expect(seam('head-extra')).toBe(`${DEMO_ROBOTS}\n`)
+    })
+
+    it('HTML hrefs to the sample legal pages go to nera.js.org too (business contact_consent)', () => {
+        const result = demoLegalLinks(business('config/app.yaml'))
+        expect(business('config/app.yaml')).toMatch(/href="\/privacy\.html"/)
+        expect(result).toMatch(/<a href="https:\/\/nera\.js\.org\/privacy\.html">privacy notice<\/a>/)
+        expect(result).not.toMatch(/href="\/(imprint|privacy)\.html"/)
+        expect(parse(result).translations.en.contact_consent).toBe(
+            'Sending opens your own email program; nothing is sent by this website. '
+            + 'See our <a href="https://nera.js.org/privacy.html">privacy notice</a>.',
+        )
+    })
+
+    it('the contact form view: submit disabled, client script gone, everything else stays', () => {
+        const source = business(CONTACT_FORM_VIEW)
+        expect(source.split('\n').filter((line) => line.trim() === SUBMIT)).toHaveLength(1)
+        expect(source.split('\n').filter((line) => line.trim() === SCRIPT)).toHaveLength(1)
+
+        const result = demoContactForm(source)
+        expect(result).not.toContain(SCRIPT)
+        const disabled = 'button.contact-form__submit(type=\'submit\', disabled) #{tr(cf.submitLabel)}'
+        expect(result.split('\n')).toContain(`        ${disabled}`)
+        expect(result).toBe(source
+            .replace(SUBMIT, disabled)
+            .replace(`    ${SCRIPT}\n`, ''))
+    })
+
+    it('the contact form view must hold the button and the script exactly once', () => {
+        const source = business(CONTACT_FORM_VIEW)
+        const noScript = source.replace(SCRIPT, '')
+        const twoButtons = source.replace(SUBMIT, `${SUBMIT}\n        ${SUBMIT}`)
+        const noButton = source.replace(SUBMIT, 'button.contact-form__send(type=\'submit\')')
+
+        expect(() => demoContactForm(noScript)).toThrow(/expected the client script once, found it 0 times/)
+        expect(() => demoContactForm(twoButtons)).toThrow(/expected the submit button once, found it 2 times/)
+        expect(() => demoContactForm(noButton)).toThrow(/plugin-contact-form\/contact-form\.pug/)
+        // the script as the very last line, without a final newline
+        expect(demoContactForm(source.trimEnd())).not.toContain(SCRIPT)
+    })
+
+    it('the contact form seam: the include stays, the demo note follows it once', () => {
+        const source = business('theme/views/partials/contact-form.pug')
+        const result = demoContactFormSeam(source)
+        const lines = result.trimEnd().split('\n')
+
+        expect(result.startsWith(source)).toBeTruthy()
+        expect(lines.at(-2)).toBe('include /vendor/plugin-contact-form/contact-form')
+        expect(lines.at(-1)).toBe('p This is a demo: the form is switched off and sends nothing.')
+        expect(CONTACT_FORM_NOTE).toBe(lines.at(-1))
+        expect(demoContactFormSeam(result)).toBe(result)
+    })
+
+    it('applyDemoOverrides on a business site: configs, seams, contact form, legal pages', () => {
+        const site = tempDir('theme-demo-')
+        fs.cpSync(BUSINESS, site, { recursive: true })
+
+        applyDemoOverrides(site, DEMOS.werkbank)
+
+        const read = (file) => fs.readFileSync(path.join(site, file), 'utf8')
+        const app = parse(read('config/app.yaml'))
+        expect(app.base_path).toBe('/themes/business/werkbank')
+        expect(app.origin).toBe('https://nera.js.org')
+        expect('robots' in app).toBe(false)
+        expect(app.name).toBe('Holm & Sons')
+        expect(app.translations.en.contact_consent).toMatch(/href="https:\/\/nera\.js\.org\/privacy\.html"/)
+        expect(parse(read('config/theme.yaml')).footer_links).toEqual(LEGAL_LINKS)
+        expect(read('theme/views/partials/footer-extra.pug')).toBe(
+            `${business('theme/views/partials/footer-extra.pug')}${demoNote(DEMOS.werkbank)}\n`,
+        )
+        expect(read('theme/views/partials/head-extra.pug')).toBe(
+            `${business('theme/views/partials/head-extra.pug')}${DEMO_ROBOTS}\n`,
+        )
+        expect(read('theme/views/partials/contact-form.pug').endsWith(`${CONTACT_FORM_NOTE}\n`)).toBeTruthy()
+        expect(read(CONTACT_FORM_VIEW)).toBe(demoContactForm(business(CONTACT_FORM_VIEW)))
+        expect(fs.existsSync(path.join(site, 'pages/imprint.md'))).toBe(false)
+        expect(fs.existsSync(path.join(site, 'pages/privacy.md'))).toBe(false)
+        expect(read('pages/contact.md')).toBe(business('pages/contact.md'))
+    })
+
+    it('applyDemoOverrides leaves a site without a contact form view without one', () => {
+        const site = tempDir('theme-demo-')
+        fs.cpSync(FIXTURE, site, { recursive: true })
+
+        applyDemoOverrides(site, DEMOS.plain)
+
+        expect(fs.existsSync(path.join(site, CONTACT_FORM_VIEW))).toBe(false)
+        expect(fs.existsSync(path.join(site, 'theme/views/partials/contact-form.pug'))).toBe(false)
     })
 })
