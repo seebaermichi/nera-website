@@ -70,36 +70,47 @@ CI runs `npm run lint`, `npx vitest run`, `npm run validate` and
 ## Theme demos
 
 The deploy also publishes live demos of the four blog themes under
-`/themes/blog/plain/`, `/stack/`, `/ansitz/` and `/umwege/`. Each one is
-scaffolded from the latest release of its starter (`starter-blog`,
-`starter-stack`, `starter-ansitz`, `starter-umwege`), served under its own
-base path, kept out of search results (`noindex,follow`) and linked to
-nera.js.org's imprint and privacy pages (`scripts/theme-demos.js`).
+`/themes/blog/plain/`, `/stack/`, `/ansitz/` and `/umwege/`, and of the four
+business themes under `/themes/business/plain/`, `/werkbank/`, `/sprechzeit/`
+and `/tresen/`. Each one is scaffolded from the latest release of its
+starter: the blog demos from `starter-blog`, `starter-stack`,
+`starter-ansitz` and `starter-umwege`, the business demos from
+`starter-business` with `--variant plain`, `werkbank`, `sprechzeit` or
+`tresen`. The `DEMOS` table in `scripts/theme-demos.js` lists them. Each
+demo is served under its own base path, kept out of search results
+(`noindex,follow`) and linked to nera.js.org's imprint and privacy pages.
+The business demos show the contact form switched off: its submit button
+is disabled, its client script is not loaded and a line under it says that
+it sends nothing.
 
 ```bash
 npm run build          # the site first: it deletes public/
-npm run build:demos    # scaffold and build the demos into public/themes/blog/
-npm run check:demos    # noindex, footer links, every internal URL resolves
-npm run serve          # look at them under /themes/blog/<name>/
+npm run build:demos    # scaffold and build the demos into public/themes/<group>/
+npm run check:demos    # noindex, footer links, internal URLs, contact form off
+npm run serve          # look at them under /themes/<group>/<name>/
 ```
 
 The temp sites and their image caches live in `.theme-demos/` (git-ignored);
-the deploy caches `.theme-demos/cache/` per starter version. CI's test run
+the deploy caches `.theme-demos/cache/` per starter version (each starter
+once, so `starter-business` counts once for its four demos). CI's test run
 does not build the demos; a demo that fails to build or check stops the
 deploy, and the live site stays as it was.
 
 The themes page shows a screenshot of each theme's home page,
-`theme/assets/img/themes/<name>.webp` (`plain`, `stack`, `ansitz`,
-`umwege`), committed and taken by hand, not in CI. To redo one, capture
-the live demo with Playwright at a 1440×900 viewport, after fonts and
-lazy images have loaded, then shrink it to 960×600:
+`theme/assets/img/themes/<id>.webp`, named after the demo's key in
+`DEMOS` (`plain`, `stack`, `ansitz`, `umwege`, `business-plain`,
+`werkbank`, `sprechzeit`, `tresen`), committed and taken by hand, not in
+CI. To redo one, capture the live demo with Playwright at a 1440×900
+viewport, after fonts and lazy images have loaded, then shrink it to
+960×600:
 
 ```bash
-cwebp -q 80 -m 6 -resize 960 600 <name>.png -o theme/assets/img/themes/<name>.webp
+cwebp -q 80 -m 6 -resize 960 600 <id>.png -o theme/assets/img/themes/<id>.webp
 ```
 
-The Ansitz and Umwege shots show the Unsplash photographs their starters
-ship (Unsplash licence, credited in each starter's `LICENSE`).
+The Ansitz, Umwege, Werkbank, Sprechzeit and Tresen shots show the
+Unsplash photographs their starters ship (Unsplash licence, credited in
+each starter's `LICENSE`).
 
 ## Design
 
