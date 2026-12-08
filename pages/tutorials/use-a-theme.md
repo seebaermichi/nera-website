@@ -15,7 +15,7 @@ verified_with:
     theme-stack: 3.0.0
     theme-ansitz: 2.0.0
     theme-umwege: 2.0.0
-    nera: 1.33.1
+    nera: 1.34.0
     core: 4.21.0
 ---
 A Nera theme is an npm package: layouts, page types, partials, a stylesheet
