@@ -2,8 +2,8 @@
 // Each demo is scaffolded from its published starter (in the demo's variant,
 // for a starter with several looks) into a temp site, the overrides below turn
 // it into a demo (base path, noindex, nera.js.org's legal pages, a note in the
-// footer, a contact form that sends nothing), and its build is copied into
-// public/.
+// footer, a contact form that sends nothing, no placeholder social links),
+// and its build is copied into public/.
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -54,6 +54,7 @@ const SAMPLE_LEGAL_PAGES = ['imprint.md', 'privacy.md']
 const FOOTER_EXTRA = 'theme/views/partials/footer-extra.pug'
 const HEAD_EXTRA = 'theme/views/partials/head-extra.pug'
 const CONTACT_FORM_SEAM = 'theme/views/partials/contact-form.pug'
+const SOCIAL_LINKS_YAML = 'config/social-media-links.yaml'
 
 // The starter's copy of plugin-contact-form's view, which the demo switches
 // off (starter-business ships one; the blog starters have no contact form).
@@ -99,6 +100,30 @@ export function demoThemeYaml(source) {
     return doc.toString(YAML_OUTPUT)
 }
 
+// The starter's consent text says that sending opens the visitor's mail
+// program; the demo's form sends nothing, so only the link to the privacy
+// notice stays. Only the English text: the starters scaffold English.
+export const DEMO_CONSENT = `See our <a href="${NERA_ORIGIN}/privacy.html">privacy notice</a>.`
+
+// config/app.yaml of a site with a contact form: its consent text, when it
+// has one, is the demo's.
+export function demoConsent(source) {
+    const doc = parseYaml(source, 'config/app.yaml')
+    if (doc.hasIn(['translations', 'en', 'contact_consent'])) {
+        doc.setIn(['translations', 'en', 'contact_consent'], DEMO_CONSENT)
+    }
+    return doc.toString(YAML_OUTPUT)
+}
+
+// config/social-media-links.yaml: the starters' links are placeholders
+// (example.com, `@your-name`), so the demo shows none. With an empty list the
+// plugin adds nothing to `app` and its view renders no <nav>.
+export function demoSocialLinksYaml(source) {
+    const doc = parseYaml(source, 'config/social-media-links.yaml')
+    doc.set('social_media_links', doc.createNode([]))
+    return doc.toString(YAML_OUTPUT)
+}
+
 export function demoNote(demo) {
     return `p A demo of the ${demo.theme} theme for #[a(href='${NERA_ORIGIN}') Nera].`
 }
@@ -112,8 +137,8 @@ function appendToSeam(source, line) {
     return `${body}${line}\n`
 }
 
-// The footer-extra seam: the starter's content (social links) stays, the
-// demo note follows it.
+// The footer-extra seam: the starter's content (the social links' include)
+// stays, the demo note follows it.
 export function demoFooterExtra(source, demo) {
     return appendToSeam(source, demoNote(demo))
 }
@@ -156,7 +181,12 @@ export function demoLegalAdvice(markdown) {
 const SUBMIT_BUTTON = /^([ \t]*button\.contact-form__submit\(type='submit')\)/gm
 const CLIENT_SCRIPT = /^[ \t]*script\(src='\/_nera\/contact-form\.js'\)[ \t]*(?:\n|$)/gm
 
-export const CONTACT_FORM_NOTE = 'p This is a demo: the form is switched off and sends nothing.'
+// The disabled button looks it in every theme, without a theme style for
+// `:disabled`.
+export const DISABLED_SUBMIT_STYLE = 'opacity: 0.5; cursor: not-allowed'
+
+// The note follows the form directly, so it gets its own space above.
+export const CONTACT_FORM_NOTE = 'p(style=\'margin-top: 1.5rem\') This is a demo: the form is switched off and sends nothing.'
 
 function replaceOnce(source, pattern, replacement, what) {
     const found = source.match(pattern)?.length ?? 0
@@ -167,7 +197,9 @@ function replaceOnce(source, pattern, replacement, what) {
 }
 
 export function demoContactForm(source) {
-    const disabled = replaceOnce(source, SUBMIT_BUTTON, '$1, disabled)', 'submit button')
+    const disabled = replaceOnce(
+        source, SUBMIT_BUTTON, `$1, disabled, style='${DISABLED_SUBMIT_STYLE}')`, 'submit button',
+    )
     return replaceOnce(disabled, CLIENT_SCRIPT, '', 'client script')
 }
 
@@ -191,12 +223,16 @@ function rewriteSeam(file, transform) {
 export function applyDemoOverrides(siteDir, demo) {
     rewrite(path.join(siteDir, 'config/app.yaml'), (text) => demoLegalLinks(demoAppYaml(text, demo)))
     rewrite(path.join(siteDir, 'config/theme.yaml'), demoThemeYaml)
+    if (fs.existsSync(path.join(siteDir, SOCIAL_LINKS_YAML))) {
+        rewrite(path.join(siteDir, SOCIAL_LINKS_YAML), demoSocialLinksYaml)
+    }
 
     rewriteSeam(path.join(siteDir, FOOTER_EXTRA), (text) => demoFooterExtra(text, demo))
     rewriteSeam(path.join(siteDir, HEAD_EXTRA), demoHeadExtra)
 
     if (fs.existsSync(path.join(siteDir, CONTACT_FORM_VIEW))) {
         rewrite(path.join(siteDir, CONTACT_FORM_VIEW), demoContactForm)
+        rewrite(path.join(siteDir, 'config/app.yaml'), demoConsent)
         rewriteSeam(path.join(siteDir, CONTACT_FORM_SEAM), demoContactFormSeam)
     }
 

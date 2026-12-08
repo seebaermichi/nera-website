@@ -78,15 +78,16 @@ starter: the blog demos from `starter-blog`, `starter-stack`,
 `starter-business` with `--variant plain`, `werkbank`, `sprechzeit` or
 `tresen`. The `DEMOS` table in `scripts/theme-demos.js` lists them. Each
 demo is served under its own base path, kept out of search results
-(`noindex,follow`) and linked to nera.js.org's imprint and privacy pages.
+(`noindex,follow`), linked to nera.js.org's imprint and privacy pages and
+shows none of the starter's placeholder social links.
 The business demos show the contact form switched off: its submit button
-is disabled, its client script is not loaded and a line under it says that
-it sends nothing.
+is disabled and dimmed, its client script is not loaded and a line under it
+says that it sends nothing.
 
 ```bash
 npm run build          # the site first: it deletes public/
 npm run build:demos    # scaffold and build the demos into public/themes/<group>/
-npm run check:demos    # noindex, footer links, internal URLs, contact form off
+npm run check:demos    # noindex, footer links, internal URLs, contact form off, no example.com links
 npm run serve          # look at them under /themes/<group>/<name>/
 ```
 

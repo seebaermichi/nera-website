@@ -3,7 +3,16 @@ import { tempDir } from '@nera-static/test-utils'
 import fs from 'node:fs'
 import path from 'node:path'
 import { DEMOS, demoOutputDir } from '../scripts/theme-demos.js'
-import { checkDemoCss, checkDemoPage, checkDemos, contactFormProblems, internalPath, pageUrls, servedFile } from '../scripts/check-theme-demos.js'
+import {
+    checkDemoCss,
+    checkDemoPage,
+    checkDemos,
+    contactFormProblems,
+    internalPath,
+    isPlaceholderUrl,
+    pageUrls,
+    servedFile,
+} from '../scripts/check-theme-demos.js'
 
 const SERVED = new Set([
     '/themes/blog/stack/index.html',
@@ -197,5 +206,26 @@ ${FOOTER.replace('Stack', DEMOS['business-plain'].theme)}
         expect(contactFormProblems(`${FORM}${script}`)).toEqual(['loads the contact form\'s client script'])
         expect(contactFormProblems(`<p>No form</p>${script}`)).toEqual(['loads the contact form\'s client script'])
         expect(contactFormProblems('<script type="application/json" data-contact-config>{}</script>')).toEqual([])
+    })
+
+    it('a web link to the starters\' placeholder domain is a problem, a mailto: address there is not', () => {
+        const social = '<nav class="social-media-links"><a href="https://example.com/@your-name">Mastodon</a></nav>'
+        expect(checkDemoPage(GOOD.replace('</footer>', `${social}</footer>`), DEMOS.stack, exists))
+            .toEqual(['https://example.com/@your-name is a starter placeholder'])
+        expect(checkDemoPage(businessPage('<a href="mailto:hello@example.com">Mail</a>'), DEMOS['business-plain'], exists))
+            .toEqual([])
+    })
+
+    it('placeholder URLs: web addresses on example.com and its subdomains, not look-alikes or mail', () => {
+        expect(isPlaceholderUrl('https://example.com')).toBe(true)
+        expect(isPlaceholderUrl('http://www.example.com/x')).toBe(true)
+        expect(isPlaceholderUrl('//cdn.example.com/x.js')).toBe(true)
+        expect(isPlaceholderUrl('HTTPS://WWW.EXAMPLE.COM/')).toBe(true)
+        expect(isPlaceholderUrl('mailto:hello@example.com')).toBe(false)
+        expect(isPlaceholderUrl('https://notexample.com/')).toBe(false)
+        expect(isPlaceholderUrl('https://example.com.evil.org/')).toBe(false)
+        expect(isPlaceholderUrl('https://mastodon.social/@example')).toBe(false)
+        expect(isPlaceholderUrl('/themes/blog/stack/example.com.html')).toBe(false)
+        expect(isPlaceholderUrl('noindex,follow')).toBe(false)
     })
 })

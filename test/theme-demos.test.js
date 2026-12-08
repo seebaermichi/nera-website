@@ -7,10 +7,13 @@ import {
     CONTACT_FORM_NOTE,
     CONTACT_FORM_VIEW,
     DEMOS,
+    DEMO_CONSENT,
+    DISABLED_SUBMIT_STYLE,
     DEMO_ROBOTS,
     applyDemoOverrides,
     demoAppYaml,
     demoBasePath,
+    demoConsent,
     demoContactForm,
     demoContactFormSeam,
     demoFooterExtra,
@@ -18,6 +21,7 @@ import {
     demoLegalAdvice,
     demoLegalLinks,
     demoNote,
+    demoSocialLinksYaml,
     demoThemeYaml,
     newArgs,
 } from '../scripts/theme-demos.js'
@@ -243,7 +247,9 @@ describe('theme-demos', () => {
 
         const result = demoContactForm(source)
         expect(result).not.toContain(SCRIPT)
-        const disabled = 'button.contact-form__submit(type=\'submit\', disabled) #{tr(cf.submitLabel)}'
+        const disabled = 'button.contact-form__submit(type=\'submit\', disabled, '
+            + 'style=\'opacity: 0.5; cursor: not-allowed\') #{tr(cf.submitLabel)}'
+        expect(DISABLED_SUBMIT_STYLE).toBe('opacity: 0.5; cursor: not-allowed')
         expect(result.split('\n')).toContain(`        ${disabled}`)
         expect(result).toBe(source
             .replace(SUBMIT, disabled)
@@ -270,7 +276,9 @@ describe('theme-demos', () => {
 
         expect(result.startsWith(source)).toBeTruthy()
         expect(lines.at(-2)).toBe('include /vendor/plugin-contact-form/contact-form')
-        expect(lines.at(-1)).toBe('p This is a demo: the form is switched off and sends nothing.')
+        expect(lines.at(-1)).toBe(
+            'p(style=\'margin-top: 1.5rem\') This is a demo: the form is switched off and sends nothing.',
+        )
         expect(CONTACT_FORM_NOTE).toBe(lines.at(-1))
         expect(demoContactFormSeam(result)).toBe(result)
     })
@@ -287,7 +295,9 @@ describe('theme-demos', () => {
         expect(app.origin).toBe('https://nera.js.org')
         expect('robots' in app).toBe(false)
         expect(app.name).toBe('Holm & Sons')
-        expect(app.translations.en.contact_consent).toMatch(/href="https:\/\/nera\.js\.org\/privacy\.html"/)
+        expect(app.translations.en.contact_consent).toBe(DEMO_CONSENT)
+        expect(app.translations.en.contact_intro).toBe(parse(business('config/app.yaml')).translations.en.contact_intro)
+        expect(parse(read('config/social-media-links.yaml')).social_media_links).toEqual([])
         expect(parse(read('config/theme.yaml')).footer_links).toEqual(LEGAL_LINKS)
         expect(read('theme/views/partials/footer-extra.pug')).toBe(
             `${business('theme/views/partials/footer-extra.pug')}${demoNote(DEMOS.werkbank)}\n`,
@@ -300,6 +310,47 @@ describe('theme-demos', () => {
         expect(fs.existsSync(path.join(site, 'pages/imprint.md'))).toBe(false)
         expect(fs.existsSync(path.join(site, 'pages/privacy.md'))).toBe(false)
         expect(read('pages/contact.md')).toBe(business('pages/contact.md'))
+    })
+
+    it('the consent text no longer says sending opens a mail program, the privacy link stays', () => {
+        const source = business('config/app.yaml')
+        expect(parse(source).translations.en.contact_consent).toMatch(/email program/)
+
+        const result = demoConsent(source)
+        expect(DEMO_CONSENT).toBe('See our <a href="https://nera.js.org/privacy.html">privacy notice</a>.')
+        expect(parse(result).translations.en.contact_consent).toBe(DEMO_CONSENT)
+        expect(without(parse(result).translations.en, 'contact_consent'))
+            .toEqual(without(parse(source).translations.en, 'contact_consent'))
+        expect(without(parse(result), 'translations')).toEqual(without(parse(source), 'translations'))
+        expect(result).toMatch(/^ {8}# The form's intro and consent are HTML; the consent links the$/m)
+    })
+
+    it('the consent text is only set where the starter has one', () => {
+        const source = fixture('config/app.yaml')
+        expect(parse(demoConsent(source))).toEqual(parse(source))
+    })
+
+    it('the social links list is emptied, every other key and comment stays', () => {
+        for (const source of [fixture('config/social-media-links.yaml'), business('config/social-media-links.yaml')]) {
+            expect(source).toMatch(/example\.com/)
+            const result = demoSocialLinksYaml(source)
+            expect(parse(result).social_media_links).toEqual([])
+            expect(without(parse(result), 'social_media_links')).toEqual(without(parse(source), 'social_media_links'))
+            expect(result).not.toMatch(/example\.com/)
+            expect(result).toMatch(/^# No target="_blank"/m)
+            expect(demoSocialLinksYaml(result)).toBe(result)
+        }
+    })
+
+    it('applyDemoOverrides empties a blog starter\'s social links and leaves its app.yaml translations alone', () => {
+        const site = tempDir('theme-demo-')
+        fs.cpSync(FIXTURE, site, { recursive: true })
+
+        applyDemoOverrides(site, DEMOS.plain)
+
+        const read = (file) => fs.readFileSync(path.join(site, file), 'utf8')
+        expect(parse(read('config/social-media-links.yaml')).social_media_links).toEqual([])
+        expect(parse(read('config/app.yaml')).translations).toEqual(parse(fixture('config/app.yaml')).translations)
     })
 
     it('applyDemoOverrides leaves a site without a contact form view without one', () => {

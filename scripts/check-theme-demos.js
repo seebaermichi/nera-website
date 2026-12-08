@@ -4,8 +4,9 @@
 // site-internal URL stays under its own demo's base path (so
 // /themes/business/plain/ never reaches /themes/blog/plain/) and points at a
 // file that exists; a contact form is switched off (every submit button
-// disabled) and no page loads the form's client script; no demo ships a
-// sitemap.xml or robots.txt. Run after `npm run build:demos`.
+// disabled) and no page loads the form's client script; no page links a
+// starter's placeholder web address at example.com; no demo ships a sitemap.xml or
+// robots.txt. Run after `npm run build:demos`.
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -91,6 +92,33 @@ function urlProblems(urls, demo, exists) {
     return problems
 }
 
+// The placeholder domain the starters use for every web address the site
+// owner replaces (social profiles, `origin`).
+const PLACEHOLDER_DOMAIN = 'example.com'
+
+// Whether a URL is a web address (http or https) on the placeholder domain
+// or below it. mailto: addresses there are allowed: the sample authors of
+// the blog starters write to example.com, which links nowhere.
+export function isPlaceholderUrl(url) {
+    let parsed
+    try {
+        parsed = new URL(url, NERA_ORIGIN)
+    } catch {
+        return false
+    }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        return false
+    }
+    const host = parsed.hostname
+    return host === PLACEHOLDER_DOMAIN || host.endsWith(`.${PLACEHOLDER_DOMAIN}`)
+}
+
+// A demo page links no starter placeholder web address at example.com (the
+// demos empty the starters' social links, whose placeholders point there).
+function placeholderProblems(urls) {
+    return urls.filter(isPlaceholderUrl).map((url) => `${url} is a starter placeholder`)
+}
+
 // Problems of one demo page. `exists(publicPath)` says whether a file is
 // served at that path (e.g. `/themes/blog/stack/index.html`).
 export function checkDemoPage(html, demo, exists) {
@@ -110,7 +138,13 @@ export function checkDemoPage(html, demo, exists) {
             problems.push(`no link to ${href}`)
         }
     }
-    return [...problems, ...contactFormProblems(html), ...urlProblems(pageUrls(html), demo, exists)]
+    const urls = pageUrls(html)
+    return [
+        ...problems,
+        ...contactFormProblems(html),
+        ...placeholderProblems(urls),
+        ...urlProblems(urls, demo, exists),
+    ]
 }
 
 // A tag with its attribute values emptied, so `class="btn disabled"` is no
