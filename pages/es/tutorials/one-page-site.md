@@ -20,8 +20,10 @@ y `@nera-static/plugin-social-media-links` pone tus perfiles en el pie de
 página.
 
 ¿Prefieres editar un sitio de empresa ya terminado? El starter business crea
-uno con un tema, páginas de ejemplo para servicios, sobre nosotros, horario y
-contacto, un formulario de contacto y enlaces sociales:
+uno en uno de cuatro looks, cada uno con su propio tema, con páginas de ejemplo,
+un formulario de contacto y enlaces sociales. En una terminal pregunta «Which
+look?»; `--variant` elige uno (consulta
+[starter kits](/es/docs/cli.html#starter-kits)):
 
 ```bash
 npx @nera-static/nera new my-site --starter business

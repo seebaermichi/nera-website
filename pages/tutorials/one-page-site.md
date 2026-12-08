@@ -15,7 +15,7 @@ verified_with:
     plugin-page-navigation: 2.6.0
     plugin-contact-form: 2.0.0
     plugin-social-media-links: 3.0.0
-    starter-business: 1.2.0
+    starter-business: 2.0.0
     validate: 1.12.0
 ---
 A freelancer or a small business often needs one page, not a site: a hero, the
@@ -27,8 +27,9 @@ home page, `@nera-static/plugin-page-navigation` adds the in-page links,
 `@nera-static/plugin-social-media-links` puts your profiles in the footer.
 
 Want a finished business site to edit instead? The business starter sets one up
-with a theme, sample pages for services, about, opening hours and contact, a
-contact form and social links:
+in one of four looks, each on its own theme, with sample pages, a contact form
+and social links. In a terminal it asks "Which look?"; `--variant` picks one
+(see [starter kits](/docs/cli.html#starter-kits)):
 
 ```bash
 npx @nera-static/nera new my-site --starter business

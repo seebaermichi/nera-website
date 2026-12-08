@@ -20,8 +20,10 @@ ohne Backend, und `@nera-static/plugin-social-media-links` setzt deine Profile
 in den Footer.
 
 Lieber eine fertige Business-Website zum Anpassen? Der Business-Starter legt
-eine an, mit Theme, Beispielseiten für Leistungen, Über uns, Öffnungszeiten und
-Kontakt, einem Kontaktformular und Social-Links:
+eine in einem von vier Looks an, jeder auf seinem eigenen Theme, mit
+Beispielseiten, einem Kontaktformular und Social-Links. Im Terminal fragt er
+„Which look?“; `--variant` wählt einen aus (siehe
+[Starter-Kits](/de/docs/cli.html#starter-kits)):
 
 ```bash
 npx @nera-static/nera new my-site --starter business
