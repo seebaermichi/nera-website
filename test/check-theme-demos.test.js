@@ -3,7 +3,7 @@ import { tempDir } from '@nera-static/test-utils'
 import fs from 'node:fs'
 import path from 'node:path'
 import { DEMOS, demoOutputDir } from '../scripts/theme-demos.js'
-import { checkDemoCss, checkDemoPage, checkDemos, internalPath, pageUrls, servedFile } from '../scripts/check-theme-demos.js'
+import { checkDemoCss, checkDemoPage, checkDemos, contactFormProblems, internalPath, pageUrls, servedFile } from '../scripts/check-theme-demos.js'
 
 const SERVED = new Set([
     '/themes/blog/stack/index.html',
@@ -14,6 +14,10 @@ const SERVED = new Set([
     '/themes/blog/stack/img/a-400.webp',
     '/themes/blog/stack/img/a-800.webp',
     '/themes/blog/stack/fonts/inter.woff2',
+    '/themes/blog/plain/index.html',
+    '/themes/business/plain/index.html',
+    '/themes/business/plain/contact.html',
+    '/themes/business/plainer/index.html',
 ])
 const exists = (publicPath) => SERVED.has(publicPath)
 
@@ -140,5 +144,58 @@ ${FOOTER.replace('Stack', demo.theme)}
         const problems = checkDemos(publicDir)
         expect(problems.some((line) => line.startsWith('themes/blog/stack/blog/2026/post.html: '))).toBe(true)
         expect(problems.some((line) => line.startsWith('themes/blog/stack/.well-known/x.css: '))).toBe(true)
+    })
+
+    // Business-Plain lives at /themes/business/plain/, next to the blog's
+    // Plain at /themes/blog/plain/: the base path is the group and the name,
+    // with a trailing slash, so neither a sibling group nor a longer name
+    // passes as inside.
+    const businessPage = (body) => `<!doctype html><html lang="en"><head>
+<meta name="robots" content="noindex,follow">
+</head><body>
+${body}
+${FOOTER.replace('Stack', DEMOS['business-plain'].theme)}
+</body></html>`
+
+    it('a business demo stays under its own group and name', () => {
+        const demo = DEMOS['business-plain']
+        expect(checkDemoPage(businessPage(`<a href="/themes/business/plain/">Home</a>
+<a href="/themes/business/plain">Home</a>
+<a href="https://nera.js.org/themes/business/plain/contact.html">Contact</a>`), demo, exists)).toEqual([])
+        expect(checkDemoPage(businessPage(`<a href="/themes/blog/plain/">Blog</a>
+<a href="/themes/business/plainer/">Other</a>
+<a href="/themes/business/">Group</a>`), demo, exists)).toEqual([
+            '/themes/blog/plain/ is outside /themes/business/plain/',
+            '/themes/business/plainer/ is outside /themes/business/plain/',
+            '/themes/business/ is outside /themes/business/plain/',
+        ])
+    })
+
+    const FORM = `<form class="contact-form" novalidate data-contact-form>
+<input name="email" type="email">
+<button class="contact-form__submit" type="submit" disabled>Send</button>
+</form>`
+
+    it('a switched-off contact form has no problems', () => {
+        expect(contactFormProblems(FORM)).toEqual([])
+        expect(checkDemoPage(businessPage(FORM), DEMOS['business-plain'], exists)).toEqual([])
+    })
+
+    it('a contact form that could send is a problem', () => {
+        const enabled = FORM.replace(' disabled>', '>')
+        expect(contactFormProblems(enabled)).toEqual(['contact form with an enabled submit button'])
+        expect(contactFormProblems(enabled.replace('class="contact-form__submit"', 'class="btn disabled"')))
+            .toEqual(['contact form with an enabled submit button'])
+        expect(contactFormProblems(FORM.replace(/<button[^]*<\/button>/, '<input type=submit>')))
+            .toEqual(['contact form with an enabled submit button'])
+        expect(contactFormProblems(FORM.replace(/<button[^]*<\/button>/, '')))
+            .toEqual(['contact form without a submit button'])
+    })
+
+    it('the client script is a problem on any page, with or without the form', () => {
+        const script = '<script src="/themes/business/plain/_nera/contact-form.js?v=1" defer></script>'
+        expect(contactFormProblems(`${FORM}${script}`)).toEqual(['loads the contact form\'s client script'])
+        expect(contactFormProblems(`<p>No form</p>${script}`)).toEqual(['loads the contact form\'s client script'])
+        expect(contactFormProblems('<script type="application/json" data-contact-config>{}</script>')).toEqual([])
     })
 })

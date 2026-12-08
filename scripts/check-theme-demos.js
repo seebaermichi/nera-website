@@ -1,9 +1,11 @@
-// Checks the built theme demos in public/themes/blog/<name>/: every page has
-// exactly one robots meta, with noindex, carries the Nera note and
-// nera.js.org's legal links, and every site-internal URL stays under the
-// demo's base path and points at a file that exists; no demo ships a
-// sitemap.xml or robots.txt. Run after
-// `npm run build:demos`.
+// Checks the built theme demos in public/themes/<group>/<name>/ (every DEMOS
+// entry, blog and business): every page has exactly one robots meta, with
+// noindex, carries the Nera note and nera.js.org's legal links, and every
+// site-internal URL stays under its own demo's base path (so
+// /themes/business/plain/ never reaches /themes/blog/plain/) and points at a
+// file that exists; a contact form is switched off (every submit button
+// disabled) and no page loads the form's client script; no demo ships a
+// sitemap.xml or robots.txt. Run after `npm run build:demos`.
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -17,6 +19,10 @@ const URL_ATTRIBUTES = ['href', 'src', 'data-search-index', 'content', 'poster',
 const ATTRIBUTE = /\s([a-z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi
 const CSS_URL = /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)'"\s]+))\s*\)/gi
 const ROBOTS = /<meta\s[^>]*name=["']robots["'][^>]*>/gi
+const CONTACT_FORM = /<form\s[^>]*\bdata-contact-form\b/i
+const SUBMIT = /<(?:button|input)\s[^>]*\btype=["']?submit\b[^>]*>/gi
+const DISABLED = /\sdisabled(?:[\s=>/]|$)/i
+const CLIENT_SCRIPT = /<script\s[^>]*\bsrc=["'][^"']*\/contact-form\.js(?:[?#][^"']*)?["']/i
 
 const decode = (value) => value
     .replaceAll('&amp;', '&')
@@ -104,7 +110,32 @@ export function checkDemoPage(html, demo, exists) {
             problems.push(`no link to ${href}`)
         }
     }
-    return [...problems, ...urlProblems(pageUrls(html), demo, exists)]
+    return [...problems, ...contactFormProblems(html), ...urlProblems(pageUrls(html), demo, exists)]
+}
+
+// A tag with its attribute values emptied, so `class="btn disabled"` is no
+// `disabled` attribute.
+const withoutValues = (tag) => tag.replace(/"[^"]*"|'[^']*'/g, '""')
+
+// A demo's contact form is shown but sends nothing (D2): on a page with the
+// form every submit button is disabled, and no page loads the client script,
+// which would open a mail client for the starter's placeholder recipient.
+// The script rule holds on every page, so it also catches a starter that
+// stops shipping the view the demo patches.
+export function contactFormProblems(html) {
+    const problems = []
+    if (CONTACT_FORM.test(html)) {
+        const submits = html.match(SUBMIT) ?? []
+        if (!submits.length) {
+            problems.push('contact form without a submit button')
+        } else if (submits.some((tag) => !DISABLED.test(withoutValues(tag)))) {
+            problems.push('contact form with an enabled submit button')
+        }
+    }
+    if (CLIENT_SCRIPT.test(html)) {
+        problems.push('loads the contact form\'s client script')
+    }
+    return problems
 }
 
 // Problems of one demo stylesheet: its root-absolute `url()`s (fonts,

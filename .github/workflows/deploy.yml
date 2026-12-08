@@ -40,14 +40,16 @@ jobs:
 
             # The theme demos are scaffolded from the starters' latest
             # releases (scripts/theme-demos.js), so the cache key names those
-            # versions: a new starter release starts a new cache, restored
-            # from the previous one (plugin-images keys its variants by
-            # content, so an older cache only means more work, never a stale
-            # image).
+            # versions, each starter once (the four business demos share
+            # starter-business): a new starter release starts a new cache,
+            # restored from the previous one (plugin-images keys its variants
+            # by content, so an older cache only means more work, never a
+            # stale image).
             - name: Look up the demo starters' versions
               id: starters
               run: |
                   versions=$(node --input-type=module -e "import { DEMOS } from './scripts/theme-demos.js'; for (const demo of Object.values(DEMOS)) console.log(demo.starter)" \
+                      | awk '!seen[$0]++' \
                       | while read -r starter; do echo "${starter#@nera-static/starter-}-$(npm view "$starter" version)"; done \
                       | paste -sd_ -)
                   echo "versions=$versions" >> "$GITHUB_OUTPUT"
