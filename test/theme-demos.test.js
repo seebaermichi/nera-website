@@ -8,12 +8,14 @@ import {
     DEMO_ROBOTS,
     applyDemoOverrides,
     demoAppYaml,
+    demoBasePath,
     demoFooterExtra,
     demoHeadExtra,
     demoLegalAdvice,
     demoLegalLinks,
     demoNote,
     demoThemeYaml,
+    newArgs,
 } from '../scripts/theme-demos.js'
 
 // Real files of @nera-static/starter-blog 1.4.0 (legal pages as stubs).
@@ -29,13 +31,41 @@ const LEGAL_LINKS = [
 ]
 
 describe('theme-demos', () => {
-    it('every demo names its starter and its theme', () => {
+    it('every demo names its id, group, folder, starter and theme', () => {
         expect(Object.keys(DEMOS)).toEqual(['plain', 'stack', 'ansitz', 'umwege'])
-        for (const [name, demo] of Object.entries(DEMOS)) {
-            expect(demo.name).toBe(name)
+        for (const [id, demo] of Object.entries(DEMOS)) {
+            expect(demo.id).toBe(id)
+            expect(demo.group).toMatch(/^(blog|business)$/)
+            expect(demo.name).toMatch(/^[a-z]+$/)
             expect(demo.starter).toMatch(/^@nera-static\/starter-[a-z]+$/)
             expect(demo.theme).toBeTruthy()
         }
+    })
+
+    it('no two demos share a URL folder', () => {
+        const paths = Object.values(DEMOS).map(demoBasePath)
+        expect(new Set(paths).size).toBe(paths.length)
+    })
+
+    it('the blog demos keep their ids, folders and base paths', () => {
+        for (const id of ['plain', 'stack', 'ansitz', 'umwege']) {
+            expect(DEMOS[id]).toMatchObject({ id, group: 'blog', name: id })
+            expect(DEMOS[id].variant).toBeUndefined()
+            expect(demoBasePath(DEMOS[id])).toBe(`/themes/blog/${id}`)
+        }
+    })
+
+    it('the base path is /themes/<group>/<name>, independent of the id', () => {
+        const demo = { id: 'business-plain', group: 'business', name: 'plain' }
+        expect(demoBasePath(demo)).toBe('/themes/business/plain')
+    })
+
+    it('nera new gets the id as folder, and --variant only when the demo has one', () => {
+        expect(newArgs(DEMOS.stack)).toEqual(['new', 'stack', '--starter', '@nera-static/starter-stack', '--yes'])
+        const demo = { id: 'werkbank', starter: '@nera-static/starter-business', variant: 'werkbank' }
+        expect(newArgs(demo)).toEqual([
+            'new', 'werkbank', '--starter', '@nera-static/starter-business', '--variant', 'werkbank', '--yes',
+        ])
     })
 
     it('app.yaml gets the base path and nera.js.org, loses robots, every other key stays', () => {

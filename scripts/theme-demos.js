@@ -1,7 +1,8 @@
-// Live demos of the four blog themes under nera.js.org/themes/blog/<name>.
-// Each demo is scaffolded from its published starter into a temp site, the
-// overrides below turn it into a demo (base path, noindex, nera.js.org's legal
-// pages, a note in the footer), and its build is copied into public/.
+// Live demos of the themes under nera.js.org/themes/<group>/<name>.
+// Each demo is scaffolded from its published starter (in the demo's variant,
+// for a starter with several looks) into a temp site, the overrides below turn
+// it into a demo (base path, noindex, nera.js.org's legal pages, a note in the
+// footer), and its build is copied into public/.
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -11,12 +12,15 @@ import { parseDocument } from 'yaml'
 
 export const NERA_ORIGIN = 'https://nera.js.org'
 
-// The demos, by the folder they are served from.
+// The demos, by a unique id: it names the temp site and its image cache
+// (`.theme-demos/{sites,cache}/<id>`), so it must not change for a demo that
+// exists. `group` and `name` make the URL folder, `/themes/<group>/<name>`;
+// `variant` is the starter's look, passed to `nera new --variant` when set.
 export const DEMOS = Object.freeze({
-    plain: { name: 'plain', starter: '@nera-static/starter-blog', theme: 'Plain' },
-    stack: { name: 'stack', starter: '@nera-static/starter-stack', theme: 'Stack' },
-    ansitz: { name: 'ansitz', starter: '@nera-static/starter-ansitz', theme: 'Ansitz' },
-    umwege: { name: 'umwege', starter: '@nera-static/starter-umwege', theme: 'Umwege' },
+    plain: { id: 'plain', group: 'blog', name: 'plain', starter: '@nera-static/starter-blog', theme: 'Plain' },
+    stack: { id: 'stack', group: 'blog', name: 'stack', starter: '@nera-static/starter-stack', theme: 'Stack' },
+    ansitz: { id: 'ansitz', group: 'blog', name: 'ansitz', starter: '@nera-static/starter-ansitz', theme: 'Ansitz' },
+    umwege: { id: 'umwege', group: 'blog', name: 'umwege', starter: '@nera-static/starter-umwege', theme: 'Umwege' },
 })
 
 // nera.js.org's own legal pages, which every demo links instead of the
@@ -50,7 +54,7 @@ function parseYaml(source, file) {
 }
 
 export function demoBasePath(demo) {
-    return `/themes/blog/${demo.name}`
+    return `/themes/${demo.group}/${demo.name}`
 }
 
 // config/app.yaml: serve under the demo's base path and use nera.js.org as
@@ -185,18 +189,23 @@ function moveIfPresent(from, to) {
     fs.renameSync(from, to)
 }
 
+// `nera new`'s arguments for a demo: its temp site is named by its id.
+export function newArgs(demo) {
+    const variant = demo.variant ? ['--variant', demo.variant] : []
+    return ['new', demo.id, '--starter', demo.starter, ...variant, '--yes']
+}
+
 // Scaffolds, overrides and builds one demo, then copies its output into the
 // website's public/. Returns the seconds it took.
 export function buildDemo(demo, { publicDir = path.join(WEBSITE, 'public') } = {}) {
     const started = performance.now()
-    const site = path.join(SITES, demo.name)
+    const site = path.join(SITES, demo.id)
     const siteCache = path.join(site, '.nera-cache')
-    const savedCache = path.join(CACHE, demo.name)
+    const savedCache = path.join(CACHE, demo.id)
 
     fs.rmSync(site, { recursive: true, force: true })
     fs.mkdirSync(SITES, { recursive: true })
-    run(path.join(WEBSITE, 'node_modules/.bin/nera'),
-        ['new', demo.name, '--starter', demo.starter, '--yes'], SITES)
+    run(path.join(WEBSITE, 'node_modules/.bin/nera'), newArgs(demo), SITES)
 
     applyDemoOverrides(site, demo)
     moveIfPresent(savedCache, siteCache)
@@ -224,8 +233,8 @@ export function main() {
     const times = []
     for (const demo of Object.values(DEMOS)) {
         const seconds = buildDemo(demo, { publicDir })
-        times.push(`${demo.name} ${seconds.toFixed(1)} s`)
-        console.log(`✓ Demo ${demo.name} built into public${demoBasePath(demo)}/ in ${seconds.toFixed(1)} s`)
+        times.push(`${demo.id} ${seconds.toFixed(1)} s`)
+        console.log(`✓ Demo ${demo.id} built into public${demoBasePath(demo)}/ in ${seconds.toFixed(1)} s`)
     }
     console.log(`Theme demos: ${times.join(', ')}`)
 }
