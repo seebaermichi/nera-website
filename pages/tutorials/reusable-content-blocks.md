@@ -8,9 +8,9 @@ keywords: nera stacks, plugin-stacks, reusable content, content blocks, stack gr
 tags: plugins, stacks
 pagination_order: 9
 createdAt: 2026-10-23
-verified_on: 2026-12-07
+verified_on: 2026-12-11
 verified_with:
-    nera: 1.33.0
+    nera: 1.37.0
     plugin-stacks: 2.5.0
     plugin-statistics: 2.3.0
     plugin-simple-page-list: 3.0.0

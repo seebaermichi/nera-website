@@ -8,9 +8,9 @@ keywords: nera search, static site search, client-side search
 tags: plugins, search
 pagination_order: 4
 createdAt: 2026-07-18
-verified_on: 2026-12-07
+verified_on: 2026-12-11
 verified_with:
-    nera: 1.33.0
+    nera: 1.37.0
     plugin-search: 3.0.0
 ---
 `@nera-static/plugin-search` builds a JSON index at render time and ships a small

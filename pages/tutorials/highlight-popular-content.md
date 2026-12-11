@@ -8,9 +8,9 @@ keywords: nera popular content, plugin-popular-content, popular posts, featured 
 tags: plugins, blog
 pagination_order: 17
 createdAt: 2026-12-07
-verified_on: 2026-12-07
+verified_on: 2026-12-11
 verified_with:
-    nera: 1.33.0
+    nera: 1.37.0
     plugin-popular-content: 3.3.0
 ---
 A "Popular posts" box or a "Start here" row on the home page is a list you

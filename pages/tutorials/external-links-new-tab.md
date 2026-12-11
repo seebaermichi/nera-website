@@ -8,11 +8,11 @@ keywords: nera external links, plugin-link-attributes, target blank, noopener
 tags: plugins, links
 pagination_order: 6
 createdAt: 2026-07-16
-verified_on: 2026-12-07
+verified_on: 2026-12-11
 verified_with:
-    nera: 1.33.0
+    nera: 1.37.0
     plugin-link-attributes: 3.0.0
-    core: 4.21.0
+    core: 4.22.0
 ---
 `@nera-static/plugin-link-attributes` post-processes your rendered HTML and adds
 attributes to outbound links — so every external link opens in a new tab, safely,

@@ -8,9 +8,9 @@ keywords: nera feed, rss feed, atom feed, plugin-feed, blog feed, static site fe
 tags: blog, plugins
 pagination_order: 15
 createdAt: 2026-12-07
-verified_on: 2026-12-07
+verified_on: 2026-12-11
 verified_with:
-    nera: 1.33.0
+    nera: 1.37.0
     plugin-feed: 1.1.0
 ---
 A feed lets readers follow your blog in a feed reader without visiting the site.

@@ -8,10 +8,10 @@ keywords: nera blog tutorial, static blog, markdown blog, plugin-simple-page-lis
 tags: getting-started, blog, plugins
 pagination_order: 1
 createdAt: 2026-07-21
-verified_on: 2026-12-08
+verified_on: 2026-12-11
 verified_with:
-    nera: 1.34.0
-    core: 4.21.0
+    nera: 1.37.0
+    core: 4.22.0
     plugin-simple-page-list: 3.0.0
     starter-blog: 1.5.0
 ---

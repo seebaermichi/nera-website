@@ -8,15 +8,15 @@ keywords: nera theme, theme-business, theme-blog, theme-stack, theme-ansitz, the
 tags: themes, getting-started
 pagination_order: 14
 createdAt: 2026-11-22
-verified_on: 2026-12-08
+verified_on: 2026-12-11
 verified_with:
     theme-business: 3.0.0
     theme-blog: 3.0.0
     theme-stack: 3.0.0
     theme-ansitz: 2.0.0
     theme-umwege: 2.0.0
-    nera: 1.34.0
-    core: 4.21.0
+    nera: 1.37.0
+    core: 4.22.0
 ---
 A Nera theme is an npm package: layouts, page types, partials, a stylesheet
 and a set of design tokens. Your site does not copy it. It installs the
