@@ -14,7 +14,7 @@ verified_with:
     plugin-stacks: 2.5.0
     plugin-statistics: 2.3.0
     plugin-simple-page-list: 3.0.0
-    validate: 1.12.0
+    validate: 1.13.0
 ---
 Some content belongs to no single page: a call to action under every article,
 a newsletter box, the feature grid on a homepage. `@nera-static/plugin-stacks`
