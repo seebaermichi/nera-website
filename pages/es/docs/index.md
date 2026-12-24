@@ -46,4 +46,6 @@ obsolescencia, hasta que muevas ambas carpetas a `theme/`.
 > `npx nera validate` las enumera (`layout-missing`).
 
 Continúa en **Primeros pasos** para crear tu primer sitio. ¿Trabajas con un
-asistente de IA? Lee [Usar Nera con IA](/es/docs/using-ai.html).
+asistente de IA? Lee [Usar Nera con IA](/es/docs/using-ai.html). ¿Creas un sitio que
+otra persona edita en Nera Pro? Consulta
+[La referencia de cms.yaml](/es/docs/cms-yaml.html).

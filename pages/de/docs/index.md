@@ -49,3 +49,5 @@ baut sie weiterhin, mit einer Deprecation-Warnung, bis du beide Ordner nach
 
 Weiter geht es mit **Erste Schritte**, um deine erste Website zu erstellen.
 Du arbeitest mit einem KI-Assistenten? Lies [Nera mit KI nutzen](/de/docs/using-ai.html).
+Du baust eine Website, die jemand anderes in Nera Pro bearbeitet? Siehe
+[Die cms.yaml-Referenz](/de/docs/cms-yaml.html).
