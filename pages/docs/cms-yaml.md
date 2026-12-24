@@ -21,7 +21,8 @@ without it, and `nera validate` does not check it. If nobody edits your site in
 Nera Pro, you don't need it.
 
 The file is optional in Nera Pro too. Without it, Nera Pro learns the fields
-from your pages; `cms.yaml` refines what it learned.
+from your pages; `cms.yaml` refines what it learned. To write one step by step,
+follow [Make your site easy to edit in Nera Pro](/tutorials/make-your-site-easy-to-edit.html).
 
 ## A complete example
 

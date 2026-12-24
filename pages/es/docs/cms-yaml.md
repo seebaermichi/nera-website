@@ -20,7 +20,9 @@ y `nera validate` no lo comprueba. Si nadie edita tu sitio en Nera Pro, no lo
 necesitas.
 
 El archivo también es opcional en Nera Pro. Sin él, Nera Pro aprende los campos
-de tus páginas; `cms.yaml` afina lo que ha aprendido.
+de tus páginas; `cms.yaml` afina lo que ha aprendido. Para escribir uno paso a
+paso, sigue
+[Haz que tu sitio sea fácil de editar en Nera Pro](/es/tutorials/make-your-site-easy-to-edit.html).
 
 El editor de Nera Pro está en inglés. Por eso esta página cita sus etiquetas tal
 como aparecen allí, por ejemplo «New page» para una página nueva.
@@ -95,10 +97,11 @@ Cada tipo de página admite tres claves, todas opcionales:
 
 **Qué hace `folder`.** «New page» ofrece la carpeta aunque todavía no exista; la
 primera página la crea. Si el archivo declara una sola carpeta, ya aparece
-seleccionada. Si la clave del tipo de página es un layout, una página nueva en esa
-carpeta lo recibe como `layout`, salvo que las páginas de la carpeta ya compartan
-uno o estén todas marcadas como stacks (`type: stack`). Si dos tipos de página
-nombran la misma carpeta, cuenta el primero.
+seleccionada; si declara varias y solo existe una de ellas, aparece esa. Si la
+clave del tipo de página es un layout, una página nueva en esa carpeta lo recibe
+como `layout`, salvo que las páginas de la carpeta ya compartan uno o estén todas
+marcadas como stacks (`type: stack`). Si dos tipos de página nombran la misma
+carpeta, cuenta el primero.
 
 ## Campos
 

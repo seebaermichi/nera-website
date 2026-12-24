@@ -20,7 +20,9 @@ wohin neue Seiten gehören.
 Nera Pro bearbeitet, brauchst du sie nicht.
 
 Auch in Nera Pro ist die Datei optional. Ohne sie lernt Nera Pro die Felder aus
-deinen Seiten; `cms.yaml` verfeinert, was es gelernt hat.
+deinen Seiten; `cms.yaml` verfeinert, was es gelernt hat. Schritt für Schritt
+schreibst du eine in
+[Deine Website in Nera Pro leicht bearbeitbar machen](/de/tutorials/make-your-site-easy-to-edit.html).
 
 Der Editor von Nera Pro ist auf Englisch. Diese Seite nennt seine Beschriftungen
 deshalb so, wie sie dort stehen, zum Beispiel „New page“ für eine neue Seite.
@@ -96,10 +98,11 @@ Jeder Seitentyp kennt drei Schlüssel, alle optional:
 
 **Was `folder` bewirkt.** „New page“ bietet den Ordner auch an, wenn es ihn noch
 nicht gibt; die erste Seite legt ihn an. Nennt die Datei nur einen Ordner, ist er
-schon ausgewählt. Ist der Schlüssel des Seitentyps ein Layout, bekommt eine neue
-Seite dort dieses `layout`, außer die Seiten des Ordners haben schon ein
-gemeinsames oder sind alle als Stacks markiert (`type: stack`). Nennen zwei
-Seitentypen denselben Ordner, zählt der erste.
+schon ausgewählt; nennt sie mehrere und nur einer davon existiert, ist es dieser.
+Ist der Schlüssel des Seitentyps ein Layout, bekommt eine neue Seite dort dieses
+`layout`, außer die Seiten des Ordners haben schon ein gemeinsames oder sind alle
+als Stacks markiert (`type: stack`). Nennen zwei Seitentypen denselben Ordner,
+zählt der erste.
 
 ## Felder
 
