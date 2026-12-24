@@ -46,4 +46,5 @@ warning, until you move both folders under `theme/`.
 > `npx nera validate` lists them (`layout-missing`).
 
 Continue to **Getting started** to scaffold your first site. Working with an AI
-assistant? Read [Using Nera with AI](/docs/using-ai.html).
+assistant? Read [Using Nera with AI](/docs/using-ai.html). Building a site that
+someone else edits in Nera Pro? See [The cms.yaml reference](/docs/cms-yaml.html).
