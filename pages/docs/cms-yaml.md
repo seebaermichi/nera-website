@@ -6,7 +6,7 @@ lang: en
 description: Every key of config/cms.yaml, the file that gives a site's fields labels, help texts and types in Nera Pro.
 pagination_order: 9
 verified_on: 2026-12-24
-verified_note: Nera Pro 1.44.0
+verified_note: Nera Pro 1.44.1
 ---
 
 # The cms.yaml reference
@@ -92,8 +92,9 @@ Each page type takes three keys, all optional:
 
 **What `folder` does.** "New page" offers the folder even if it does not exist
 yet; the first page creates it. If the file declares only one folder, it is
-already selected. If the page type's key is a layout, a new page there gets it as
-its `layout`, unless the folder's pages already share one or are all marked as
+already selected; if it declares several and only one of them exists, that one
+is. If the page type's key is a layout, a new page there gets it as its
+`layout`, unless the folder's pages already share one or are all marked as
 stacks (`type: stack`). If two page types name the same folder, the first one
 counts.
 
