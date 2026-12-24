@@ -352,7 +352,8 @@ für die Sprache jeder Seite aus `translations:` in `config/app.yaml` aufgelöst
 wird. Ein Schlüssel ohne Übersetzung erscheint so, wie er dasteht; eine
 einsprachige Website könnte also gleich den Text hineinschreiben, Schlüssel
 zahlen sich in Schritt 10 aus. `name` und die `value`s der Optionen sind Daten
-und werden nie übersetzt. Ergänze die englischen Texte:
+und werden nie übersetzt; die E-Mail nennt die gewählte Option mit ihrer
+Beschriftung. Ergänze die englischen Texte:
 
 ```yaml:config/app.yaml
 translations:
@@ -410,7 +411,7 @@ Mit allen Feldern ausgefüllt und abgeschickt, öffnete das Formular diesen
 Link:
 
 ```text
-mailto:hello@example.com?subject=Enquiry%20from%20the%20website&body=Your%20name%3A%20Jane%20Doe%0D%0AYour%20email%3A%20jane%40example.org%0D%0AWhat%20can%20I%20help%20with%3F%3A%20redesign%0D%0AYour%20message%3A%20Hello%20Lena
+mailto:hello@example.com?subject=Enquiry%20from%20the%20website&body=Your%20name%3A%20Jane%20Doe%0D%0AYour%20email%3A%20jane%40example.org%0D%0AWhat%20can%20I%20help%20with%3F%3A%20A%20redesign%0D%0AYour%20message%3A%20Hello%20Lena
 ```
 
 Leer abgeschickt, öffnete es nichts und zeigte in der Statuszeile

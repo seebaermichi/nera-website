@@ -8,10 +8,10 @@ keywords: nera images, plugin-images, responsive images, avif, webp, srcset, pic
 tags: plugins, images, privacy
 pagination_order: 12
 createdAt: 2026-11-22
-verified_on: 2026-12-11
+verified_on: 2026-12-24
 verified_with:
     plugin-images: 1.1.0
-    core: 4.22.0
+    core: 4.23.0
     nera: 1.37.0
 ---
 A photo straight from a camera or a phone is several megabytes and thousands
@@ -34,19 +34,21 @@ camera and GPS data in its EXIF block.
 npx nera add images
 ```
 
-`nera add` installs the package and publishes the plugin's one view, the
-`picture` mixin, into `theme/views/vendor/plugin-images/`:
+`nera add` installs the package, copies the plugin's default config to
+`config/images.yaml` and publishes its one view, the `picture` mixin, into
+`theme/views/vendor/plugin-images/`:
 
 ```text
+📝 Default configuration copied to config/images.yaml
 ✅ Copied picture.pug to …/theme/views/vendor/plugin-images/picture.pug
 ✅ Templates copied to: …/theme/views/vendor/plugin-images
 ✅ Added @nera-static/plugin-images
-   Config:    none (the plugin ships no default)
+   Config:    config/images.yaml (copied from the plugin's defaults)
    Templates: published by the plugin
 ```
 
-There is nothing else to set up: a `config/images.yaml` is optional, and so
-is every key in it. Every official starter except `blank`
+There is nothing else to set up: the copied `config/images.yaml` holds the
+defaults, and the file and every key in it are optional. Every official starter except `blank`
 (`nera new --starter …`) already ships the plugin.
 
 ## 2. Before and after

@@ -8,15 +8,15 @@ keywords: nera one-page, landing page, plugin-one-page, plugin-page-navigation, 
 tags: plugins, one-page, forms
 pagination_order: 11
 createdAt: 2026-10-25
-verified_on: 2026-12-11
+verified_on: 2026-12-24
 verified_with:
     nera: 1.37.0
     plugin-one-page: 3.1.0
     plugin-page-navigation: 2.6.0
-    plugin-contact-form: 2.0.0
+    plugin-contact-form: 2.0.1
     plugin-social-media-links: 3.0.0
-    starter-business: 2.0.0
-    validate: 1.13.0
+    starter-business: 2.1.0
+    validate: 1.15.0
 ---
 A freelancer or a small business often needs one page, not a site: a hero, the
 services, a few words about who you are, and a way to get in touch, all on one
@@ -348,7 +348,8 @@ Every user-facing value here is a **translation key**, resolved for each
 page's language from `translations:` in `config/app.yaml`. A key without a
 translation renders as written, so a site in one language could write the text
 directly; keys pay off in step 10. `name` and the option `value`s are data and
-are never translated. Add the English texts:
+are never translated; the email names the chosen option by its label. Add the
+English texts:
 
 ```yaml:config/app.yaml
 translations:
@@ -405,7 +406,7 @@ The built form (shortened):
 Submitted with every field filled in, the form opened this link:
 
 ```text
-mailto:hello@example.com?subject=Enquiry%20from%20the%20website&body=Your%20name%3A%20Jane%20Doe%0D%0AYour%20email%3A%20jane%40example.org%0D%0AWhat%20can%20I%20help%20with%3F%3A%20redesign%0D%0AYour%20message%3A%20Hello%20Lena
+mailto:hello@example.com?subject=Enquiry%20from%20the%20website&body=Your%20name%3A%20Jane%20Doe%0D%0AYour%20email%3A%20jane%40example.org%0D%0AWhat%20can%20I%20help%20with%3F%3A%20A%20redesign%0D%0AYour%20message%3A%20Hello%20Lena
 ```
 
 Submitted empty, it opened nothing and showed `Please fill in all required

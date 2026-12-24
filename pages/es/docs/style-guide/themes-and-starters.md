@@ -228,6 +228,13 @@ nera-starter-<name>/
   versión con la que se creó.
 - `files` lista las carpetas copiadas y `CHANGELOG.md`, y deja fuera lo que
   escribe un build, como `!theme/assets/search-index*.json`.
+- **Un starter con contenido de ejemplo incluye `config/cms.yaml`**, el esquema
+  de edición para Nera Pro: una etiqueta por tipo de página, y etiquetas,
+  textos de ayuda y tipos para sus campos. En un starter con varios looks,
+  cada look trae el suyo, en `variants/<id>/config/`. Nera ignora el archivo,
+  así que un build es igual con él y sin él; `nera validate` lo comprueba.
+  Todas las claves están en
+  [la referencia de cms.yaml](/es/docs/cms-yaml.html).
 - **Un starter con varios looks los declara como variantes del starter.**
   Los archivos que comparten todos los looks quedan en la raíz; cada look
   guarda los suyos en `variants/<id>/`, el look por defecto incluido, y

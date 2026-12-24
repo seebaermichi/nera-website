@@ -231,6 +231,13 @@ nera-starter-<name>/
   Website die Version, mit der sie angelegt wurde.
 - `files` führt die kopierten Ordner und `CHANGELOG.md` und lässt weg, was
   ein Build schreibt, etwa `!theme/assets/search-index*.json`.
+- **Ein Starter mit Beispielinhalten liefert `config/cms.yaml` mit**, das
+  Bearbeitungsschema für Nera Pro: eine Beschriftung je Seitentyp und
+  Beschriftungen, Hilfetexte und Typen für dessen Felder. In einem Starter
+  mit mehreren Looks bringt jeder Look seine eigene mit, unter
+  `variants/<id>/config/`. Nera ignoriert die Datei, ein Build ist also mit
+  und ohne sie gleich; `nera validate` prüft sie. Jeder Schlüssel steht in
+  [der cms.yaml-Referenz](/de/docs/cms-yaml.html).
 - **Ein Starter mit mehreren Looks deklariert sie als Starter-Varianten.**
   Die Dateien, die alle Looks teilen, bleiben im Wurzelverzeichnis; jeder
   Look hat seine eigenen unter `variants/<id>/`, der Standard-Look

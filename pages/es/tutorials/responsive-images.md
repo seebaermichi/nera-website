@@ -29,19 +29,21 @@ datos de cámara y GPS en su bloque EXIF.
 npx nera add images
 ```
 
-`nera add` instala el paquete y publica la única vista del plugin, el mixin
-`picture`, en `theme/views/vendor/plugin-images/`:
+`nera add` instala el paquete, copia la configuración por defecto del plugin
+en `config/images.yaml` y publica su única vista, el mixin `picture`, en
+`theme/views/vendor/plugin-images/`:
 
 ```text
+📝 Default configuration copied to config/images.yaml
 ✅ Copied picture.pug to …/theme/views/vendor/plugin-images/picture.pug
 ✅ Templates copied to: …/theme/views/vendor/plugin-images
 ✅ Added @nera-static/plugin-images
-   Config:    none (the plugin ships no default)
+   Config:    config/images.yaml (copied from the plugin's defaults)
    Templates: published by the plugin
 ```
 
-No hay nada más que configurar: un `config/images.yaml` es opcional, igual
-que cada clave dentro de él. Todos los starters oficiales salvo `blank`
+No hay nada más que configurar: el `config/images.yaml` copiado contiene los
+valores por defecto, y tanto el archivo como cada clave son opcionales. Todos los starters oficiales salvo `blank`
 (`nera new --starter …`) ya incluyen el plugin.
 
 ## 2. Antes y después

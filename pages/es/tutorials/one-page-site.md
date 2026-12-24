@@ -349,7 +349,8 @@ resuelve para el idioma de cada página desde `translations:` en
 `config/app.yaml`. Una clave sin traducción se muestra tal cual, así que un
 sitio en un solo idioma podría escribir el texto directamente; las claves
 compensan en el paso 10. `name` y los `value` de las opciones son datos y nunca
-se traducen. Añade los textos en inglés:
+se traducen; el correo nombra la opción elegida por su etiqueta. Añade los
+textos en inglés:
 
 ```yaml:config/app.yaml
 translations:
@@ -406,7 +407,7 @@ El formulario compilado (abreviado):
 Enviado con todos los campos rellenados, el formulario abrió este enlace:
 
 ```text
-mailto:hello@example.com?subject=Enquiry%20from%20the%20website&body=Your%20name%3A%20Jane%20Doe%0D%0AYour%20email%3A%20jane%40example.org%0D%0AWhat%20can%20I%20help%20with%3F%3A%20redesign%0D%0AYour%20message%3A%20Hello%20Lena
+mailto:hello@example.com?subject=Enquiry%20from%20the%20website&body=Your%20name%3A%20Jane%20Doe%0D%0AYour%20email%3A%20jane%40example.org%0D%0AWhat%20can%20I%20help%20with%3F%3A%20A%20redesign%0D%0AYour%20message%3A%20Hello%20Lena
 ```
 
 Enviado vacío, no abrió nada y mostró `Please fill in all required fields.`

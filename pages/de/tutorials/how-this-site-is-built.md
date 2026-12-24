@@ -118,9 +118,10 @@ Fehler hochstuft.
 
 Ein Push auf `main` startet danach [`.github/workflows/deploy.yml`](https://github.com/seebaermichi/nera-website/blob/main/.github/workflows/deploy.yml): `npm ci`,
 `npm run build`, dann `npm run build:demos` und `npm run check:demos`, die die
-[Demos der Blog-Themes](/themes/blog/plain/) unter `/themes/blog/` aus den neuesten
-Releases der Starter bauen und prüfen. Danach wird `public/` auf GitHub Pages
-veröffentlicht — die Seite, die du gerade auf nera.js.org liest.
+Demos der [Blog- und Business-Themes](/de/themes/index.html) unter `/themes/blog/`
+und `/themes/business/` aus den neuesten Releases der Starter bauen und
+prüfen. Danach wird `public/` auf GitHub Pages veröffentlicht — die Seite, die du
+gerade auf nera.js.org liest.
 
 Das ist der gesamte Stack: Markdown rein, statisches HTML raus, Plugins für den Rest.
 Wenn du die anderen Tutorials in diesem Bereich gelesen hast, hast du jetzt jedes

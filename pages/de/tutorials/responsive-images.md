@@ -30,19 +30,21 @@ Pixeln und 4 MB, mit Kamera- und GPS-Daten in seinem EXIF-Block.
 npx nera add images
 ```
 
-`nera add` installiert das Paket und veröffentlicht die einzige View des
-Plugins, das Mixin `picture`, nach `theme/views/vendor/plugin-images/`:
+`nera add` installiert das Paket, kopiert die Standardkonfiguration des
+Plugins nach `config/images.yaml` und veröffentlicht seine einzige View, das
+Mixin `picture`, nach `theme/views/vendor/plugin-images/`:
 
 ```text
+📝 Default configuration copied to config/images.yaml
 ✅ Copied picture.pug to …/theme/views/vendor/plugin-images/picture.pug
 ✅ Templates copied to: …/theme/views/vendor/plugin-images
 ✅ Added @nera-static/plugin-images
-   Config:    none (the plugin ships no default)
+   Config:    config/images.yaml (copied from the plugin's defaults)
    Templates: published by the plugin
 ```
 
-Mehr ist nicht einzurichten: Eine `config/images.yaml` ist optional, und
-jeder Schlüssel darin auch. Jeder offizielle Starter außer `blank`
+Mehr ist nicht einzurichten: Die kopierte `config/images.yaml` enthält die
+Standardwerte, und die Datei und jeder Schlüssel darin sind optional. Jeder offizielle Starter außer `blank`
 (`nera new --starter …`) bringt das Plugin schon mit.
 
 ## 2. Vorher und nachher
