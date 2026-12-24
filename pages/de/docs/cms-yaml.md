@@ -16,8 +16,9 @@ gibt Feldern eine Beschriftung, einen Hilfetext und einen Typ und sagt Nera Pro,
 wohin neue Seiten gehören.
 
 **Nera selbst ignoriert die Datei.** Eine Website baut mit und ohne sie dasselbe
-`public/`, und `nera validate` prüft sie nicht. Wenn niemand deine Website in
-Nera Pro bearbeitet, brauchst du sie nicht.
+`public/`; nur `nera validate` liest sie, um vor
+[Fehlern](#fehler-und-warnungen) zu warnen. Wenn niemand deine Website in Nera Pro
+bearbeitet, brauchst du sie nicht.
 
 Auch in Nera Pro ist die Datei optional. Ohne sie lernt Nera Pro die Felder aus
 deinen Seiten; `cms.yaml` verfeinert, was es gelernt hat. Schritt für Schritt
@@ -202,6 +203,12 @@ config/cms.yaml line 5: page type "pages/post.pug", field "date": unknown type "
 ```
 
 Das Feld behält seine Beschriftung, und sein Typ wird abgeleitet.
+
+`nera validate` nennt dieselben Fehler schon vor dem Push, ebenfalls als
+Warnungen. Es findet noch einen mehr: einen Seitentyp, dessen Schlüssel kein
+Template deiner Website oder ihres Themes nennt, etwa `pages/pots.pug`. Nera Pro
+kann nicht erkennen, dass das ein Tippfehler ist. Dafür brauchst du
+`@nera-static/validate` 1.15.0, das `npm update` in eine bestehende Website holt.
 
 **Die ganze Datei wird ignoriert**, mit einer einzigen Warnung, wenn
 

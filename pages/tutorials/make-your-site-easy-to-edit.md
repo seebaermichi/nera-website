@@ -196,9 +196,18 @@ config/cms.yaml line 11: page type "pages/post.pug", field "updated": unknown ty
 Only the type is ignored; label and help text still apply. Change it back to
 `date`, push, and the line is gone.
 
-`nera validate` does not check this file, so look at the site's page after
-every change to it. What Nera Pro does with each kind of mistake is listed in
-the [reference](/docs/cms-yaml.html#mistakes-and-warnings).
+You don't have to push to find a mistake. Run this in your site's folder after
+every change to the file:
+
+```bash
+npx nera validate
+```
+
+It warns about the same mistakes, and also about a page type whose name matches no
+template, such as `pages/pots.pug`. It needs `@nera-static/validate` 1.15.0; if it
+stays silent about `datetime`, run `npm update` first. What Nera Pro does with each
+kind of mistake is listed in the
+[reference](/docs/cms-yaml.html#mistakes-and-warnings).
 
 ## 8. The rest of the site
 

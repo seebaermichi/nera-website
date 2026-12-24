@@ -15,9 +15,9 @@ Nera en el navegador en lugar de en archivos Markdown. El archivo da a los campo
 una etiqueta, un texto de ayuda y un tipo, y le dice a Nera Pro dónde van las
 páginas nuevas.
 
-**Nera en sí ignora el archivo.** Un sitio genera el mismo `public/` con o sin él,
-y `nera validate` no lo comprueba. Si nadie edita tu sitio en Nera Pro, no lo
-necesitas.
+**Nera en sí ignora el archivo.** Un sitio genera el mismo `public/` con o sin él;
+solo `nera validate` lo lee, para avisar de los [errores](#errores-y-avisos). Si
+nadie edita tu sitio en Nera Pro, no lo necesitas.
 
 El archivo también es opcional en Nera Pro. Sin él, Nera Pro aprende los campos
 de tus páginas; `cms.yaml` afina lo que ha aprendido. Para escribir uno paso a
@@ -194,6 +194,12 @@ config/cms.yaml line 5: page type "pages/post.pug", field "date": unknown type "
 ```
 
 El campo conserva su etiqueta y su tipo se deduce.
+
+`nera validate` indica los mismos errores antes de que hagas push, también como
+avisos. Encuentra uno más: un tipo de página cuya clave no nombra ninguna
+plantilla de tu sitio ni de su tema, como `pages/pots.pug`. Nera Pro no puede
+saber que es una errata. Para ello necesitas `@nera-static/validate` 1.15.0, que
+`npm update` trae a un sitio existente.
 
 **Se ignora el archivo entero**, con un solo aviso, si
 

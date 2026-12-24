@@ -195,8 +195,17 @@ config/cms.yaml line 11: page type "pages/post.pug", field "updated": unknown ty
 Solo se ignora el tipo; la etiqueta y el texto de ayuda siguen valiendo. Vuelve a
 poner `date`, haz push y la línea desaparece.
 
-`nera validate` no comprueba este archivo, así que mira la página del sitio después
-de cada cambio. Lo que hace Nera Pro con cada tipo de error está en la
+No hace falta hacer push para encontrar un error. Ejecuta esto en la carpeta de tu
+sitio después de cada cambio en el archivo:
+
+```bash
+npx nera validate
+```
+
+Avisa de los mismos errores y también de un tipo de página cuyo nombre no coincide
+con ninguna plantilla, como `pages/pots.pug`. Necesita `@nera-static/validate`
+1.15.0; si no dice nada sobre `datetime`, ejecuta antes `npm update`. Lo que hace
+Nera Pro con cada tipo de error está en la
 [referencia](/es/docs/cms-yaml.html#errores-y-avisos).
 
 ## 8. El resto del sitio

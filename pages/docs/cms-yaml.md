@@ -17,8 +17,9 @@ Nera site in the browser instead of in Markdown files. The file gives fields a
 label, a help text and a type, and tells Nera Pro where new pages belong.
 
 **Nera itself ignores the file.** A site builds the same `public/` with or
-without it, and `nera validate` does not check it. If nobody edits your site in
-Nera Pro, you don't need it.
+without it; only `nera validate` reads it, to warn about
+[mistakes](#mistakes-and-warnings). If nobody edits your site in Nera Pro, you
+don't need it.
 
 The file is optional in Nera Pro too. Without it, Nera Pro learns the fields
 from your pages; `cms.yaml` refines what it learned. To write one step by step,
@@ -189,6 +190,12 @@ config/cms.yaml line 5: page type "pages/post.pug", field "date": unknown type "
 ```
 
 The field keeps its label, and its type is inferred.
+
+`nera validate` lists the same mistakes before you push, also as warnings. It
+finds one more: a page type key that names no template of your site or its
+theme, such as `pages/pots.pug`. Nera Pro cannot tell that this is a typo. This
+needs `@nera-static/validate` 1.15.0, which `npm update` brings into an existing
+site.
 
 **The whole file is ignored**, with one warning, if
 
