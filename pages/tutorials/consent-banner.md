@@ -8,10 +8,10 @@ keywords: nera consent, plugin-consent, cookie banner, consent banner, two-click
 tags: plugins, privacy
 pagination_order: 10
 createdAt: 2026-10-25
-verified_on: 2026-12-24
+verified_on: 2026-12-25
 verified_with:
     plugin-consent: 2.0.0
-    validate: 1.15.0
+    validate: 1.16.0
     nera: 1.37.0
 ---
 A consent banner asks visitors to agree before something on the site that

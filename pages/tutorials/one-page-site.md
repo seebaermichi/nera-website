@@ -8,7 +8,7 @@ keywords: nera one-page, landing page, plugin-one-page, plugin-page-navigation, 
 tags: plugins, one-page, forms
 pagination_order: 11
 createdAt: 2026-10-25
-verified_on: 2026-12-24
+verified_on: 2026-12-25
 verified_with:
     nera: 1.37.0
     plugin-one-page: 3.1.0
@@ -16,7 +16,7 @@ verified_with:
     plugin-contact-form: 2.0.1
     plugin-social-media-links: 3.0.0
     starter-business: 2.1.0
-    validate: 1.15.0
+    validate: 1.16.0
 ---
 A freelancer or a small business often needs one page, not a site: a hero, the
 services, a few words about who you are, and a way to get in touch, all on one
