@@ -50,5 +50,13 @@
         "husky": "^9.1.7",
         "vitest": "^5.1.2",
         "yaml": "^2.9.1"
+    },
+    "overrides": {
+        "js-beautify": {
+            "glob": "^14.0.2",
+            "editorconfig": {
+                "minimatch": "^11.0.1"
+            }
+        }
     }
 }
