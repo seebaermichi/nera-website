@@ -3,7 +3,7 @@ layout: pages/docs.pug
 title: Plugins
 slug: style-guide-plugins
 lang: es
-description: La anatomía de un plugin de Nera — archivos, forma de los hooks, configuración y avisos con @nera-static/plugin-utils, package.json, README y CHANGELOG.
+description: La anatomía de un plugin de Nera. Archivos, forma de los hooks, configuración y avisos con @nera-static/plugin-utils, package.json, README y CHANGELOG.
 pagination_order: 2
 ---
 
@@ -15,7 +15,7 @@ valores por defecto; abres el README y las secciones aparecen en el mismo
 orden que en cualquier otro plugin. Esta página describe esa anatomía, para
 los paquetes oficiales `@nera-static/plugin-*` y para los tuyos.
 
-Cómo usa un sitio los plugins, y el contrato de los hooks en sí, está en la
+Cómo usa un sitio los plugins y el contrato de los hooks en sí están en la
 [documentación de plugins](/es/docs/plugins.html).
 
 ## Archivos
@@ -41,8 +41,8 @@ nera-plugin-<name>/
 - Un plugin **no tiene `src/warn.js` ni `src/guard.js`**. El formato de los
   avisos y la comprobación de la versión de core vienen de
   `@nera-static/plugin-utils` (`/log` y `/guard`, a partir de la versión
-  1.7.0), así no pueden divergir.
-- `config/<name>.yaml` lista cada clave, activa o comentada, con su valor
+  1.7.0), así que no pueden divergir.
+- `config/<name>.yaml` lista cada clave, definida o comentada, con su valor
   por defecto. Es el archivo que `nera add <name>` copia en un sitio, por eso
   un plugin no tiene `bin/publish-config.js`.
 - `bin/publish-template.js` existe solo cuando el plugin tiene `views/`.
@@ -96,10 +96,11 @@ Las reglas:
 - **Devuelve un valor nuevo.** `getAppData` devuelve un objeto plano nuevo,
   `getMetaData` un array nuevo de objetos de página nuevos. Nunca modifiques
   la entrada.
-- **La comprobación se ejecuta en `getAppData`**, el primer hook que llama
-  core, y solo en un plugin con `getAssets`. Un core anterior a 4.13.0 nunca
-  llama a `getAssets`, y el build terminaría igualmente con 0;
-  `assertCoreVersion` lo convierte en un error. Un plugin así declara además
+- **La comprobación de la versión de core se ejecuta en `getAppData`**, el
+  primer hook que llama core, y solo en un plugin con `getAssets`. Un core
+  anterior a 4.13.0 nunca llama a `getAssets`, y la compilación terminaría
+  igualmente con el código 0; `assertCoreVersion` lo convierte en un error.
+  Un plugin así declara además
   `"peerDependencies": { "@nera-static/core": ">=4.13.0" }`.
 - **Los archivos pasan por `getAssets`.** Core borra `public/` después de
   ejecutar los plugins, así que lo que un plugin escriba ahí directamente se
@@ -142,9 +143,9 @@ export function loadConfig({ cwd = process.cwd(), app } = {}) {
   valor por defecto.
 - **Cada clave tiene un lector**, y un lector devuelve el valor comprobado
   o llama a `r.bad(key, value, fallback)`, `r.ignore(where, what)` o
-  `r.unknown(where, key)`. Una clave sin lector se avisa como desconocida.
-- **El `config/<name>.yaml` incluido es igual a los valores por defecto.**
-  Un test lo lee y lo compara con `reader.defaults()`.
+  `r.unknown(where, key)`. Una clave sin lector se notifica como desconocida.
+- **El `config/<name>.yaml` del paquete es igual a los valores por defecto.**
+  Un test lo analiza y lo compara con `reader.defaults()`.
 
 ## Avisos y errores
 
@@ -156,8 +157,8 @@ import { createLogger } from '@nera-static/plugin-utils/log'
 export const log = createLogger('plugin-example')
 ```
 
-Cada mensaje que muestra un plugin pasa por él, así el dueño del sitio sabe
-por el log del build de dónde viene:
+Cada mensaje que muestra un plugin pasa por él, así que el propietario de un
+sitio sabe por el registro de la compilación de dónde viene cada mensaje:
 
 ```text
 ⚠️ plugin-example: config/example.yaml: expected a mapping at the top level, using defaults
@@ -176,7 +177,7 @@ por el log del build de dónde viene:
 - **Nada de `console.*` directo** en el código de ejecución de un plugin.
   `nera-stan` lo rechaza (regla `nera/shared-logger`, a partir de la versión
   1.0.0).
-- **Un error que debe detener el build se lanza**, no se registra:
+- **Un error que debe detener la compilación se lanza**, no se registra:
   `throw new Error('plugin-<name>: …')`, con el mismo prefijo y sin emoji,
   como hace `assertCoreVersion`:
 
@@ -184,9 +185,9 @@ por el log del build de dónde viene:
 plugin-example: @nera-static/core 4.12.0 is too old; it needs >= 4.13.0 (the getAssets hook). Update with `npm update @nera-static/nera` (or `@nera-static/core`).
 ```
 
-Los módulos de `src/` no importan el logger. Reciben un callback
-`onWarning`, como `relatedPages` arriba, para seguir siendo funciones puras y
-que un test pueda recoger sus avisos.
+Los módulos de funcionalidad de `src/` no importan el logger. Reciben un
+callback `onWarning`, como `relatedPages` arriba, para seguir siendo funciones
+puras y para que un test pueda recoger sus avisos.
 
 ## Plantillas
 
@@ -198,18 +199,18 @@ que un test pueda recoger sus avisos.
   sitios tienen copias de las plantillas y dan estilo a las clases desde su
   propio CSS, así que renombrar `.tag-cloud__item` los rompe: eso es una
   versión mayor.
-- Los estilos por defecto usan custom properties llamadas
+- Los estilos por defecto usan propiedades personalizadas llamadas
   `--nera-<name>-*`, como `--nera-consent-*` en `plugin-consent`. La regla
   completa de prefijos está en la página
-  [Temas y starters](/es/docs/style-guide/themes-and-starters.html#custom-properties).
+  [Temas y starters](/es/docs/style-guide/themes-and-starters.html#propiedades-personalizadas).
   La única excepción es `plugin-code-blocks`: sus propiedades
-  `--nera-code-*` siguen su clase de bloque `div.nera-code`, y sitios y
-  temas las usan, así que el plugin omite `css/custom-property-pattern` en
-  su clave `nera-stan`, con ese motivo.
+  `--nera-code-*` siguen su clase de bloque `div.nera-code`, y los sitios y
+  los temas les asignan sus propios valores, así que el plugin desactiva
+  `css/custom-property-pattern` en su clave `nera-stan`, con ese motivo.
 
 ## package.json
 
-Las claves van en este orden. Omite lo que no aplique.
+Las claves van en este orden. Omite lo que no corresponda.
 
 ```json
 {
@@ -246,18 +247,18 @@ Las claves van en este orden. Omite lo que no aplique.
 - `bin` y el script `publish-template` solo con `views/`; `views` y
   `assets` en `files` solo si existen las carpetas. `CHANGELOG.md` siempre
   está en `files`.
-- `peerDependencies` sobre core solo en un plugin con `getAssets` (y por
-  tanto con la comprobación).
-- `engines.node` es el mínimo de core.
-- `keywords` incluyen siempre `nera`, `nera-plugin` y
+- `peerDependencies` sobre core solo en un plugin con `getAssets` (y, por
+  tanto, con la comprobación de la versión).
+- `engines.node` es el mínimo que exige core.
+- `keywords` incluye siempre `nera`, `nera-plugin` y
   `static-site-generator`, nunca el genérico `plugin`.
 - Escribe el `package.json` como lo deja `npm pkg fix`: rutas de `bin` sin
   `./` delante, `repository.url` con el prefijo `git+`.
 
 ## README
 
-Las secciones van en este orden. Omite las opcionales que no apliquen y no
-añadas otras entre ellas.
+Las secciones van en este orden. Omite las opcionales que no correspondan y
+no añadas otras entre ellas.
 
 ```markdown
 # @nera-static/plugin-example
@@ -282,9 +283,9 @@ A plugin for the [Nera](https://nera.js.org) static site generator that …
 ## 📦 License
 ```
 
-- Un plugin con la comprobación de core lo dice justo debajo del primer
-  párrafo: `Requires @nera-static/core 4.13.0 or later`, con enlace a
-  Compatibility.
+- Un plugin con la comprobación de la versión de core lo dice justo debajo
+  del primer párrafo: `Requires @nera-static/core 4.13.0 or later`, con
+  enlace a Compatibility.
 - **El README es la especificación pública.** Todo lo que necesita un
   usuario, como un contrato de marcado, está ahí. Nunca enlaces un archivo
   `ROADMAP`: es solo local y el enlace acabaría en un 404.
@@ -312,22 +313,22 @@ Cada plugin mantiene un `CHANGELOG.md` en el formato
 - Solo los grupos `### Added`, `### Changed`, `### Fixed` y `### Removed`.
 - Las viñetas se escriben `-   …`, un guion y tres espacios, para que el
   texto empiece en la columna 4.
-- Una entrada que rompe compatibilidad empieza con `**BREAKING**:`, y una
+- Una entrada que rompe la compatibilidad empieza con `**BREAKING**:`, y una
   versión mayor tiene una sección `### Migration from vX.x` con el antes y el
   después.
 - **El cambio de versión y la entrada del CHANGELOG van en el mismo commit
-  que el cambio**, no en el momento del release.
+  que el cambio**, no en el momento de publicar la versión.
 
 Qué cuenta como qué:
 
-- **Mayor** — la forma de lo que devuelve un hook, una clave de
+- **Mayor**: la forma de lo que devuelve un hook, una clave de
   configuración renombrada o eliminada o un valor por defecto con un
   significado nuevo, un `app.<key>` o `meta.<key>` renombrado, marcado de
   plantilla o clases BEM cambiados, un mínimo de core más alto.
-- **Menor** — una clave de configuración nueva con un valor por defecto
+- **Menor**: una clave de configuración nueva con un valor por defecto
   razonable, una plantilla nueva, un `app.<key>` nuevo junto a los
   existentes, un mínimo de Node más alto documentado como el real.
-- **Parche** — una corrección con la misma forma de salida, cambios en el
-  README e internos.
-- **Sin release** — un `package-lock.json` actualizado, subidas de
-  devDependencies, configuración de CI, husky o lint.
+- **Parche**: una corrección de un error con la misma forma de salida,
+  cambios en el README y cambios internos.
+- **Sin versión nueva**: un `package-lock.json` actualizado, actualizaciones
+  de devDependencies, la configuración de CI, husky o lint.
