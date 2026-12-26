@@ -3,15 +3,15 @@ layout: pages/docs.pug
 title: Usar Nera con IA
 slug: using-ai
 lang: es
-description: Trabajar en un sitio Nera con un asistente de IA — AGENTS.md, el servidor MCP de Nera, documentación para IA, el ciclo de comprobación y prompts de ejemplo.
+description: Trabajar en un sitio Nera con un asistente de IA, con AGENTS.md, el servidor MCP de Nera, documentación para IA, el ciclo de comprobación y prompts de ejemplo.
 pagination_order: 8
 ---
 
 # Usar Nera con IA
 
-Los asistentes de IA conocen bien Eleventy, Hugo y Astro, y Nera casi nada.
-Solos, adivinan — y se equivocan: URLs «bonitas», un `layout` que falta,
-cambios en `public/`. Nera les da los datos de dos maneras: un archivo de
+Los asistentes de IA conocen bien Eleventy, Hugo y Astro, y apenas conocen
+Nera. Por su cuenta, adivinan, y adivinan mal: URL «bonitas», un `layout` que
+falta, cambios en `public/`. Nera les da los datos de dos maneras: un archivo de
 instrucciones en cada sitio y su documentación en Markdown plano.
 
 ## Lo que trae cada sitio
@@ -19,20 +19,20 @@ instrucciones en cada sitio y su documentación en Markdown plano.
 Un sitio creado con `npx @nera-static/nera new` (desde `@nera-static/nera`
 1.6.0) contiene dos archivos para asistentes de IA:
 
-- **`AGENTS.md`** — el archivo de instrucciones que leen Codex, Cursor, GitHub
+- **`AGENTS.md`**: el archivo de instrucciones que leen Codex, Cursor, GitHub
   Copilot, Gemini CLI y otros asistentes. Explica qué es Nera (y que no es
   Eleventy, Hugo, Astro ni Jekyll), describe las carpetas, enumera los
-  comandos, señala las trampas habituales — una página necesita `layout`, las
-  URLs terminan en `.html`, `public/` se borra en cada compilación — y pide
+  comandos, señala las trampas habituales (una página necesita `layout`, las
+  URL terminan en `.html`, `public/` se borra en cada compilación) y pide
   buscar en el catálogo de plugins antes de escribir una función. Desde la
   1.8.0 también enlaza la documentación de Nera para IA (ver más abajo).
-- **`CLAUDE.md`** — una línea, `@AGENTS.md`, para que Claude Code cargue el
+- **`CLAUDE.md`**: una línea, `@AGENTS.md`, para que Claude Code cargue el
   mismo texto.
 
 `AGENTS.md` termina con una sección **Notes for this site** debajo de la línea
 marcadora `<!-- nera:site-notes … -->`. Esa parte es tuya: anota el público,
 el tono, los idiomas, las páginas que no deben cambiar y dónde se aloja el
-sitio. La parte de arriba del marcador es de Nera.
+sitio. La parte por encima de la línea marcadora es de Nera.
 
 **¿Un sitio existente?** Desde `@nera-static/nera` 1.7.0, `npx nera update`
 crea `AGENTS.md` y `CLAUDE.md` cuando faltan y renueva solo la parte de Nera
@@ -49,40 +49,40 @@ portafolio, un formulario de contacto, la búsqueda, imágenes, un segundo idiom
 y un dominio propio. Los asistentes que admiten skills la cargan cuando la
 tarea trata de Nera. Está en dos carpetas:
 
-- `.agents/skills/nera/` — la leen Codex, Cursor, GitHub Copilot y Gemini CLI;
-- `.claude/skills/nera/` — la lee Claude Code.
+- `.agents/skills/nera/`: la leen Codex, Cursor, GitHub Copilot y Gemini CLI;
+- `.claude/skills/nera/`: la lee Claude Code.
 
 Las dos carpetas son de Nera: `npx nera update` las añade a un sitio existente
 y las mantiene al día con la versión instalada. Haz commit de ellas, pero no
 las edites; tus propias notas van en `AGENTS.md`.
 
 **claude.ai y Claude Desktop** instalan skills subiéndolas. Descarga
-[`nera-skill.zip`](/downloads/nera-skill.zip) — la misma skill que recibe un
-sitio nuevo — y súbela en la sección de skills de la configuración.
+[`nera-skill.zip`](/downloads/nera-skill.zip) —la misma skill que recibe un
+sitio nuevo— y súbela en la sección de skills de los ajustes.
 
 ## Según el asistente
 
-Abre en el asistente la carpeta del sitio — la que tiene `package.json` y
-`AGENTS.md` — para que encuentre las instrucciones.
+Abre en el asistente la carpeta del sitio (la que tiene `package.json` y
+`AGENTS.md`) para que encuentre las instrucciones.
 
 - **Claude Code** lee `CLAUDE.md`, que incluye `AGENTS.md`.
 - **OpenAI Codex** lee `AGENTS.md`.
 - **Cursor**, **GitHub Copilot** y otros asistentes de programación que
   admiten la convención `AGENTS.md` también lo leen.
 - **Los asistentes de chat sin acceso a tus archivos** (claude.ai, ChatGPT y
-  similares) nunca ven `AGENTS.md`. Dales la documentación de Nera en el
-  prompt — mira [Documentación para IA](#documentacion-para-ia).
+  similares) nunca ven `AGENTS.md`. Dales en su lugar la documentación de Nera
+  en el prompt: consulta [Documentación para IA](#documentacion-para-ia).
 
 Claude Desktop, Claude Code, Cursor y Codex también pueden trabajar con el
-servidor MCP de Nera, que crea, compila, comprueba y publica sitios por ellos —
-mira la sección siguiente.
+servidor MCP de Nera, que crea, compila, comprueba y publica sitios por ellos:
+consulta la sección siguiente.
 
 ## El servidor MCP de Nera
 
 [`@nera-static/mcp`](https://github.com/seebaermichi/nera-mcp) es un servidor
 [MCP](https://modelcontextprotocol.io) local. Permite a un asistente crear,
 editar, compilar, validar, previsualizar y publicar sitios Nera en una carpeta
-de tu ordenador — tu **Sites folder** — y en ningún otro sitio.
+de tu equipo —tu **Sites folder**— y en ningún otro lugar.
 
 ### Extensión para Claude Desktop
 
@@ -126,43 +126,43 @@ archivos de configuración están en el README, en
 
 ### Lo que puede hacer el asistente
 
-Con el servidor, el asistente enumera los kits de inicio, temas y plugins, crea
-un sitio, lee y escribe sus páginas y archivos, añade plugins, compila, valida,
-inicia una vista previa y publica en GitHub Pages o Netlify — con los mismos
-resultados que obtienes en una terminal. La lista completa está en el README,
-en [Tools](https://github.com/seebaermichi/nera-mcp#tools).
+Con el servidor, el asistente enumera los starter kits, los temas y los
+plugins, crea un sitio, lee y escribe sus páginas y archivos, añade plugins,
+compila, valida, inicia una vista previa y publica en GitHub Pages o Netlify,
+con los mismos resultados que obtienes en una terminal. La lista completa está
+en el README, en [Tools](https://github.com/seebaermichi/nera-mcp#tools).
 
 ## Documentación para IA
 
 nera.js.org publica su documentación para asistentes, en inglés:
 
-- [`https://nera.js.org/llms.txt`](https://nera.js.org/llms.txt) — un índice
+- [`https://nera.js.org/llms.txt`](https://nera.js.org/llms.txt): un índice
   de la documentación según la convención llms.txt;
-- [`https://nera.js.org/llms-full.txt`](https://nera.js.org/llms-full.txt) —
+- [`https://nera.js.org/llms-full.txt`](https://nera.js.org/llms-full.txt):
   toda la documentación y los tutoriales en inglés en un solo archivo Markdown;
 - un archivo Markdown plano junto a cada página de documentación y de
-  tutoriales en inglés, p. ej. [`/docs/cli.md`](/docs/cli.md) junto a
+  tutoriales en inglés, por ejemplo [`/docs/cli.md`](/docs/cli.md) junto a
   `/docs/cli.html`.
 
-Pega una de estas URLs en el prompt de un asistente de chat o adjunta el
-archivo. Esta documentación está solo en inglés a propósito: los modelos leen
-bien la documentación en inglés y te responden en español.
+Pega una de estas URL en el prompt de un asistente de chat o adjunta el
+archivo. Esta documentación está solo en inglés a propósito: los modelos la
+leen bien y te responden en tu idioma.
 
 ## El flujo de trabajo
 
 1. Pide un cambio cada vez.
 2. Deja que el asistente edite los archivos.
 3. El asistente ejecuta `npx nera validate` y luego `npx nera build --check`,
-   y corrige lo que informen. `AGENTS.md` se lo pide; si no lo hace, dilo en
+   y corrige lo que indiquen. `AGENTS.md` se lo pide; si no lo hace, dilo en
    el prompt. Con `--json` (desde la 1.9.0) ambos dan sus resultados en un
    formato legible por máquinas.
-4. Revisa el resultado con `npm run dev` en `http://localhost:3000`.
+4. Mira la vista previa con `npm run dev` en `http://localhost:3000`.
 5. Revisa el diff (`git diff`) antes de publicar.
 
 ## Prompts de ejemplo
 
-Crear un sitio nuevo — todavía no hay `AGENTS.md`, así que nombra el comando
-y la documentación:
+Crear un sitio nuevo (todavía no hay `AGENTS.md`, así que nombra el comando
+y la documentación):
 
 ```text
 Crea un sitio Nera nuevo en la carpeta "panaderia" con
@@ -197,7 +197,7 @@ define lang: en en su frontmatter, mueve los textos de la interfaz a
 translations en config/app.yaml y usa t('key') en las plantillas.
 ```
 
-Corregir lo que informa `nera validate`:
+Corregir lo que indica `nera validate`:
 
 ```text
 Ejecuta npx nera validate y corrige cada error y cada advertencia que
@@ -217,4 +217,4 @@ mi sitio Nera, con los archivos que tengo que crear y su contenido.
 
 Previsto, todavía no disponible: un **conector alojado** para claude.ai y
 ChatGPT que trabaja sobre tu repositorio de GitHub, sin instalar nada en tu
-ordenador.
+equipo.

@@ -75,12 +75,12 @@ de estas dos cosas:
 
 - **El `layout` de sus páginas**, escrito exactamente como en su frontmatter, por
   ejemplo `pages/post.pug`.
-- **`folder:` y la carpeta**, para páginas sin `layout`, como las entradas de una
+- **`folder:` y la carpeta**, para páginas sin `layout`, como los elementos de una
   colección. La carpeta parte de la raíz del sitio, así que incluye `pages/`:
   `folder:pages/news`, o `folder:pages` para las páginas que están directamente
   en `pages/`.
 
-Las traducciones comparten el tipo de página del idioma predeterminado. En un
+Las traducciones comparten el tipo de página del idioma por defecto. En un
 sitio con páginas en alemán en `pages/de/`, `folder:pages/news` también abarca
 `pages/de/news/`.
 
@@ -97,7 +97,7 @@ Cada tipo de página admite tres claves, todas opcionales:
 
 **Qué hace `folder`.** «New page» ofrece la carpeta aunque todavía no exista; la
 primera página la crea. Si el archivo declara una sola carpeta, ya aparece
-seleccionada; si declara varias y solo existe una de ellas, aparece esa. Si la
+seleccionada; si declara varias y solo existe una de ellas, se selecciona esa. Si la
 clave del tipo de página es un layout, una página nueva en esa carpeta lo recibe
 como `layout`, salvo que las páginas de la carpeta ya compartan uno o estén todas
 marcadas como stacks (`type: stack`). Si dos tipos de página nombran la misma
@@ -110,7 +110,7 @@ opcionales:
 
 | Clave | Valor |
 | --- | --- |
-| `label` | El nombre que aparece sobre el campo de entrada. Sin él, Nera Pro forma uno a partir de la clave: `file_alt` pasa a ser «File alt». |
+| `label` | El nombre que aparece encima del campo. Sin él, Nera Pro forma uno a partir de la clave: `file_alt` pasa a ser «File alt». |
 | `help` | Un texto breve que se muestra con el campo. |
 | `type` | Uno de los seis tipos de abajo. |
 | `entries` | Las claves de una entrada, para una `list_of_objects`. |
@@ -119,13 +119,13 @@ Un campo al que solo quieres dar nombre no necesita `type`. Ponlo donde el valor
 pueda interpretarse mal o donde ninguna página tenga todavía el campo.
 
 `layout` y `lang` no se pueden declarar: son claves propias de Nera, y Nera Pro
-las muestra como solo lectura. `type` y los nombres con un punto, como `og.title`,
+las muestra como de solo lectura. `type` y los nombres con un punto, como `og.title`,
 se aceptan, pero Nera Pro no los ofrece en una página que no los tiene. Un nombre
 con punto es siempre de solo lectura.
 
 ### Tipos
 
-| Tipo | Nombre en Nera Pro | Entrada |
+| Tipo | Nombre en Nera Pro | Control |
 | --- | --- | --- |
 | `string` | Text | Campo de texto, más grande para textos largos |
 | `boolean` | Yes / no | Interruptor |
@@ -134,9 +134,9 @@ con punto es siempre de solo lectura.
 | `list` | List | Un chip por elemento |
 | `list_of_objects` | List of objects | Un grupo de campos por entrada, con botones para añadir, mover y quitar entradas |
 
-Un tipo cambia la forma de editar, nunca el valor en el archivo. Si el valor de
+Un tipo cambia el control, nunca el valor en el archivo. Si el valor de
 una página no encaja con el tipo, un valor único se edita como texto, y una lista
-o un mapa se muestra como solo lectura. Por ejemplo, `tags: news, garden` es un
+o un mapa se muestra como de solo lectura. Por ejemplo, `tags: news, garden` es un
 único texto en YAML, así que sigue siendo un campo de texto incluso con
 `type: list`; escribe `tags: [news, garden]` para obtener chips. Una lista vacía
 tiene que ser `tags: []`: `tags:` sin nada detrás se edita como texto.
@@ -158,7 +158,7 @@ Si varias fuentes indican un tipo para un campo, gana la primera de esta lista:
 2. el `type` de `cms.yaml`;
 3. el tipo que Nera Pro dedujo de los valores de tus páginas o de tus plantillas;
 4. un tipo sugerido por Claude, para un campo que no se pudo deducir;
-5. nada de lo anterior: la entrada sigue el valor de la página, y un campo vacío
+5. nada de lo anterior: el control sigue el valor de la página, y un campo vacío
    se edita como texto.
 
 ## Qué se ve al editar

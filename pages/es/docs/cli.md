@@ -3,7 +3,7 @@ layout: pages/docs.pug
 title: Referencia de la CLI
 slug: cli
 lang: es
-description: La CLI de nera — crea, compila, previsualiza, actualiza, valida y revisa un sitio.
+description: La CLI de nera, que crea, compila, previsualiza, actualiza, valida y revisa un sitio.
 pagination_order: 7
 ---
 
@@ -19,7 +19,7 @@ npx @nera-static/nera new <project-name>
 ```
 
 `nera new .` crea el sitio en la carpeta actual, que debe estar vacía, y
-`--theme <name>` lo arranca a partir de un tema. `--starter <name>` lo arranca,
+`--theme <name>` lo crea a partir de un tema. `--starter <name>` lo crea,
 en cambio, a partir de un starter kit listo para editar (`ansitz`, `blank`,
 `blog`, `business`, `portfolio`, `stack` o `umwege`; no junto con `--theme`),
 y `--name "<site name>"` y `--lang <code>` fijan `name` y `lang` en `config/app.yaml`:
@@ -37,17 +37,18 @@ construyendo, el nombre del sitio y el idioma; con `--yes`, o sin terminal,
 nunca pregunta. Los detalles están más abajo, en
 [Starter kits](#starter-kits).
 
-Un sitio creado depende de `@nera-static/nera`, así que ejecuta estos desde
-dentro de él con `npx`, p. ej. `npx nera validate`. El andamiaje también enlaza
-`build`, `dev` y `serve` a scripts npm, p. ej. `npm run dev`:
+Un sitio recién creado depende de `@nera-static/nera`, así que ejecuta estos
+comandos desde dentro de él con `npx`, por ejemplo `npx nera validate`. El
+sitio también trae `build`, `dev` y `serve` como scripts de npm, por ejemplo
+`npm run dev`:
 
 | Comando | Qué hace |
 | --- | --- |
 | `nera build` | Compila `pages/` → `public/`; con `--check`, revisa también el resultado |
-| `nera dev` | Compila + vista previa con recarga en vivo en `:3000` |
+| `nera dev` | Compila + vista previa con recarga automática en `:3000` |
 | `nera serve` | Sirve `public/` sin recompilar |
-| `nera add <plugin>` | Añade un plugin oficial: lo instala, copia su configuración predeterminada y publica sus plantillas |
-| `nera update` | Actualiza los paquetes Nera del sitio (`npm update`), eleva sus rangos `^` en `package.json` a las versiones instaladas y luego crea o renueva `AGENTS.md` y `CLAUDE.md` |
+| `nera add <plugin>` | Añade un plugin oficial: lo instala, copia su configuración por defecto y publica sus plantillas |
+| `nera update` | Actualiza los paquetes de Nera del sitio (`npm update`), eleva sus rangos `^` en `package.json` a las versiones instaladas y luego crea o renueva `AGENTS.md` y `CLAUDE.md` |
 | `nera validate` | Comprueba layouts, includes y YAML antes de publicar |
 | `nera check` | Revisa el `public/` compilado en busca de problemas de accesibilidad, privacidad y aviso legal |
 | `nera publish` | Publica el sitio en GitHub Pages o Netlify: inicia sesión con GitHub, crea el repositorio, hace push e imprime la URL pública |
@@ -56,8 +57,8 @@ dentro de él con `npx`, p. ej. `npx nera validate`. El andamiaje también enlaz
 carpeta a una URL pública a través de GitHub: inicia tu sesión con la GitHub
 App «Nera Static», crea el repositorio (o reutiliza el de
 `config/publish.yaml`), genera `.github/workflows/deploy.yml`, hace push y
-sigue la ejecución de Actions. Su alojamiento es GitHub Pages
-(`--target github-pages`, el predeterminado): activa Pages con el tipo de
+sigue la ejecución de Actions. El alojamiento es GitHub Pages
+(`--target github-pages`, el valor por defecto): activa Pages con el tipo de
 compilación GitHub Actions, fija `base_path` en `config/app.yaml` para una página de
 proyecto (`/<repo>`; ninguno para un repositorio `<user>.github.io` o un
 dominio propio) e imprime la URL pública. `--domain <host>` fija un dominio
@@ -82,16 +83,16 @@ DNS del mismo modo: un registro `A` `75.2.60.5` para un dominio raíz, un
 tiene 300 créditos al mes y un despliegue de producción cuesta 15, es decir,
 unos 20 despliegues al mes; `nera publish` avisa a partir del 80 % de ese
 presupuesto. Cada push a `main` despliega, así que agrupa tus cambios. Para
-alojarlo en otro sitio, compila el sitio y sube el contenido de `public/` a
+alojarlo en otro lugar, compila el sitio y sube el contenido de `public/` a
 cualquier alojamiento estático, como describe
 [Despliegue](/es/docs/deployment.html).
 
-**Elegir y cambiar el alojamiento.** En un terminal, sin `--target` y sin
-destino en `config/publish.yaml`, `nera publish` pregunta "Is this a site for
-a business?": sí recomienda Netlify, no (o Enter) recomienda GitHub Pages, y
-puedes elegir cualquiera de los dos. Con `--yes`, `--json` o sin terminal no
-se pregunta nada y GitHub Pages es el predeterminado. La elección queda en
-`config/publish.yaml`. Más adelante, `nera publish --target <otro>` traslada
+**Elegir y cambiar el alojamiento.** En una terminal, sin `--target` y sin
+destino en `config/publish.yaml`, `nera publish` pregunta «Is this a site for
+a business?»: un sí recomienda Netlify, un no (o Enter) recomienda GitHub
+Pages, y puedes elegir cualquiera de los dos. Con `--yes`, `--json` o sin
+terminal no se pregunta nada y se usa GitHub Pages por defecto. La elección se
+guarda en `config/publish.yaml`. Más adelante, `nera publish --target <otro>` traslada
 el sitio: configura el nuevo alojamiento y cambia el job de despliegue del
 workflow, pero deja intacto el anterior e indica cómo eliminar allí el sitio
 (y los secretos de Netlify que ya no se usan). Un dominio propio sigue
@@ -113,10 +114,10 @@ Acepta un plugin por llamada, escrito como `<name>`, `plugin-<name>` o
 `@nera-static/plugin-<name>`, y:
 
 1. ejecuta `npm install @nera-static/plugin-<name>`;
-2. copia el `config/<name>.yaml` predeterminado del plugin al `config/` del
+2. copia el `config/<name>.yaml` por defecto del plugin al `config/` del
    sitio cuando el sitio no tiene ninguno. Un archivo existente se queda como
    está. El resumen dice qué pasó: `copied`, `kept`, o `none` cuando el plugin
-   no incluye ninguna configuración predeterminada;
+   no incluye ninguna configuración por defecto;
 3. ejecuta el [comando de publicación](#comandos-de-publicacion-de-plugins) del
    plugin cuando incluye plantillas, que las copia a
    `theme/views/vendor/plugin-<name>/`.
@@ -146,8 +147,8 @@ Un fallo imprime `{ "ok": false, "error": "…" }`.
 ### Starter kits
 
 Un starter kit es un sitio completo listo para editar: páginas de ejemplo,
-configuración, overrides de `theme/` opcionales a nivel de sitio, assets y el
-tema y los plugins de los que depende. `nera new --starter` copia sus
+configuración, sobrescrituras opcionales de `theme/` a nivel de sitio,
+recursos y el tema y los plugins de los que depende. `nera new --starter` copia sus
 `pages/`, `config/`, `theme/`, `assets/`, `plugins/` y `.neraignore` sobre la
 plantilla base, añade sus `dependencies` al `package.json` del sitio, aplica
 `--name` y `--lang`, instala e imprime la sección `## First steps` del README
@@ -175,9 +176,9 @@ Un starter es un paquete cuyo `package.json` tiene un campo `nera.starter`
 (`{ "label": "…", "description": "…" }`, más `variants` y `default` en un
 starter con varios looks, ver abajo); cualquier otra cosa se rechaza antes de
 escribir nada. Un starter que fija `theme:` en su `config/app.yaml` omite
-las plantillas de inicio del andamiaje, igual que `--theme`.
+las plantillas de inicio que trae la plantilla base, igual que `--theme`.
 
-Ejecuta `nera new my-site` en una terminal y, en cambio, pregunta:
+En cambio, si ejecutas `nera new my-site` en una terminal, pregunta:
 
 ```text
 What are you building?
@@ -191,7 +192,7 @@ Language [en]:
 La lista viene del registro de npm (paquetes con la palabra clave
 `nera-starter`, primero los oficiales de `@nera-static/`), o de una lista corta
 incluida en la CLI cuando no se puede acceder al registro. Enter acepta el
-valor por defecto. Cada pregunta tiene un flag (`--starter`, `--name`,
+valor por defecto. Cada pregunta tiene su opción (`--starter`, `--name`,
 `--lang`); con `--yes`, o sin terminal (scripts, CI, agentes de IA), no se
 pregunta nada y `nera new` crea la plantilla base.
 
@@ -247,13 +248,13 @@ Los starters oficiales:
 
 | Starter | Qué obtienes | Demo |
 | --- | --- | --- |
-| `ansitz` | Un blog de fotografía sobre `@nera-static/theme-ansitz` con fotografías, una serie, etiquetas, un archivo, búsqueda, un feed Atom y un sitemap | [Ansitz](/themes/blog/ansitz/) |
+| `ansitz` | Un blog de fotografía sobre `@nera-static/theme-ansitz` con fotografías, una serie, etiquetas, una página de archivo, búsqueda, un feed Atom y un sitemap | [Ansitz](/themes/blog/ansitz/) |
 | `blank` | Un layout accesible, sin tema | — |
-| `blog` | Un blog sobre `@nera-static/theme-blog` 2.x con una serie, etiquetas, un archivo por años, búsqueda, un feed Atom y un sitemap | [Plain](/themes/blog/plain/) |
-| `business` | Un sitio para una pequeña empresa con servicios, horario de apertura y un formulario de contacto, en cuatro looks: `plain` (el predeterminado, `@nera-static/theme-business`) para tiendas y estudios, `werkbank` (`@nera-static/theme-werkbank`) para oficios, `sprechzeit` (`@nera-static/theme-sprechzeit`) para consultas y asesorías, `tresen` (`@nera-static/theme-tresen`) para cafés y restaurantes | — |
-| `portfolio` | El portfolio de un diseñador sobre `@nera-static/theme-business` con proyectos en galerías de imágenes, una página «sobre mí» y un formulario de contacto | — |
-| `stack` | Un blog para desarrolladores sobre `@nera-static/theme-stack` con dos series, código resaltado, etiquetas, un archivo, búsqueda, un feed Atom y un sitemap | [Stack](/themes/blog/stack/) |
-| `umwege` | Un blog de viajes sobre `@nera-static/theme-umwege` con datos del viaje, lugares, una serie, fotografías, etiquetas, un archivo, búsqueda, un feed Atom y un sitemap | [Umwege](/themes/blog/umwege/) |
+| `blog` | Un blog sobre `@nera-static/theme-blog` 2.x con una serie, etiquetas, una página de archivo por años, búsqueda, un feed Atom y un sitemap | [Plain](/themes/blog/plain/) |
+| `business` | Un sitio para una pequeña empresa con servicios, horario de apertura y un formulario de contacto, en cuatro looks: `plain` (el look por defecto, `@nera-static/theme-business`) para tiendas y estudios, `werkbank` (`@nera-static/theme-werkbank`) para oficios, `sprechzeit` (`@nera-static/theme-sprechzeit`) para consultorios y asesorías, `tresen` (`@nera-static/theme-tresen`) para cafés y restaurantes | — |
+| `portfolio` | El portafolio de un diseñador sobre `@nera-static/theme-business` con proyectos en galerías de imágenes, una página «sobre mí» y un formulario de contacto | — |
+| `stack` | Un blog para desarrolladores sobre `@nera-static/theme-stack` con dos series, código resaltado, etiquetas, una página de archivo, búsqueda, un feed Atom y un sitemap | [Stack](/themes/blog/stack/) |
+| `umwege` | Un blog de viajes sobre `@nera-static/theme-umwege` con datos del viaje, lugares, una serie, fotografías, etiquetas, una página de archivo, búsqueda, un feed Atom y un sitemap | [Umwege](/themes/blog/umwege/) |
 
 La [página de temas](/es/themes/index.html) muestra cada tema que usan estos
 starters, con una captura de pantalla, sus starters y un enlace a su README.
@@ -261,8 +262,8 @@ starters, con una captura de pantalla, sus starters y un enlace a su README.
 ### Revisar el sitio compilado
 
 `nera validate` lee tus fuentes. `nera check` lee lo que produjo la
-compilación — la página que recibe el visitante, con su layout, navegación,
-pie, scripts, hojas de estilo y fuentes — y busca los problemas que un parser
+compilación —la página que recibe el visitante, con su layout, navegación,
+pie, scripts, hojas de estilo y fuentes— y busca los problemas que un parser
 puede encontrar ahí:
 
 ```bash
@@ -271,16 +272,17 @@ nera check           # revisa un public/ existente sin recompilar
 ```
 
 Ejecuta primero `nera build`; sin `public/`, `nera check` se detiene con «run
-`nera build` first». Un problema en una plantilla se informa una sola vez, con
+`nera build` first». Un problema de una plantilla se notifica una sola vez, con
 el número de páginas en que aparece.
 
 Cada hallazgo es un **aviso** por defecto, así que el comando termina con `0`.
-Termina con `1` solo cuando salta una regla que elevaste a `error` — así lo
+Termina con `1` solo cuando salta una regla que elevaste a `error`: así lo
 conviertes en una barrera de CI.
 
 **Son indicaciones, no asesoramiento jurídico.** Una ejecución limpia no
-demuestra el cumplimiento: las pruebas automáticas encuentran solo una parte de
-los problemas de accesibilidad (alrededor de un tercio de los fallos WCAG). No
+demuestra el cumplimiento: las comprobaciones automáticas encuentran solo una
+parte de los problemas de accesibilidad (alrededor de un tercio de los
+incumplimientos de WCAG). No
 se comprueban el contraste de color, el foco visible ni si una ley se aplica a
 tu sitio. Cada informe termina con ese recordatorio.
 
@@ -309,7 +311,7 @@ tu sitio. Cada informe termina con ese recordatorio.
 | `legal-privacy-link` | aviso | Art. 13 DSGVO |
 | `legal-outdated-law` | aviso | DDG, TDDDG, MStV |
 
-Configura las comprobaciones en `config/validate.yaml` (opcional — sin él se
+Configura las comprobaciones en `config/validate.yaml` (opcional: sin él se
 aplican los valores por defecto de arriba):
 
 ```yaml
@@ -333,7 +335,7 @@ Para silenciar una regla en una sola página, añádela al frontmatter de la
 página: `validate_ignore: [a11y-h1]`.
 
 Para silenciar una regla en archivos o carpetas enteros, enuméralos bajo
-`ignore`. También funciona con `nera validate` — por ejemplo para
+`ignore`. También funciona con `nera validate`, por ejemplo para
 `layout-missing` en fragmentos de contenido que otra página incluye, o en
 borradores, que no tienen `layout` a propósito:
 
@@ -355,28 +357,28 @@ las URL relativas cuentan como tuyas.
 **Recursos tras el consentimiento.** Un script o una inserción con el marcado
 de `@nera-static/plugin-consent` (`type="text/plain"` con `data-src`, o
 `data-consent-src` en lugar de `src`) no carga nada al ver la página, así que
-`privacy-third-party` no informa de él. Un elemento marcado con `data-consent`
-que aun así carga es lo que informa `privacy-consent-leak`. El tutorial
-[Añade un banner de consentimiento — o ninguno](/es/tutorials/consent-banner.html)
+`privacy-third-party` no lo notifica. Un elemento marcado con `data-consent`
+que aun así carga es lo que notifica `privacy-consent-leak`. El tutorial
+[Añade un banner de consentimiento, o ninguno](/es/tutorials/consent-banner.html)
 muestra ambos casos.
 
 **Enlaces al aviso legal y a la privacidad solo en alemán e inglés.** Sin
-configuración `legal`, los enlaces se reconocen por su texto — *Impressum*,
-*Imprint*, *Legal notice*, *Datenschutz*, *Privacy*, *Data protection* — y solo
-en páginas en alemán e inglés. Para un sitio en español, indica las páginas en
-`legal.imprint.es` y `legal.privacy.es`.
+configuración `legal`, los enlaces se reconocen por su texto —*Impressum*,
+*Imprint*, *Legal notice*, *Datenschutz*, *Privacy*, *Data protection*— y solo
+en páginas en alemán e inglés. Para cualquier otro idioma, como el español,
+indica las páginas en `legal.imprint.<lang>` y `legal.privacy.<lang>`.
 
 Las descripciones completas de las reglas están en el
 [README de `@nera-static/validate`](https://github.com/seebaermichi/nera-validate#checking-the-built-output).
 
 ### Instrucciones para asistentes de IA
 
-Cada sitio creado con el andamiaje incluye un `AGENTS.md` —el archivo que
+Cada sitio creado con la CLI incluye un `AGENTS.md` —el archivo que
 Codex, Cursor, Copilot y otros asistentes leen primero— y un `CLAUDE.md` con la
 única línea `@AGENTS.md`, para que Claude Code cargue el mismo texto.
 `AGENTS.md` termina con una sección **Notes for this site** para tus propias
-instrucciones, debajo de la línea marcadora `<!-- nera:site-notes … -->`. No
-borres esa línea: la parte de arriba es de Nera, la de abajo es tuya.
+instrucciones, debajo de la línea marcadora `<!-- nera:site-notes … -->`. Deja
+esa línea donde está: la parte de arriba es de Nera, la de abajo es tuya.
 
 Desde `@nera-static/nera` 1.7.0, `nera update` mantiene ambos archivos al día,
 sin ninguna opción extra. Después de actualizar los paquetes (y después de
@@ -398,9 +400,10 @@ Un archivo solo se escribe cuando su contenido cambia, así que volver a ejecuta
 ### Migrar un sitio antiguo (clonado)
 
 Los sitios creados antes de la CLI eran clones de git que incluían el motor bajo
-`src/`. Dentro de un sitio así, ejecuta `nera update --migrate` — añade la
-dependencia `@nera-static/nera`, reescribe los scripts, elimina el motor `src/`
-incluido e instala, dejando intactos tus `pages/`, `config/` y `theme/`.
+`src/`. Dentro de un sitio así, ejecuta `nera update --migrate`: añade la
+dependencia `@nera-static/nera`, reescribe los scripts, elimina el motor
+incluido en `src/` e instala, dejando intactos tus `pages/`, `config/` y
+`theme/`.
 
 ## Comandos de publicación de plugins
 
