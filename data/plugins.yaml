@@ -39,7 +39,7 @@
   description:
       en: Generates responsive AVIF/WebP images with srcset, width/height and lazy loading at build time.
       de: Erzeugt beim Build responsive AVIF/WebP-Bilder mit srcset, width/height und Lazy Loading.
-      es: Genera durante la compilación imágenes responsivas AVIF/WebP con srcset, width/height y carga diferida.
+      es: Genera durante la compilación imágenes responsive AVIF/WebP con srcset, width/height y carga diferida.
   url: https://github.com/seebaermichi/nera-plugin-images
 - name: Link attributes
   package: '@nera-static/plugin-link-attributes'

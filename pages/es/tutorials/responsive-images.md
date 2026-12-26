@@ -9,16 +9,16 @@ tags: plugins, images, privacy
 pagination_order: 12
 createdAt: 2026-11-22
 ---
-Una foto recién salida de una cámara o de un móvil ocupa varios megabytes y
-tiene miles de píxeles de ancho, y lleva metadatos: el modelo de cámara, la
-hora y a menudo la posición GPS donde se hizo. Si la pones tal cual en una
-página Markdown, cada visitante descarga todo eso, también en el móvil.
+Una foto recién salida de una cámara o de un teléfono ocupa varios megabytes y
+tiene miles de píxeles de ancho, y lleva metadatos: el modelo de la cámara, la
+hora y a menudo la posición GPS donde se tomó. Si la pones tal cual en una
+página Markdown, cada visitante descarga todo eso, también en el teléfono.
 `@nera-static/plugin-images` lo resuelve al compilar. Cada imagen local de tu
 Markdown se convierte en un `<picture>` con AVIF y WebP en varios anchos,
 `srcset`/`sizes`, `width`/`height` y carga diferida, y los archivos publicados
 no llevan metadatos. Tu Markdown no cambia.
 
-Cada comando, configuración y salida de abajo se ejecutó en un sitio recién
+Todos los comandos, las configuraciones y las salidas de abajo provienen de un sitio recién
 creado con `nera new`, con plugin-images 1.0.3, `@nera-static/core` 4.18.3 y
 `@nera-static/nera` 1.27.2. La foto es un JPEG de 4000 × 3000 y 4 MB con
 datos de cámara y GPS en su bloque EXIF.
@@ -43,12 +43,12 @@ en `config/images.yaml` y publica su única vista, el mixin `picture`, en
 ```
 
 No hay nada más que configurar: el `config/images.yaml` copiado contiene los
-valores por defecto, y tanto el archivo como cada clave son opcionales. Todos los starters oficiales salvo `blank`
+valores por defecto, y tanto el archivo como cada una de sus claves son opcionales. Todos los starters oficiales salvo `blank`
 (`nera new --starter …`) ya incluyen el plugin.
 
 ## 2. Antes y después
 
-Pon la foto en los assets del sitio, en
+Pon la foto en los recursos del sitio, en
 `theme/assets/images/photos/pier.jpg`, y úsala en una página como cualquier
 imagen:
 
@@ -88,11 +88,11 @@ y `public/pier.html` contiene:
 ```
 
 - El navegador elige el primer formato que admite, AVIF y después WebP, y el
-  `<img>` es la alternativa. Conserva el formato de origen (JPEG sigue siendo
+  `<img>` es el respaldo. Este conserva el formato del original (JPEG sigue siendo
   JPEG, PNG sigue siendo PNG) y siempre apunta a una variante procesada, nunca
   al original.
-- Los anchos son los predeterminados, `480, 800, 1200, 1600`. Una imagen de
-  origen nunca se amplía: una foto de 1000 píxeles de ancho solo recibe 480 y
+- Los anchos son los valores por defecto, `480, 800, 1200, 1600`. Una imagen
+  original nunca se amplía: una foto de 1000 píxeles de ancho solo recibe 480 y
   800.
 - `width` y `height` son el tamaño de la variante más grande, así que el
   navegador reserva el espacio antes de que cargue la imagen y la página no
@@ -103,14 +103,14 @@ y `public/pier.html` contiene:
 - Se conservan el `alt` y todos los demás atributos de tu imagen. El plugin
   nunca escribe un `alt` por ti.
 
-Las variantes van a `public/_img/`, con un hash de la imagen de origen y de los
+Las variantes van a `public/_img/`, con un hash de la imagen original y de los
 ajustes en cada nombre, así que una URL solo cambia cuando cambia la imagen.
 Las variantes no llevan datos EXIF, GPS ni ICC: el plugin aplica la
 orientación EXIF y después lo elimina todo.
 
 En el sitio de pruebas de campo del plugin, un blog en alemán e inglés, las
-32 imágenes de contenido pasaron de 4,2 MB de originales a 0,45 MB de AVIF que
-descarga un móvil.
+32 imágenes de contenido pasaron de 4.2 MB de originales a 0.45 MB de AVIF que
+descarga un teléfono.
 
 El plugin deja en paz lo que no debe tocar: SVG y GIF, URL externas
 `http(s)://`, un `<img>` que ya tiene un `srcset` o que está dentro de un
@@ -128,7 +128,7 @@ el frontmatter y el mixin (paso 5).
 
 Añade parámetros a la URL de la imagen para cambiar una sola imagen. Los
 parámetros nunca llegan a las URL publicadas. Esta tiene como máximo 800
-píxeles de ancho, recortada a 16:9 alrededor de un punto al 30 % desde la
+píxeles de ancho y está recortada a 16:9 alrededor de un punto al 30 % desde la
 izquierda y al 60 % desde arriba:
 
 ```markdown:pages/pier.md
@@ -151,12 +151,12 @@ acorde. El recorte deja la imagen en 1600 × 900. Los parámetros:
 | `w` | Ancho máximo de visualización en píxeles | `?w=800` |
 | `h` | Alto de destino; junto con `w` recorta | `?w=800&h=450` |
 | `ratio` | Recorta a una relación de aspecto | `?ratio=16:9` |
-| `fit` | `cover` (el predeterminado para un recorte), `contain` o `inside` | `?fit=contain` |
+| `fit` | `cover` (el valor por defecto para un recorte), `contain` o `inside` | `?fit=contain` |
 | `focus` | Punto focal de un recorte en porcentaje, o `attention` / `entropy` | `?focus=30,60` |
 | `q` | Calidad para todos los formatos, 1–100 | `?q=60` |
 | `formats` | Formatos modernos para esta imagen, o `none` | `?formats=webp` |
 | `sizes` | `sizes` para esta imagen, codificado para URL | `?sizes=50vw` |
-| `loading` | `eager` o `lazy`, por encima de la regla de la primera imagen | `?loading=eager` |
+| `loading` | `eager` o `lazy`, con prioridad sobre la regla de la primera imagen | `?loading=eager` |
 | `skip` | Deja esta imagen sin tocar | `?skip` |
 
 Un parámetro que el plugin no conoce se ignora con un aviso, así que una
@@ -213,7 +213,7 @@ image_alt: Waves on an empty beach
 The hero image above comes from the frontmatter.
 ```
 
-El plugin codifica sus variantes y pone los datos listos en
+El plugin codifica sus variantes y deja los datos ya preparados en
 `meta.images.image`: `src`, `srcset`, `sizes`, `width`, `height`, las `sources`
 por formato y un recorte `og`. `meta.image` sigue siendo la cadena que
 escribiste, así que las vistas y los plugins que la leen siguen funcionando.
@@ -221,7 +221,7 @@ Los parámetros de consulta también funcionan aquí
 (`image: /images/photos/beach.jpg?ratio=16:9`). Otras claves además de
 `image` van en `frontmatter_keys` en `config/images.yaml`.
 
-El mixin que publicó `nera add` renderiza la entrada:
+El mixin que publicó `nera add` renderiza ese elemento:
 
 ```pug:theme/views/pages/post.pug
 extends ../layouts/layout
@@ -249,8 +249,8 @@ primera imagen Markdown de debajo no compita por la misma prioridad.
 
 ### `og:image`
 
-La entrada `og` es un JPEG de 1200 × 630, el tamaño que esperan las vistas
-previas de enlaces en redes sociales y apps de mensajería. `og:image` tiene que
+El elemento `og` es un JPEG de 1200 × 630, el tamaño que esperan las vistas
+previas de enlaces en redes sociales y aplicaciones de mensajería. `og:image` tiene que
 ser una URL absoluta, así que define tu origen en `config/app.yaml`:
 
 ```yaml:config/app.yaml
@@ -310,38 +310,38 @@ La compilación informa de ellos:
 
 Ambos funcionan para imágenes Markdown y para imágenes del frontmatter (el
 mixin renderiza el `style`). Una imagen con transparencia no recibe ninguno,
-porque el fondo se seguiría viendo a través de ella. El valor predeterminado es
+porque el fondo se seguiría viendo a través de ella. El valor por defecto es
 `none`, porque un marcador de posición es un atributo `style` en línea, que una
 Content Security Policy sin `'unsafe-inline'` en `style-src` bloquea.
 
-Un valor o una clave que el plugin no conoce genera un aviso y vuelve al valor
-predeterminado; ninguno de los dos hace fallar la compilación:
+Un valor o una clave que el plugin no conoce genera un aviso, y se usa el valor
+por defecto; ninguno de los dos hace fallar la compilación:
 
 ```text
 ⚠️ plugin-images: config/images.yaml: invalid placeholder "smudge", using "none"
 ⚠️ plugin-images: config/images.yaml: ignoring unknown key "width"
 ```
 
-## 7. Mantén tus originales fuera del servidor
+## 7. Mantener tus originales fuera del servidor
 
 Las variantes están limpias, pero por defecto el original se sigue publicando:
 en el paso 2, `public/images/photos/pier.jpg` es el archivo de 4 MB con sus
 datos de cámara y GPS, accesible para cualquiera que adivine la URL. El plugin
-lee las imágenes de la carpeta de assets **sin tener en cuenta
-`.neraignore`**, así que pon allí la carpeta de fotos:
+lee las imágenes de la carpeta de recursos **sin tener en cuenta
+`.neraignore`**, así que añade la carpeta de fotos a ese archivo:
 
 ```text:.neraignore
 images/photos
 ```
 
-Las rutas son relativas a la carpeta de assets. Tras la siguiente compilación,
+Las rutas son relativas a la carpeta de recursos. Tras la siguiente compilación,
 `public/` ya no tiene ninguna carpeta `images/`; las páginas siguen mostrando
 todas las fotos, desde `public/_img/`. Los originales se quedan en tu
 repositorio.
 
 Comprueba antes qué más hay en esa carpeta. `.neraignore` compara rutas
 exactas y prefijos de carpeta, sin patrones glob, y todo lo que haya en una
-carpeta listada y el plugin no procese deja de publicarse: SVG, GIF, archivos
+carpeta de la lista y que el plugin no procese deja de publicarse: SVG, GIF, archivos
 que enlazas para descargar e imágenes que tus vistas usan directamente, como
 un `img(src=meta.image)` o un `og:image` construido a partir de `meta.image`.
 Renderízalas desde `meta.images` (paso 5). Una carpeta que solo contiene fotos
@@ -350,7 +350,7 @@ para tus páginas es el caso seguro.
 `nera build --check` revisa el `public/` compilado, entre otras cosas en busca
 de peticiones a terceros; la
 [referencia de la CLI](/es/docs/cli.html#revisar-el-sitio-compilado) describe
-las comprobaciones. Para este sitio informa:
+las comprobaciones. Para este sitio indica:
 
 ```text
 ✓ No problems found.
@@ -361,19 +361,19 @@ las comprobaciones. Para este sitio informa:
 Codificar AVIF es lento. Por eso el plugin guarda cada variante en
 `.nera-cache/images/` y solo codifica lo que falta. Con las cuatro imágenes
 del sitio de prueba (tres en la página del muelle y la de cabecera de la
-entrada de la playa), una compilación con la caché vacía informa:
+entrada de la playa), una compilación con la caché vacía indica:
 
 ```text
 ℹ️ plugin-images: 4 image(s), 34 variant(s) encoded
 ```
 
-y tardó 5,3 segundos; la siguiente compilación:
+y tardó 5.3 segundos; la siguiente compilación:
 
 ```text
 ℹ️ plugin-images: 4 image(s), 0 variant(s) encoded
 ```
 
-tardó 0,9. En un sitio con cien fotos, una compilación en frío tarda un minuto
+tardó 0.9. En un sitio con cien fotos, una compilación en frío tarda un minuto
 o más. Las variantes que ya no usa ninguna página se eliminan de la caché
 (`prune: true`).
 
@@ -412,18 +412,18 @@ imágenes que nunca se copiaron. Con core 4.12.0:
 La compilación termina con el código 1.
 
 La codificación se hace con [sharp](https://sharp.pixelplumbing.com), un
-módulo nativo. Instala un binario precompilado para tu plataforma (macOS,
+módulo nativo. Este instala un binario precompilado para tu plataforma (macOS,
 Linux y Windows, en x64 y arm64), y el `package-lock.json` del sitio incluye
 los binarios de todas las plataformas como dependencias opcionales, así que
-`npm ci` en un runner de CI con Linux elige el suyo aunque el lockfile se haya
+`npm ci` en un runner de CI con Linux elige el suyo aunque ese archivo se haya
 escrito en un Mac. No instales con `--omit=optional`, que deja fuera el
 binario. El plugin necesita Node.js 22.12.0 o posterior.
 
 El [README](https://github.com/seebaermichi/nera-plugin-images#readme) del
 plugin y su [página de npm](https://www.npmjs.com/package/@nera-static/plugin-images)
-recogen cada clave de configuración con su valor predeterminado (en inglés).
+recogen cada clave de configuración con su valor por defecto (en inglés).
 
-## Siguiente
+## Siguientes pasos
 
 [Cómo está construido este sitio web](/es/tutorials/how-this-site-is-built.html)
 muestra los plugins de este sitio trabajando juntos.

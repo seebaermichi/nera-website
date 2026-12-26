@@ -9,9 +9,9 @@ tags: plugins, one-page, forms
 pagination_order: 11
 createdAt: 2026-10-25
 ---
-Un autónomo o un pequeño negocio a menudo necesita una página, no un sitio
+Un profesional independiente o un pequeño negocio a menudo necesita una página, no un sitio
 entero: un hero, los servicios, unas palabras sobre quién eres y una forma de
-contactar, todo en una sola página con scroll. En este tutorial construyes esa
+contactar contigo, todo en una sola página con scroll. En este tutorial construyes esa
 página con cada sección en su propio archivo Markdown.
 `@nera-static/plugin-one-page` integra las secciones en la página de inicio,
 `@nera-static/plugin-page-navigation` añade los enlaces dentro de la página,
@@ -20,7 +20,7 @@ y `@nera-static/plugin-social-media-links` pone tus perfiles en el pie de
 página.
 
 ¿Prefieres editar un sitio de empresa ya terminado? El starter business crea
-uno en uno de cuatro looks, cada uno con su propio tema, con páginas de ejemplo,
+uno con uno de sus cuatro looks, cada uno sobre su propio tema, con páginas de ejemplo,
 un formulario de contacto y enlaces sociales. En una terminal pregunta «Which
 look?»; `--variant` elige uno (consulta
 [starter kits](/es/docs/cli.html#starter-kits)):
@@ -49,11 +49,11 @@ Nera encuentra luego por sí solo, y copia la configuración por defecto del
 plugin en `config/`. Tres de los cuatro traen plantillas, y `nera add` las
 publica en `theme/views/vendor/plugin-<name>/`, donde son tuyas para editarlas.
 El script de cliente del formulario de contacto no se copia a tu sitio: cada
-build lo escribe en `public/_nera/contact-form.js`, donde lo carga la plantilla
-del formulario. `plugin-one-page` no trae plantilla. Su
-`config/one-page.yaml` copiado solo nombra las claves del frontmatter que lee
-(`add_to_page`, `add_to_page_order`, `anchor_id` y las demás), y este tutorial
-lo deja tal cual; lo mismo vale para `config/page-navigation.yaml`, que fija la
+compilación lo escribe en `public/_nera/contact-form.js`, de donde lo carga la plantilla
+del formulario. `plugin-one-page` no trae plantilla. La copia de su
+`config/one-page.yaml` solo nombra las claves del frontmatter que lee
+(`add_to_page`, `add_to_page_order`, `anchor_id` y las demás). Déjala
+tal cual, igual que `config/page-navigation.yaml`, que fija la
 clase del enlace activo. Los pasos 7 y 8 sustituyen los otros dos archivos.
 
 ## 2. La página de destino
@@ -72,7 +72,7 @@ description: Web design for small businesses in Berlin
 I design and build fast, simple websites for shops, studios and practices.
 ```
 
-Dale una plantilla propia. Crece en los siguientes pasos; por ahora solo
+Dale una plantilla propia. Crecerá en los pasos siguientes; por ahora solo
 renderiza el contenido:
 
 ```pug:theme/views/pages/one-page.pug
@@ -171,9 +171,9 @@ seguido de las tres secciones, en su orden (abreviado):
 ```
 
 Las secciones siempre se **añaden después del contenido propio de la página de
-destino**. Cada una va envuelta en un `<section>`; `content_wrapper_tag` pone
+destino**. Cada una va envuelta en un `<section>`; `content_wrapper_tag` define
 otro elemento y `content_wrapper_tag: ''` quita el envoltorio. Los atributos
-del envoltorio son un mapeo simple o una lista de entradas
+del envoltorio son un mapa simple o una lista de entradas
 `{ attribute, value }`, y sus valores se escapan como HTML. Pon entre comillas
 un valor que contenga `: `:
 
@@ -185,7 +185,7 @@ content_wrapper_attributes:
 Sin comillas, el frontmatter no se puede analizar: la compilación muestra
 `❌ Failed to process page …: Nested mappings are not allowed in compact
 mappings …`, descarta la página y aun así termina con código 0.
-`nera validate` lo informa como error `yaml-parse`.
+`nera validate` lo notifica como error `yaml-parse`.
 
 ### `add_to_page` debe coincidir exactamente
 
@@ -232,18 +232,18 @@ Los encabezados de nivel inferior se ignoran, así que una sección que solo
 tiene encabezados `##` no recibe ancla a menos que fijes `anchor_id`. Y un
 `<h1>` por sección no es lo que quieres en un sitio de una sola página: la
 página de inicio ya tiene su `<h1>`, y con `team.md` presente
-`nera build --check` avisa `` page has more than one `<h1>` `` (`a11y-h1`).
+`nera build --check` avisa con `` page has more than one `<h1>` `` (`a11y-h1`).
 Así que da a las secciones encabezados `##` y un `anchor_id` explícito, como en
 el paso 3, y vuelve a borrar `team.md`. Los ids explícitos además no cambian
-cuando renombras un encabezado o traduces la página (ver el paso 10).
+cuando renombras un encabezado o traduces la página (consulta el paso 10).
 
 ## 5. Secciones sin página propia
 
 Una sección sigue siendo una página propia. Nera solo escribe una página si
 tiene `layout`, y las secciones de arriba no tienen, así que solo existen
 dentro de `/index.html`. Añade `layout: pages/default.pug` a `about.md` y la
-compilación también escribe `/sections/about.html`, mientras la sección sigue
-apareciendo en la página de inicio. Deja `layout` fuera salvo que quieras esa
+compilación también escribe `/sections/about.html`, y la sección sigue
+apareciendo en la página de inicio. No pongas `layout` salvo que quieras esa
 segunda URL.
 
 `nera validate` (desde 1.12.0) sabe que el layout falta a propósito: una
@@ -307,9 +307,9 @@ La página compilada empieza con:
       <nav class="page-nav" aria-label="On this page"><a class="page-nav__link" href="#services">Services</a><a class="page-nav__link" href="#about">About</a><a class="page-nav__link" href="#contact">Contact</a></nav>
 ```
 
-Podrías escribir estos tres enlaces a mano en la plantilla igual de bien. El
-plugin se gana su sitio cuando los enlaces cambian por página o por idioma:
-viven en el frontmatter de cada página, junto al contenido al que apuntan.
+Podrías escribir igual de bien estos tres enlaces a mano en la plantilla. El
+plugin se gana su lugar cuando los enlaces cambian según la página o el idioma:
+están en el frontmatter de cada página, junto al contenido al que apuntan.
 
 ## 7. El formulario de contacto
 
@@ -348,7 +348,7 @@ Cada valor que ve el visitante es aquí una **clave de traducción**, que se
 resuelve para el idioma de cada página desde `translations:` en
 `config/app.yaml`. Una clave sin traducción se muestra tal cual, así que un
 sitio en un solo idioma podría escribir el texto directamente; las claves
-compensan en el paso 10. `name` y los `value` de las opciones son datos y nunca
+valen la pena en el paso 10. `name` y los `value` de las opciones son datos y nunca
 se traducen; el correo nombra la opción elegida por su etiqueta. Añade los
 textos en inglés:
 
@@ -426,7 +426,7 @@ en la línea de estado. Conviene conocer tres detalles:
   envío que lo rellena se descarta en silencio. Nunca le des a un campo real el
   nombre del honeypot. Si quieres un campo «website» real, renombra el señuelo
   con `honeypot:` en la configuración.
-- **El plugin no trae CSS**, aparte de la regla inline que oculta el señuelo.
+- **El plugin no trae CSS**, aparte de la regla en línea que oculta el señuelo.
   Da estilo a las clases BEM `.contact-form`, `.contact-form__field`,
   `.contact-form__input` y las demás desde tu propia hoja de estilos.
 
@@ -457,7 +457,7 @@ marcado que hayas escrito o revisado tú. La entrada LinkedIn no tiene icono y
 solo muestra su nombre. La lista de ejemplo de la configuración copiada usa en
 su lugar etiquetas `<i>` de Font Awesome, que necesitan el CSS de Font Awesome.
 Cargarlo desde un CDN envía la dirección IP de cada visitante a un tercero, y
-`nera build --check` avisa entonces `privacy-third-party`. El SVG inline o el
+`nera build --check` avisa entonces con `privacy-third-party`. El SVG en línea o el
 texto plano no necesitan ninguna petición.
 
 Con `open_in_new_tab: false`, el visitante decide dónde se abre un enlace; sin
@@ -546,7 +546,7 @@ después de las líneas `meta`:
 ```
 
 Los archivos de `theme/assets/` se sirven desde la raíz del sitio, así que el
-archivo es `/css/site.css`. En un navegador headless, en una página lo
+archivo es `/css/site.css`. En un navegador sin interfaz gráfica (*headless*), en una página lo
 bastante larga para desplazarse hasta ahí, un clic en cada enlace de la
 navegación dejó su encabezado a 64 px (4rem) del borde superior, justo debajo
 de la navegación fija de 50 px de alto.
@@ -620,7 +620,7 @@ Traduce las claves de los pasos 6 y 7 bajo `de:` en `config/app.yaml`:
     contact_message: Ihre Nachricht
 ```
 
-El layout generado fija `html(lang=app.lang)`, que es `en` en todas las
+El layout del sitio recién creado fija `html(lang=app.lang)`, que es `en` en todas las
 páginas. Usa en su lugar el idioma de la página:
 
 ```pug
@@ -636,7 +636,7 @@ el formulario en alemán, con los mismos nombres de campo:
         <div class="contact-form__field contact-form__field--text"><label class="contact-form__label" for="contact-name">Ihr Name</label><input class="contact-form__input" type="text" id="contact-name" name="name" data-contact-field="data-contact-field" data-contact-label="Ihr Name" required="required" /></div>
 ```
 
-La plantilla incluida no pasa el `aria_label` de los enlaces sociales por
+La plantilla del paquete no pasa el `aria_label` de los enlaces sociales por
 `t()`. Para traducirlo, cambia la línea `nav` en tu
 `theme/views/vendor/plugin-social-media-links/social-media-links.pug`
 publicado:
@@ -645,7 +645,7 @@ publicado:
     nav.social-media-links(aria-label=t(app.socialMediaLinksLabel))
 ```
 
-y añade `Social media: Soziale Medien` bajo `de:`. Con todo esto en su sitio,
+y añade `Social media: Soziale Medien` bajo `de:`. Con todo esto en su lugar,
 `nera validate` y `nera build --check` muestran ambos `✓ No problems found.`
 
 ## ¿One-page o stacks?
@@ -658,12 +658,12 @@ one-page indica **su página de destino** en
 `add_to_page`, y el plugin la añade al contenido de esa página, en orden, con
 un ancla y un envoltorio, sin tocar ninguna plantilla. Usa one-page cuando una
 página es una secuencia de secciones. Usa stacks cuando el mismo bloque va en
-varios sitios o en un lugar concreto de un layout.
+varios lugares o en un punto concreto de un layout.
 
-## Siguiente
+## Siguientes pasos
 
 - [Datos estructurados para buscadores](/es/tutorials/structured-data.html)
-  dice a los buscadores quién lleva la página: tu negocio, su dirección y su
+  dice a los buscadores quién está detrás de la página: tu negocio, su dirección y su
   horario.
 - [Construye una navegación con estados activos](/es/tutorials/custom-navigation.html)
   añade un menú principal cuando la única página se convierta en unas cuantas.
