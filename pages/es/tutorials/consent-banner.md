@@ -1,9 +1,9 @@
 ---
 layout: pages/tutorial.pug
-title: Añade un banner de consentimiento — o ninguno — con plugin-consent
+title: Añade un banner de consentimiento, o ninguno, con plugin-consent
 slug: consent-banner
 lang: es
-description: Averigua si tu sitio necesita un banner de consentimiento, y carga un vídeo de YouTube y un script de analítica con plugin-consent solo después del consentimiento.
+description: Averigua si tu sitio necesita siquiera un banner de consentimiento y, con plugin-consent, carga un vídeo de YouTube y un script de analítica solo después de que el visitante dé su consentimiento.
 keywords: nera consentimiento, plugin-consent, banner de cookies, banner de consentimiento, inserción en dos clics, insertar YouTube, consentimiento analítica, nera build --check, RGPD
 tags: plugins, privacy
 pagination_order: 10
@@ -13,19 +13,19 @@ Un banner de consentimiento pide a los visitantes su consentimiento antes de
 que se ejecute en el sitio algo que lo necesita: un script de analítica, un
 vídeo de YouTube, un mapa. Un sitio que no carga nada de eso no tiene nada que
 preguntar. `@nera-static/plugin-consent` cubre ambos casos: en un sitio sin
-esos servicios muestra un aviso breve (o nada), en un sitio con ellos un banner
-con un diálogo de ajustes, y mantiene inactivos todos los scripts e
+esos servicios muestra un aviso informativo breve (o nada) y, en un sitio con ellos, un banner
+con un diálogo de ajustes; además, mantiene inactivos todos los scripts y todas las
 inserciones configurados hasta que el visitante da su consentimiento.
 
-Cada comando, configuración y salida de abajo se ejecutó en un sitio recién
+Cada comando, cada configuración y cada salida de abajo proceden de un sitio recién
 creado con `nera new`, con plugin-consent 1.0.2 y `@nera-static/validate`
 1.6.2.
 
 ## 1. ¿Necesitas un banner?
 
 Empieza por lo que tu sitio carga desde otros hosts. Cada fuente, vídeo, mapa
-o script de un servidor ajeno envía allí la dirección IP del visitante, y mucho
-de ello instala cookies. La primera opción no es un banner, sino **no cargarlo
+o script de un servidor de terceros envía allí la dirección IP del visitante, y muchos
+de ellos instalan cookies. La primera opción no es un banner, sino **no cargarlo
 desde fuera**:
 
 - sirve las fuentes desde tu propio sitio (la IBM Plex de este sitio está en
@@ -42,7 +42,7 @@ detalle (en inglés):
 
 Si no queda nada que necesite consentimiento, no necesitas banner. Aun así
 puedes instalar el plugin: sin `config/consent.yaml`, o con uno que no
-indica categorías, está en **modo aviso** y muestra un aviso breve:
+enumera categorías, está en **modo aviso** y renderiza un aviso informativo breve:
 
 ```html
 <section class="nera-consent nera-consent--notice" data-consent-notice="data-consent-notice" data-consent-revision="1" aria-labelledby="nera-consent-notice-text" hidden="hidden">
@@ -51,7 +51,8 @@ indica categorías, está en **modo aviso** y muestra un aviso breve:
 </section>
 ```
 
-El runtime lo muestra hasta que el visitante pulsa «Got it». Los textos
+El runtime (el script del plugin que se ejecuta en el navegador) lo muestra
+hasta que el visitante hace clic en «Got it». Los textos
 vienen en inglés y alemán; para el español, mira el paso 6. Si no quieres ni
 siquiera eso, pon `notice: false`:
 
@@ -60,9 +61,9 @@ privacy_url: /privacy.html
 notice: false
 ```
 
-`app.consent.mode` es entonces `'none'`, y las vistas no muestran nada. En
-cuanto añades una categoría, `notice: false` deja de aplicarse, y el build lo
-dice:
+`app.consent.mode` es entonces `'none'`, y las vistas no renderizan nada. En
+cuanto añades una categoría, `notice: false` deja de aplicarse, y la compilación lo
+indica:
 
 ```text
 ⚠️ plugin-consent: config/consent.yaml: ignoring notice: false, the site has categories and shows the banner
@@ -79,16 +80,16 @@ publica las cinco vistas (`banner`, `settings`, `notice`, `head`, `embed`) en
 `theme/views/vendor/plugin-consent/`. En el archivo copiado, `revision` y
 `notice` tienen sus valores por defecto y todos los ejemplos (`privacy_url`,
 `categories`, `texts`) están comentados, así que el sitio empieza en modo
-aviso. Mientras falte `privacy_url`, el build avisa de que el aviso no enlaza
+aviso. Mientras no definas `privacy_url`, la compilación avisa de que el aviso informativo no enlaza
 ninguna política de privacidad. `nera add` conserva un `config/consent.yaml` o
 una carpeta de vistas que ya existan. Para sobrescribirlos con las versiones
-actuales del plugin, y con ello tus cambios, copia
+actuales del plugin, y tus cambios con ellos, copia
 `node_modules/@nera-static/plugin-consent/config/consent.yaml` sobre tu
 `config/consent.yaml` y ejecuta `npx nera-consent --force`.
 
 Los plugins no pueden tocar tu layout, así que este es el único paso manual.
 Añade la hoja de estilos, la vista `head` y el runtime dentro de `<head>`, un
-enlace a los ajustes en el pie y las otras tres vistas al final de `<body>`:
+enlace a los ajustes en el pie de página y las otras tres vistas al final de `<body>`:
 
 ```pug:theme/views/layouts/layout.pug
 <!DOCTYPE html>
@@ -115,16 +116,16 @@ html(lang=app.lang)
     include /vendor/plugin-consent/notice
 ```
 
-(Las demás etiquetas `meta` y el bloque `style` de la plantilla inicial se
+(Las demás etiquetas `meta` y el bloque `style` del sitio recién creado se
 quedan como están; aquí se omiten.)
 
-- `consent.css` y `consent.js` se copian a `public/_nera/` en cada build, en
+- `consent.css` y `consent.js` se copian a `public/_nera/` en cada compilación, en
   todos los modos. El runtime necesita `defer`.
-- `banner`, `settings` y `notice` solo se muestran cada uno en su propio modo,
-  así que incluye los tres.
+- `banner`, `settings` y `notice` solo se renderizan cada una en su propio modo,
+  así que incluye las tres.
 - Cualquier elemento con `data-consent-open` abre el diálogo de ajustes, donde
   el visitante puede cambiar o retirar su elección en cualquier momento. En un
-  enlace, el `href` es la alternativa para una página sin el diálogo o sin
+  enlace, el `href` es el respaldo para una página sin el diálogo o sin
   JavaScript.
 
 El plugin necesita `@nera-static/core` 4.13.0 o posterior, que trae cualquier
@@ -145,7 +146,7 @@ description: A page with an embedded video
 <iframe src="https://www.youtube-nocookie.com/embed/abc123" title="Our video" width="560" height="315" allowfullscreen></iframe>
 ```
 
-Después describe el servicio en `config/consent.yaml`, en una categoría:
+Después, describe el servicio en `config/consent.yaml`, en una categoría:
 
 ```yaml:config/consent.yaml
 revision: 1
@@ -173,8 +174,8 @@ categories:
 - `hosts` son nombres de host sin más. Un `<iframe>` cuyo host de `src` es
   igual a uno de ellos o es un subdominio suyo queda bloqueado:
   `www.youtube-nocookie.com` coincide con `youtube-nocookie.com`.
-- `cookies` aparecen en el diálogo de ajustes. La entrada de arriba es un
-  ejemplo: indica lo que documenta el proveedor.
+- Las `cookies` se enumeran en el diálogo de ajustes. La de arriba es un
+  ejemplo: enumera las que documenta el proveedor.
 
 Con una categoría configurada, el sitio está en modo banner. Tras
 `nera build`, el iframe de `public/video.html` ya no tiene `src`; su URL pasó
@@ -189,9 +190,9 @@ a `data-consent-src`, y le sigue un marcador de posición:
 ```
 
 En un navegador, la página de prueba no hizo ninguna petición a otro host
-hasta un clic. «Load YouTube» cargó esa inserción y no guardó nada; «Accept
+hasta que hubo un clic. «Load YouTube» cargó solo esa inserción y no guardó nada; «Accept
 all» en el banner guardó la elección y cargó todos los elementos bloqueados.
-El propio banner pone Accept all, Reject all y Settings en la primera capa, en
+El propio banner pone «Accept all», «Reject all» y «Settings» en la primera capa, en
 ese orden fijo y con un mismo estilo:
 
 ```html
@@ -203,10 +204,10 @@ ese orden fijo y con un mismo estilo:
 ```
 
 `<embed>`, `<object>`, `<video>` y `<audio>` de un host configurado se
-bloquean igual. Hay dos sitios a los que el build no llega:
+bloquean igual. Hay dos lugares a los que la compilación no llega:
 
 - Un iframe escrito directamente en una **vista Pug** no se reescribe. Usa allí
-  el mixin de la vista `embed` publicada; genera el mismo marcador:
+  el mixin de la vista `embed` publicada; renderiza el mismo marcador de posición:
 
   ```pug
   include /vendor/plugin-consent/embed
@@ -219,11 +220,11 @@ bloquean igual. Hay dos sitios a los que el build no llega:
   })
   ```
 
-  `category` y `service` deben nombrar un servicio configurado; si no, el
-  build falla en lugar de generar un iframe activo.
+  `category` y `service` deben nombrar un servicio configurado; si no, la
+  compilación falla en lugar de renderizar un iframe activo.
 - Un `<video>`, `<audio>` o `<embed>` bloqueado escrito en línea dentro de un
-  párrafo de Markdown acaba dentro de un `<p>`, que el navegador parte
-  alrededor del marcador. Pon su etiqueta de apertura sola en una línea,
+  párrafo de Markdown acaba dentro de un `<p>`, que el navegador divide
+  alrededor del marcador de posición. Pon su etiqueta de apertura sola en una línea,
   después de una línea en blanco.
 
 ## 4. Cargar un script de analítica solo tras el consentimiento
@@ -255,7 +256,7 @@ categories:
                   async: true
 ```
 
-Cada entrada de script tiene exactamente uno de `src` e `inline`. En el
+Cada entrada de script tiene exactamente una de las dos claves, `src` o `inline`. En el
 `<head>` generado, ambos son `type="text/plain"`, que el navegador no ejecuta,
 y la URL está en `data-src`:
 
@@ -282,21 +283,21 @@ Markdown de una página; el runtime la trata igual:
 `data-consent` nombra la categoría, `data-src` contiene la URL, y cualquier
 otro atributo (`async`, `defer`, `integrity`, …) se copia al script activado.
 
-Fíjate en **`revision: 2`**. Una elección guardada lleva la revisión bajo la
-que se hizo; cuando la revisión generada es mayor, el banner vuelve a
+Fíjate en **`revision: 2`**. La elección guardada de un visitante lleva la revisión con la
+que se hizo; cuando la revisión del sitio compilado es mayor, el banner vuelve a
 aparecer. Añadir un servicio o una categoría a un sitio que ya muestra el
 banner no vuelve a preguntar por sí solo a quien ya eligió, así que sube
-`revision` cada vez. En el sitio de prueba, una elección guardada con la
-revisión 2 hizo volver el banner en cuanto el sitio se generó con
+`revision` cada vez que lo hagas. En el sitio de prueba, una elección guardada con la
+revisión 2 hizo volver el banner en cuanto el sitio se volvió a compilar con
 `revision: 3`.
 
-Retirar el consentimiento en el diálogo de ajustes se guarda al momento, pero
-surte efecto a partir de la siguiente carga de página: un script que ya se
-ejecutó no se puede descargar.
+La retirada del consentimiento en el diálogo de ajustes se guarda al momento, pero
+surte efecto a partir de la siguiente carga de la página: un script que ya se
+ejecutó no se puede quitar de la página.
 
 ## 5. Listar tus servicios en la página de privacidad
 
-Tu política de privacidad debería nombrar los servicios que usas. El plugin
+Tu página de privacidad debería nombrar los servicios que usas. El plugin
 los deja en `app.consent`, por idioma en `app.consent.locales`, con los
 textos ya resueltos. Dale a la página de privacidad su propia vista:
 
@@ -330,7 +331,7 @@ block content
                   td= cookie.purpose
 ```
 
-y apunta `pages/privacy.md` a ella con `layout: pages/privacy.pug`. La tabla
+y haz que `pages/privacy.md` la use con `layout: pages/privacy.pug`. La tabla
 sale entonces de la misma configuración que el banner y no puede desviarse de
 ella:
 
@@ -359,14 +360,14 @@ ella:
 …
 ```
 
-El resto de la política de privacidad, quién eres, qué registra tu
-alojamiento, los derechos de los visitantes, sigue siendo cosa tuya.
+El resto de la política de privacidad (quién eres, qué registra tu
+alojamiento, los derechos de los visitantes) lo sigues escribiendo tú.
 
 ## 6. Estilo y traducción
 
-Cada color y tamaño del banner, el diálogo y el marcador es una propiedad
-personalizada `--nera-consent-*`, así que tu propia hoja de estilos puede
-definirlas en cualquier sitio:
+Cada color y cada tamaño del banner, del diálogo y del marcador de posición es una propiedad
+personalizada de CSS (*custom property*) `--nera-consent-*`, así que tu propia hoja de estilos puede
+definirlas en cualquier lugar:
 
 ```css:theme/assets/css/site.css
 :root {
@@ -389,10 +390,10 @@ definirlas en cualquier sitio:
 ```
 
 Enlázala en el layout (`link(rel='stylesheet' href='/css/site.css')`). El
-README del plugin tiene la tabla completa de propiedades. Accept all, Reject
-all y Settings comparten a propósito un mismo juego de propiedades de botón:
+README del plugin tiene la tabla completa de propiedades. «Accept all», «Reject
+all» y «Settings» comparten a propósito un mismo juego de propiedades de botón:
 no hay forma de destacar uno de ellos. Los valores por defecto alcanzan un
-contraste de al menos 4,5:1; mantenlo cuando los cambies.
+contraste de al menos 4.5:1; mantenlo cuando los cambies.
 
 Los textos vienen en inglés y alemán. Cada texto se resuelve según el idioma
 de la página (`meta.lang || app.lang`), y gana la primera coincidencia:
@@ -418,10 +419,10 @@ translations:
     consent.banner_text: Este sitio puede cargar contenido y servicios de terceros. Solo se cargan si das tu consentimiento.
 ```
 
-Una clave que no traduces vuelve al inglés: en la página de prueba en español,
+Una clave que no traduces recurre al inglés: en la página de prueba en español,
 el enlace de privacidad del banner seguía diciendo «Privacy policy». El README
 lista todas las claves. El `label` y la `description` de una categoría, y el
-`purpose` de un servicio, admiten igual un texto por idioma:
+`purpose` de un servicio, admiten del mismo modo un texto por idioma:
 
 ```yaml
     - id: analytics
@@ -430,7 +431,7 @@ lista todas las claves. El `label` y la `description` de una categoría, y el
           es: Estadísticas
 ```
 
-## 7. Qué informa `nera build --check`
+## 7. Qué notifica `nera build --check`
 
 `nera build --check` revisa el `public/` generado en busca, entre otras cosas,
 de problemas de privacidad. La salida de abajo es de `@nera-static/validate`
@@ -459,8 +460,9 @@ public/video.html
 La pista «gate the element with `data-consent`» aparece cuando el primer uso
 de un host en un archivo es un elemento que el plugin puede bloquear: un
 script, iframe, embed, object, video o audio. Las imágenes, los `<link>` y el
-CSS conservan el mensaje simple. (DSGVO y TDDDG son las leyes alemanas que
-cita validate; DSGVO es el nombre alemán del RGPD.)
+CSS conservan el mensaje simple. (Validate cita las normas por su nombre alemán:
+DSGVO es el RGPD, y la TDDDG es la ley alemana de protección de datos en las
+telecomunicaciones y los servicios digitales.)
 
 **Después de bloquear**, con la configuración de los pasos 3 y 4 y la
 etiqueta escrita a mano en `pages/stats.md`:
@@ -471,10 +473,10 @@ etiqueta escrita a mano en `pages/stats.md`:
 
 Validate no lee como recurso un `<script>` cuyo `type` no es JavaScript, y un
 iframe o elemento multimedia con `data-consent` y solo atributos de carga
-`data-consent-*` no carga nada, así que el marcado bloqueado no da ningún
+`data-consent-*` no carga nada, así que el marcado bloqueado no produce ningún
 hallazgo de `privacy-third-party`.
 
-**Una etiqueta marcada que aun así carga** es lo que informa
+**Una etiqueta marcada que aun así carga** es lo que notifica
 `privacy-consent-leak`. Quita `type="text/plain"` de la etiqueta escrita a
 mano y deja `src`:
 
@@ -492,8 +494,8 @@ public/stats.html
 0 error(s), 2 warning(s)
 ```
 
-Ambos son avisos, así que el build sigue funcionando. Para que falle, sube la
-regla de nivel en `config/validate.yaml`:
+Ambos son avisos, así que la compilación sigue completándose. Para que falle, sube el
+nivel de la regla en `config/validate.yaml`:
 
 ```yaml:config/validate.yaml
 rules:
@@ -502,7 +504,7 @@ rules:
 
 `privacy-consent-leak: off` la desactiva. La revisión solo ve el HTML
 generado: no puede saber si tu política de privacidad nombra un servicio, ni
-si un servicio necesita consentimiento en primer lugar.
+siquiera si un servicio necesita consentimiento.
 
 ## Valores por defecto, no asesoramiento legal
 
@@ -513,15 +515,15 @@ configuración:
 
 1. El banner y el diálogo nombran cada servicio configurado, su proveedor y
    su finalidad, para que el consentimiento pueda ser informado y específico
-   (art. 4.11 y art. 7 RGPD).
+   (art. 4.11 y art. 7 del RGPD).
 2. «Reject all» está en la primera capa, tan visible y tan fácil de usar como
    «Accept all».
 3. Nada está preseleccionado; «necesario» es implícito y no se puede
    configurar.
-4. Nada bloqueado se ejecuta o carga antes del consentimiento (§ 25 (1)
+4. Nada bloqueado se ejecuta ni se carga antes del consentimiento (§ 25 (1)
    TDDDG).
 5. El consentimiento se puede retirar en cualquier momento mediante el enlace
-   a los ajustes, sin volver a generar el sitio.
+   a los ajustes, sin volver a compilar el sitio.
 6. Subir `revision` vuelve a preguntar a todos los visitantes.
 7. Guardar la elección del visitante (en `localStorage`, bajo
    `nera-consent`) es estrictamente necesario y no requiere consentimiento
@@ -535,7 +537,7 @@ alguien cualificado para asesorarte. El
 plugin tienen la referencia completa de configuración, el contrato de marcado
 y las limitaciones conocidas.
 
-## Siguiente
+## Siguientes pasos
 
 [Cómo está construido este sitio web](/es/tutorials/how-this-site-is-built.html)
 muestra los plugins de este sitio trabajando juntos. nera.js.org no carga

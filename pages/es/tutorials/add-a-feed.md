@@ -16,7 +16,7 @@ desde cada página, para que navegadores y lectores de feeds lo encuentren. Este
 tutorial parte de un sitio creado con `nera new`; cada fragmento y cada salida
 de abajo provienen de un sitio así.
 
-## 1. Instala
+## 1. Instalar
 
 ```bash
 npx nera add feed
@@ -26,19 +26,19 @@ npx nera add feed
 sitio y publica el partial en `theme/views/vendor/plugin-feed/feed-link.pug`.
 Nera detecta el plugin por sí solo en tu `package.json`. La publicación omite
 una carpeta `vendor/plugin-feed/` que ya exista, así que tus cambios están a
-salvo; `npx nera-feed --force` la sobrescribe con el partial incluido tras una
+salvo; `npx nera-feed --force` la sobrescribe con el partial del paquete tras una
 actualización.
 
-## 2. Configura tu origen
+## 2. Configurar tu origen
 
 Cada URL de un feed es absoluta, así que el plugin necesita el origen de tu
-sitio. Compila justo después de instalar y te lo dice:
+sitio. Compila justo después de instalarlo y te lo dice:
 
 ```text
 ⚠️ plugin-feed: no site origin, so no feed was written. Set `origin` in config/app.yaml (or `app_origin` in config/canonical-links.yaml).
 ```
 
-Configúralo una vez en `config/app.yaml`:
+Defínelo una vez en `config/app.yaml`:
 
 ```yaml
 origin: https://example.com
@@ -49,9 +49,9 @@ Un sitio que ya usa `@nera-static/plugin-canonical-links` con `app_origin` en
 `app.yaml` no tiene `origin`. [Añadir enlaces canónicos para
 SEO](/es/tutorials/canonical-links-seo.html) explica ambos.
 
-## 3. Escribe entradas que el feed recoja
+## 3. Escribir entradas que el feed recoja
 
-Compila de nuevo y aparece la siguiente advertencia:
+Compila de nuevo y aparece el siguiente aviso:
 
 ```text
 ⚠️ plugin-feed: no page is a feed entry, so no feed was written. Entries are pages whose layout is one of "pages/post.pug"; set `layouts` (or `include`) in config/feed.yaml to match your posts.
@@ -70,7 +70,7 @@ block content
         article !{ content }
 ```
 
-Después una entrada, `pages/posts/hello-world.md`:
+Después, una entrada, `pages/posts/hello-world.md`:
 
 ```markdown
 ---
@@ -90,8 +90,8 @@ Welcome to my new blog. Read [about me](/about.html).
 `updatedAt`, `lastmod` o `dateModified` (si no, la fecha de publicación). Nunca
 lee `createdAt`: Nera lo rellena con la fecha de creación del archivo cuando el
 frontmatter no tiene fecha, y en un servidor de compilación de CI todos los
-archivos se crean en el mismo instante. Una entrada con solo `createdAt:` —
-como en [Crear un blog con Nera](/es/tutorials/build-a-blog.html) — queda
+archivos se crean en el mismo instante. Una entrada con solo `createdAt:`
+—como en [Crear un blog con Nera](/es/tutorials/build-a-blog.html)— queda
 fuera:
 
 ```text
@@ -99,15 +99,15 @@ fuera:
 ```
 
 Escribe una fecha como `2026-10-01` o `2026-10-01T09:30:00Z`; una fecha sin
-zona horaria cuenta como UTC. Cualquier otra forma se ignora con una
-advertencia propia:
+zona horaria cuenta como UTC. Cualquier otra forma se ignora con un
+aviso propio:
 
 ```text
 ⚠️ plugin-feed: /posts/bad-date.html: ignoring date "1.10.2026", expected a date like 2026-10-01 or 2026-10-01T09:30:00Z
 ```
 
 Algunas páginas con el layout de entrada no deben ir al feed. Una página queda
-fuera cuando su frontmatter pone `feed: false`, o cuando su valor `robots`
+fuera cuando su frontmatter define `feed: false`, o cuando su valor `robots`
 contiene `noindex` (sin `robots` en el frontmatter, cuenta `robots` de
 `config/app.yaml`):
 
@@ -120,7 +120,7 @@ feed: false
 ---
 ```
 
-## 4. Compila y lee el feed
+## 4. Compilar y leer el feed
 
 ```bash
 npm run build
@@ -157,10 +157,10 @@ HTML como contenido de la entrada y cada enlace dentro convertido en absoluto:
 
 El título y el autor son `name` de `config/app.yaml`, el subtítulo es la
 traducción `app_description`. El `<updated>` del feed es la fecha de la entrada
-más reciente, nunca la hora de compilación, así que recompilar un sitio sin
+más reciente, nunca el momento de la compilación, así que volver a compilar un sitio sin
 cambios da el mismo archivo.
 
-## 5. Configura
+## 5. Configurar
 
 `config/feed.yaml`, el archivo que copió `nera add`, contiene los valores por
 defecto, así que no cambia nada hasta que lo edites. Todas las claves son
@@ -179,7 +179,7 @@ opcionales:
 | `author` | `name` de `app.yaml` | el autor del feed |
 
 `include` y `exclude` comparan la URL de una página de principio a fin, sin
-`base_path`; `*` coincide con cualquier carácter, `/` incluida. Por ejemplo:
+`base_path`; `*` coincide con cualquier secuencia de caracteres, `/` incluida. Por ejemplo:
 
 ```yaml:config/feed.yaml
 format: both
@@ -209,15 +209,15 @@ RSS:
 </item>
 ```
 
-Con `content: full`, un item RSS lleva además el HTML en `<content:encoded>`.
-Una clave mal escrita no hace fallar la compilación, se ignora con una
-advertencia:
+Con `content: full`, un ítem de RSS lleva además el HTML en `<content:encoded>`.
+Una clave mal escrita no hace fallar la compilación; se ignora con un
+aviso:
 
 ```text
 ⚠️ plugin-feed: config/feed.yaml: ignoring unknown key "formats"
 ```
 
-## 6. Enlaza el feed desde cada página
+## 6. Enlazar el feed desde cada página
 
 El feed existe, pero todavía nada apunta a él. Incluye el partial publicado en
 el `<head>` de tu layout, en `theme/views/layouts/layout.pug`:
@@ -249,9 +249,9 @@ each feed in (app.feeds || {})[meta.lang || app.lang] || []
 
 ## 7. Sitios multilingües
 
-Los feeds nunca mezclan idiomas. El idioma de una página es su `lang`, si no,
-`lang` de `config/app.yaml`. El idioma del sitio recibe `/feed.xml`, cada otro
-idioma con entradas `/<lang>/feed.xml`. Añade una entrada en alemán,
+Los feeds nunca mezclan idiomas. El idioma de una página es su `lang` o, si no lo tiene,
+el `lang` de `config/app.yaml`. El idioma del sitio recibe `/feed.xml`, y cada uno de los demás
+idiomas con entradas, `/<lang>/feed.xml`. Añade una entrada en alemán,
 `pages/de/posts/hallo-welt.md` con `lang: de`, y la compilación escribe
 `public/de/feed.xml` junto a `public/feed.xml`. Dale a cada idioma su propio
 título de feed:
@@ -272,11 +272,11 @@ El feed alemán solo tiene subtítulo si `config/app.yaml` tiene una traducción
 `app_description` para `de`, o si `subtitle` define uno. Un idioma sin entradas
 no recibe feed, y sus páginas, ningún enlace.
 
-Si tu sitio se sirve desde un subdirectorio, configura `base_path` en
+Si tu sitio se sirve desde una subcarpeta, define `base_path` en
 `config/app.yaml` como siempre. Con `base_path: /blog/`, cada URL del feed lo
 incluye, también los enlaces dentro del contenido de las entradas
 (`https://example.com/blog/about.html`), y el partial enlaza `/blog/feed.xml`.
-Nera solo reescribe `base_path` en HTML, CSS y JSON, así que el plugin lo
+Nera, por su parte, solo reescribe `base_path` en HTML, CSS y JSON, así que el plugin lo
 escribe por ti en el XML.
 
 ## 8. Orden de los plugins
@@ -284,7 +284,7 @@ escribe por ti en el XML.
 El plugin decide qué idiomas reciben un enlace antes de que la lista de páginas
 sea definitiva, y escribe los feeds después. Si un plugin que se ejecuta
 después de él añade o quita entradas, enlace y feed no coinciden, y la
-compilación lo dice:
+compilación lo indica:
 
 ```text
 ⚠️ plugin-feed: pages link a feed for de, but it has no entries, so no feed was written. A plugin running after plugin-feed changed the posts; list plugin-feed under `end:` in config/plugin-order.yaml.
@@ -302,6 +302,6 @@ plugin-order:
 Los plugins que solo añaden páginas que no son entradas, como las páginas de
 resumen de etiquetas de `@nera-static/plugin-tags`, no lo necesitan.
 
-Eso es un feed completo. A continuación, un sitemap lee el mismo `origin` y
-`base_path`: consulta [Añadir enlaces canónicos para
+Con esto tienes un feed completo. Como siguiente paso, un sitemap lee el mismo `origin` y
+el mismo `base_path`: consulta [Añadir enlaces canónicos para
 SEO](/es/tutorials/canonical-links-seo.html).

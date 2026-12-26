@@ -22,22 +22,22 @@ cd my-blog
 
 `nera new` crea el sitio e instala sus dependencias. Trabajarás en tres lugares:
 `pages/` para tu contenido (empieza con `pages/index.md`, además de
-`pages/imprint.md` y `pages/privacy.md`, marcadores que debes reemplazar antes
+`pages/imprint.md` y `pages/privacy.md`, marcadores de posición que debes sustituir antes
 de publicar), `theme/views/` para las plantillas Pug (`layouts/layout.pug` es el
 esqueleto HTML y `pages/default.pug` renderiza una página dentro de él) y
-`config/` para la configuración.
+`config/` para los ajustes.
 
 ¿Prefieres un blog terminado que solo tengas que editar? Un starter de blog crea
-uno con tema, entradas de ejemplo en una serie, etiquetas, archivo, búsqueda,
+uno con tema, entradas de ejemplo en una serie, etiquetas, página de archivo, búsqueda,
 feed Atom, sitemap y [datos estructurados](/es/tutorials/structured-data.html):
 
 ```bash
 npx @nera-static/nera new my-blog --starter blog
 ```
 
-En una terminal pregunta cuál de cuatro blogs: el blog sencillo (Enter), un
+En una terminal, pregunta cuál de los cuatro blogs quieres: el blog sencillo (Enter), un
 blog para desarrolladores (`stack`), un blog de fotografía (`ansitz`) o un blog
-de viajes (`umwege`). Sin terminal toma el blog sencillo, y `--starter stack`,
+de viajes (`umwege`). Sin terminal, elige el blog sencillo, y `--starter stack`,
 `ansitz` o `umwege` elige directamente uno de los otros. Míralos antes en la
 [página de temas](/es/themes/index.html), con una captura y una demo de cada
 uno. La lista de [starter kits](/es/docs/cli.html#starter-kits) dice qué trae
@@ -82,7 +82,7 @@ A week in, and the blog lists this post first.
 Una página solo se renderiza si indica un `layout`. El `title` y la `description`
 aparecen en la lista, y `createdAt` es la fecha de la entrada. Ponla siempre: sin
 ella, Nera recurre a la fecha de creación del archivo, que tras un checkout nuevo
-— en un servidor de compilación CI, por ejemplo — es la misma para todos los
+(en un servidor de compilación de CI, por ejemplo) es la misma para todos los
 archivos, así que el orden sería arbitrario.
 
 ## 3. Listar las entradas en la página de inicio
@@ -100,7 +100,7 @@ plugin y publica su plantilla en
 `theme/views/vendor/plugin-simple-page-list/simple-page-list.pug`.
 
 La configuración copiada ya incluye la carpeta de entradas, de más reciente a
-más antigua. Sin sus comentarios dice:
+más antigua. Sin sus comentarios, dice:
 
 ```yaml:config/simple-page-list.yaml
 page_paths:
@@ -116,9 +116,9 @@ aquí, cada una tendrá su propia clave. `sortBy: date` lee el `date` de una
 entrada en el frontmatter (o `datePublished`, `published`) y, si no lo hay, usa
 `createdAt`, así que tus entradas se ordenan por las fechas que acabas de poner.
 Escribe una fecha como `2026-10-01`, la única forma que leen todos los plugins de
-Nera; una fecha en otra forma se omite con un aviso en el build.
+Nera; una fecha en otra forma se omite con un aviso en la compilación.
 
-Ahora una plantilla de página que renderiza el contenido propio de la página y,
+Ahora, una plantilla de página que renderiza el contenido propio de la página y,
 debajo, la lista. Crea `theme/views/pages/blog.pug`:
 
 ```pug
@@ -130,7 +130,7 @@ block content
     include /vendor/plugin-simple-page-list/simple-page-list
 ```
 
-Los dos `content` no tienen relación. `block content` rellena el hueco del
+Los dos `content` no tienen relación entre sí. `block content` rellena el hueco del
 mismo nombre en `layouts/layout.pug`. `!= content` imprime el Markdown de la
 página, que Nera ya ha convertido en HTML; `!=` lo deja sin escapar, así que
 llega como marcado. La barra inicial hace que la ruta del include empiece en
@@ -202,9 +202,9 @@ Lee `app.pageList` en cualquiera de sus dos formas. Con tu configuración es un
 grupo, `posts`: bajo el encabezado «Recent Pages» y el encabezado de grupo
 «posts», cada entrada se convierte en un `article` con su título, su descripción
 y un enlace «Read more». Para cambiar los encabezados o el marcado, edita este
-archivo: ahora es tu copia. Volver a ejecutar `npx nera add simple-page-list`
-conserva tu configuración y esta carpeta. `npx nera-simple-page-list --force`
-sobrescribe la carpeta con la plantilla incluida y descarta tus cambios.
+archivo: ahora es tu copia. Si vuelves a ejecutar `npx nera add simple-page-list`,
+tu configuración y esta carpeta se conservan. `npx nera-simple-page-list --force`
+sobrescribe la carpeta con la plantilla del paquete y descarta tus cambios.
 
 ¿Prefieres escribir la lista tú mismo? Mira
 [Escribe tu propio plugin local](/es/tutorials/write-a-local-plugin.html).
@@ -224,7 +224,7 @@ sobrescribe la carpeta con la plantilla incluida y descarta tus cambios.
   [Añadir un feed RSS o Atom](/es/tutorials/add-a-feed.html). El feed lee el
   `date:` de una entrada, no `createdAt`, así que dale uno a cada entrada, y
   recoge las entradas de este tutorial por URL con `include: ['/posts/*']`.
-- **Datos estructurados:** di a los buscadores quién escribe el blog y cuándo
+- **Datos estructurados:** indica a los buscadores quién escribe el blog y cuándo
   se publicó cada entrada con
   [Datos estructurados para buscadores](/es/tutorials/structured-data.html).
   Marca cada entrada con `is_blog_en: true` y, como para el feed, con un
@@ -242,7 +242,7 @@ npm run dev
 
 Abre `http://localhost:3000`: la página de inicio lista «My second post» por
 encima de «Hello world», y cada título enlaza a su entrada. La vista previa se
-reconstruye cuando guardas un archivo.
+vuelve a compilar cuando guardas un archivo.
 
 Cuando quieras publicar, compila el sitio una vez:
 
@@ -250,5 +250,5 @@ Cuando quieras publicar, compila el sitio una vez:
 npm run build
 ```
 
-El blog terminado está en `public/`: sube esa carpeta a cualquier hosting
+El blog terminado está en `public/`: sube esa carpeta a cualquier alojamiento
 estático.

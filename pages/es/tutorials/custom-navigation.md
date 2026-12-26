@@ -10,22 +10,22 @@ pagination_order: 2
 createdAt: 2026-07-20
 ---
 `@nera-static/plugin-navigation` convierte una lista YAML en un menú de navegación y marca
-el enlace de la página actual — sin necesidad de JavaScript.
+el enlace de la página actual, sin necesidad de JavaScript.
 
-## 1. Instala y publica la plantilla
+## 1. Instalar y publicar la plantilla
 
 ```bash
 npx nera add navigation
 ```
 
-`nera add` instala el paquete, copia su `config/navigation.yaml` predeterminado a tu
-sitio y publica las plantillas de navegación en
+`nera add` instala el paquete, copia a tu sitio su `config/navigation.yaml` por defecto
+y publica las plantillas de navegación en
 `theme/views/vendor/plugin-navigation/`, donde puedes editarlas libremente.
 
-## 2. Define el menú
+## 2. Definir el menú
 
 Abre `config/navigation.yaml`, el archivo que copió `nera add`. Su menú es una única
-lista plana que ya contiene el enlace a Home, así que añade tus demás páginas debajo:
+lista plana que ya contiene el enlace a Home, así que añade debajo tus demás páginas:
 
 ```yaml
 elements:
@@ -51,19 +51,19 @@ carpeta o más abajo (la raíz del sitio nunca cuenta). `nav_class` es el nombre
 que derivan las demás clases: `nav_class: mainmenu` renombra toda la familia a `.mainmenu`,
 `.mainmenu--list`, `.mainmenu__item`, `.mainmenu__link`, `.mainmenu__link--active` y
 `.mainmenu__link--active-path`. Las dos claves de estado solo sobrescriben su propia clase,
-así que al renombrar, déjalas comentadas — sin comentar como arriba, se quedan en
-`nav__link--active`.
+así que, al renombrar, déjalas comentadas: si les quitas el comentario con los valores de arriba,
+conservan `nav__link--active`.
 
-Cada entrada necesita un `href`: una sin él se omite con una advertencia, y el build se
-completa igualmente.
+Cada elemento necesita un `href`: uno que no lo tenga se omite con un aviso, y la compilación
+se completa igualmente.
 
 > ¿Actualizas desde 2.x? Publicar omite una carpeta `theme/views/vendor/plugin-navigation/`
 > ya existente, así que las plantillas antiguas se quedan y `nav_class` parece no hacer nada.
-> Ejecuta `npx nera-navigation --force` una vez — sobrescribe esa carpeta, así que si
-> editaste tu copia, guarda antes tus cambios y vuelve a aplicarlos.
+> Ejecuta `npx nera-navigation --force` una vez: sobrescribe esa carpeta, así que, si
+> editaste tu copia, guarda antes tus cambios y vuelve a aplicarlos después.
 
-¿Necesitas más de un menú? Sustituye la lista plana por listas con nombre — el archivo
-copiado muestra esta forma en un comentario al final. Cada una se convierte en
+¿Necesitas más de un menú? Sustituye la lista plana por listas con nombre (el archivo
+copiado muestra esta forma en un comentario al final). Cada una se convierte en
 `app.nav.<name>.elements`:
 
 ```yaml
@@ -80,7 +80,7 @@ elements:
 
 El plugin expone todo bajo `app.nav`.
 
-## 3. Renderízalo en un layout
+## 3. Renderizarlo en un layout
 
 Incluye el partial publicado y llama a su mixin:
 
@@ -100,8 +100,8 @@ solo CSS. El `nav` con su `aria-label` convierte el menú en un punto de referen
 navegación con nombre para los lectores de pantalla. La `/` inicial del include se resuelve
 desde `theme/views/`, esté donde esté el archivo que lo incluye.
 
-> ¿Prefieres una forma diferente? El plugin también incluye los partials `simple-navigation` y
-> `pipe-separated-navigation` — los mismos datos, distinto markup.
+> ¿Prefieres otra forma? El plugin también trae los partials `simple-navigation` y
+> `pipe-separated-navigation`: los mismos datos, distinto marcado.
 
-Este sitio usa exactamente esta configuración para su cabecera y pie de página — consulta
+Este sitio usa exactamente esta configuración para su cabecera y su pie de página; consulta
 [`config/navigation.yaml`](https://github.com/seebaermichi/nera-website/blob/main/config/navigation.yaml) en el código fuente.
