@@ -11,35 +11,35 @@
   description:
       en: Highlights fenced code blocks at build time, with a file name bar, copy button and shell prompts.
       de: Hebt Codeblöcke beim Build hervor, mit Dateinamen-Leiste, Kopier-Button und Shell-Prompts.
-      es: Resalta bloques de código durante el build, con barra de nombre de archivo, botón de copiar y prompts de shell.
+      es: Resalta los bloques de código durante la compilación, con una barra para el nombre del archivo, un botón de copiar y prompts de shell.
   url: https://github.com/seebaermichi/nera-plugin-code-blocks
 - name: Consent
   package: '@nera-static/plugin-consent'
   description:
       en: Adds a consent banner and settings dialog, and keeps scripts and embeds inert until the visitor agrees — or just an info notice when nothing needs consent.
       de: Fügt ein Consent-Banner und einen Einstellungsdialog hinzu und hält Skripte und Einbettungen inaktiv, bis Besucher zustimmen — oder nur einen Hinweis, wenn nichts eine Einwilligung braucht.
-      es: Añade un banner de consentimiento y un diálogo de ajustes, y mantiene scripts e incrustaciones inactivos hasta que el visitante acepte — o solo un aviso informativo cuando nada requiere consentimiento.
+      es: Añade un banner de consentimiento y un diálogo de ajustes, y mantiene inactivos los scripts y el contenido incrustado hasta que el visitante acepte, o muestra solo un aviso informativo cuando nada requiere consentimiento.
   url: https://github.com/seebaermichi/nera-plugin-consent
 - name: Contact form
   package: '@nera-static/plugin-contact-form'
   description:
       en: Renders a backend-free contact form that builds a mailto link on submit.
       de: Rendert ein Backend-freies Kontaktformular, das beim Absenden einen mailto-Link erzeugt.
-      es: Renderiza un formulario de contacto sin backend que crea un enlace mailto al enviar.
+      es: Renderiza un formulario de contacto sin backend que crea un enlace mailto al enviarlo.
   url: https://github.com/seebaermichi/nera-plugin-contact-form
 - name: Feed
   package: '@nera-static/plugin-feed'
   description:
       en: Generates an Atom or RSS feed of your blog posts, one per language, and a link tag for the page head.
       de: Generiert einen Atom- oder RSS-Feed der Blogbeiträge, einen pro Sprache, und ein Link-Tag für den Seitenkopf.
-      es: Genera un feed Atom o RSS de las entradas del blog, uno por idioma, y una etiqueta link para la cabecera de la página.
+      es: Genera un feed Atom o RSS de las entradas del blog, uno por idioma, y una etiqueta link para el head de la página.
   url: https://github.com/seebaermichi/nera-plugin-feed
 - name: Images
   package: '@nera-static/plugin-images'
   description:
       en: Generates responsive AVIF/WebP images with srcset, width/height and lazy loading at build time.
       de: Erzeugt beim Build responsive AVIF/WebP-Bilder mit srcset, width/height und Lazy Loading.
-      es: Genera imágenes responsivas AVIF/WebP con srcset, width/height y carga diferida durante el build.
+      es: Genera durante la compilación imágenes responsivas AVIF/WebP con srcset, width/height y carga diferida.
   url: https://github.com/seebaermichi/nera-plugin-images
 - name: Link attributes
   package: '@nera-static/plugin-link-attributes'
@@ -74,14 +74,14 @@
   description:
       en: Links the sibling pages of a folder, or the entries a page lists in its frontmatter.
       de: Verlinkt die Geschwisterseiten eines Ordners oder die Einträge, die eine Seite in ihrem Frontmatter aufführt.
-      es: Enlaza las páginas hermanas de una carpeta, o las entradas que una página lista en su frontmatter.
+      es: Enlaza las páginas hermanas de una carpeta, o los elementos que una página enumera en su frontmatter.
   url: https://github.com/seebaermichi/nera-plugin-page-navigation
 - name: Page pagination
   package: '@nera-static/plugin-page-pagination'
   description:
       en: Previous/next links between sibling pages in a directory.
       de: Zurück-/Weiter-Links zwischen benachbarten Seiten in einem Verzeichnis.
-      es: Enlaces anterior/siguiente entre páginas hermanas de un directorio.
+      es: Enlaces anterior/siguiente entre las páginas hermanas de una carpeta.
   url: https://github.com/seebaermichi/nera-plugin-page-pagination
 - name: Popular content
   package: '@nera-static/plugin-popular-content'
@@ -95,14 +95,14 @@
   description:
       en: Generates a client-side search index and search box.
       de: Generiert einen clientseitigen Suchindex und ein Suchfeld.
-      es: Genera un índice de búsqueda del lado del cliente y una caja de búsqueda.
+      es: Genera un índice de búsqueda del lado del cliente y un campo de búsqueda.
   url: https://github.com/seebaermichi/nera-plugin-search
 - name: Simple page list
   package: '@nera-static/plugin-simple-page-list'
   description:
       en: Renders a simple list of pages from a directory.
       de: Rendert eine einfache Liste von Seiten aus einem Verzeichnis.
-      es: Renderiza una lista simple de páginas de un directorio.
+      es: Renderiza una lista sencilla de las páginas de una carpeta.
   url: https://github.com/seebaermichi/nera-plugin-simple-page-list
 - name: Sitemap
   package: '@nera-static/plugin-sitemap'
@@ -116,7 +116,7 @@
   description:
       en: Renders configurable social media icon links.
       de: Rendert konfigurierbare Social-Media-Icon-Links.
-      es: Renderiza enlaces de iconos de redes sociales configurables.
+      es: Renderiza enlaces configurables a redes sociales, con iconos.
   url: https://github.com/seebaermichi/nera-plugin-social-media-links
 - name: Stacks
   package: '@nera-static/plugin-stacks'

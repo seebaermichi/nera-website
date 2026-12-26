@@ -117,7 +117,7 @@ translations:
         skip_link: Zum Inhalt springen
 
     es:
-        app_description: Nera es un generador de sitios estáticos ligero y basado en plugins. Escribe Markdown, maqueta con Pug y amplía con plugins pequeños y específicos.
+        app_description: Nera es un generador de sitios estáticos ligero y basado en plugins. Escribe en Markdown, crea plantillas con Pug y amplía el sitio con plugins pequeños de un único propósito.
         app_keywords: nera, generador de sitios estáticos, ssg, markdown, pug, node, jamstack, documentación
         tagline: El generador de sitios estáticos ligero y basado en plugins
         cta_get_started: Empezar
@@ -134,10 +134,10 @@ translations:
         footer_privacy: Privacidad
         footer_col_site: Sitio
         footer_col_project: Proyecto
-        search_title: Buscar
+        search_title: Búsqueda
         search_placeholder: Buscar…
         search_no_results: Sin resultados
-        tag_overview_heading: 'tutoriales {tag}'
+        tag_overview_heading: 'Tutoriales {tag}'
         Read more: Leer más
         docs_heading: Documentación
         docs_nav_intro: Introducción

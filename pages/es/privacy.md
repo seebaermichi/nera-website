@@ -13,7 +13,7 @@ robots: noindex,follow
 > La versión alemana de esta página es la jurídicamente vinculante; esta es una
 > traducción de cortesía.
 
-## Responsable
+## Responsable del tratamiento
 
 - **Michael Becker**
 - Wotanstraße 31, 10365 Berlin, Alemania
@@ -30,31 +30,32 @@ formularios. En concreto, **no**:
 - carga nada de terceros: sin CDN, sin fuentes externas, sin vídeos ni mapas
   incrustados
 
-Las fuentes se sirven desde este dominio y no desde un CDN de tipografías, así
-que abrir una página no revela tu dirección IP a terceros.
+Las fuentes se sirven desde este dominio y no desde un CDN de fuentes, así
+que mostrar una página no revela tu dirección IP a terceros.
 
 ## Búsqueda
 
-La búsqueda funciona por completo en tu navegador. Descarga de este dominio un
+La página de búsqueda funciona por completo en tu navegador. Descarga de este dominio un
 único archivo estático con títulos y textos de las páginas y lo filtra
-localmente. Tus términos de búsqueda no se transmiten a ningún sitio.
+localmente. Tus términos de búsqueda nunca se transmiten a ninguna parte.
 
 ## Archivos de registro del servidor
 
 Este sitio se aloja en **GitHub Pages**, un servicio de GitHub, Inc., 88 Colin
-P. Kelly Jr. Street, San Francisco, CA 94107, EE. UU. — una filial de Microsoft
+P. Kelly Jr. Street, San Francisco, CA 94107, EE. UU., una filial de Microsoft
 Corporation.
 
-Para entregar una página, tu navegador se conecta a los servidores de GitHub.
+Para que se te pueda servir una página, tu navegador tiene que conectarse a los
+servidores de GitHub.
 Para servir el sitio y protegerlo frente a abusos, GitHub registra
 automáticamente datos técnicos, entre ellos la dirección IP del visitante, el
-momento de la petición, el archivo solicitado y el referente y el agente de
-usuario que envía tu navegador. Esto se basa en un interés legítimo en operar el
-sitio de forma segura, art. 6.1.f del RGPD.
+momento de la petición, el archivo solicitado y el agente de usuario y la
+página de procedencia (referrer) que envía tu navegador. Esto se basa en un
+interés legítimo en el funcionamiento seguro del sitio, art. 6.1.f del RGPD.
 
 Como GitHub, Inc. tiene su sede en los Estados Unidos, la entrega del sitio
 implica una transferencia de datos personales a un tercer país. Existen garantías
-adecuadas según los art. 44 y ss. del RGPD: GitHub ha certificado su adhesión al
+adecuadas según los arts. 44 y ss. del RGPD: GitHub ha certificado su adhesión al
 Marco de Privacidad de Datos UE-EE. UU. y, además, se apoya en las Cláusulas
 Contractuales Tipo de la Comisión Europea (Decisión de Ejecución (UE) 2021/914).
 
@@ -63,13 +64,14 @@ en la [Declaración de privacidad de GitHub](https://docs.github.com/en/site-pol
 
 ## Tus derechos
 
-Conforme al RGPD tienes derecho a acceder a tus datos personales (art. 15), a
-rectificarlos (art. 16) o suprimirlos (art. 17), a limitar su tratamiento
-(art. 18), a recibirlos en un formato portátil (art. 20) y a oponerte al
+Conforme al RGPD tienes derecho a solicitar el acceso a tus datos personales
+(art. 15), a que se rectifiquen (art. 16) o se supriman (art. 17), a limitar su tratamiento
+(art. 18), a recibirlos en un formato portable (art. 20) y a oponerte al
 tratamiento basado en el interés legítimo (art. 21).
 
-Para ejercerlos, escribe a la dirección indicada arriba. También puedes presentar
-una reclamación ante una autoridad de control.
+Para ejercer cualquiera de ellos, escribe a la dirección indicada arriba. También
+puedes presentar una reclamación ante una autoridad de control de tu país de
+residencia.
 
 ## Enlaces externos
 

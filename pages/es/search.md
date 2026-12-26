@@ -8,5 +8,5 @@ keywords: nera búsqueda
 robots: noindex,follow
 ---
 
-Busca en toda la documentación y los tutoriales. Los resultados se generan
-íntegramente en el lado del cliente a partir de un índice creado en tiempo de compilación.
+Busca en toda la documentación y los tutoriales. Los resultados se obtienen
+íntegramente en el cliente, a partir de un índice generado durante la compilación.

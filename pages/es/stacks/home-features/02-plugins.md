@@ -6,4 +6,4 @@ lang: es
 title: Plugins, no magia
 ---
 
-Navegación, etiquetas, búsqueda, paginación y más se distribuyen como paquetes `@nera-static/plugin-*` independientes. Instala lo que necesites.
+Navegación, etiquetas, búsqueda, paginación y más se distribuyen como paquetes `@nera-static/plugin-*` independientes. Instala lo que necesites e ignora el resto.

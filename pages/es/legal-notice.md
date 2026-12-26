@@ -26,15 +26,15 @@ Información conforme al § 5 DDG (Ley alemana de servicios digitales).
 
 - Correo electrónico: info@michael-becker-berlin.de
 
-## Responsable del contenido
+## Responsable del contenido editorial
 
 Conforme al § 18 (2) MStV: **Michael Becker**, dirección indicada arriba.
 
 ## Sobre este sitio
 
 Este sitio documenta Nera, un generador de sitios estáticos de código abierto
-publicado bajo licencia MIT. Es informativo y no vende nada.
+publicado bajo la licencia MIT. Es informativo y no vende nada.
 
 El código fuente de este sitio está en [GitHub](https://github.com/seebaermichi/nera-website).
-Nera y cada plugin que describe tienen sus propios repositorios,
-enlazados desde [el repositorio de Nera](https://github.com/seebaermichi/nera).
+Nera en sí y cada uno de los plugins que este sitio describe tienen su propio
+repositorio, enlazado desde [el repositorio de Nera](https://github.com/seebaermichi/nera).
