@@ -208,7 +208,6 @@ npx nera add sitemap
 Auch diese Website nutzt das Plugin, eingerichtet wie in diesem Tutorial:
 `origin: https://nera.js.org` in `config/app.yaml`, das root-absolute Include im Layout und
 `plugin-canonical-links` unter `end:` in `config/plugin-order.yaml`. Ihre
-`config/canonical-links.yaml` führt nur `en` und `de` als Sprachen — Spanisch
-bleibt außen vor, bis eine muttersprachliche Durchsicht erfolgt ist, daher trägt
-noch keine Seite ein `hreflang="es"`-Alternate. Der Quelltext dieser Seite zeigt
-das Ergebnis.
+`config/canonical-links.yaml` führt `en`, `de` und `es` als Sprachen, daher verweist
+jede Seite mit `slug` auf ihre beiden Übersetzungen, und die englischen und deutschen
+tragen ein `hreflang="es"`-Alternate. Der Quelltext dieser Seite zeigt das Ergebnis.

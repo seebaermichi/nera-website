@@ -5,7 +5,6 @@ slug: privacy
 lang: es
 description: Qué hace y qué no hace este sitio con los datos de los visitantes.
 keywords: privacidad, protección de datos, rgpd, datenschutz
-robots: noindex,follow
 ---
 
 # Privacidad

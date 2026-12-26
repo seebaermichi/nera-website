@@ -134,6 +134,7 @@ translations:
         footer_privacy: Privacidad
         footer_col_site: Sitio
         footer_col_project: Proyecto
+        footer_report_language: ¿Ves un error en el texto? Avísanos en GitHub
         search_title: Búsqueda
         search_placeholder: Buscar…
         search_no_results: Sin resultados

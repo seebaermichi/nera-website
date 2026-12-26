@@ -2,6 +2,10 @@ include ../vendor/plugin-navigation/partials/link-list-navigation
 
 //- curLang comes from layout.pug (shared scope).
 - const footerNav = app.nav['footer' + (curLang === 'en' ? '' : '_' + curLang)]
+//- The link for reporting language mistakes shows only in a language whose
+//- translations carry the key (today: es). t() falls back to the key itself, so
+//- the key is looked up directly.
+- const reportLanguageText = (app.translations[curLang] || {}).footer_report_language
 
 footer.site-footer
     .container
@@ -38,3 +42,8 @@ footer.site-footer
                 | #{ t('footer_built_with') } ·
                 |
                 a(href=app.site_repo_url, target='_blank', rel='noopener noreferrer') #{ t('footer_source') }
+                if reportLanguageText
+                    |
+                    | ·
+                    |
+                    a(href=`${ app.site_repo_url }/issues`, target='_blank', rel='noopener noreferrer') #{ reportLanguageText }

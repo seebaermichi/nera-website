@@ -1,9 +1,10 @@
 # Canonical + alternate <link> tags. The origin comes from `origin` in config/app.yaml.
 # Pages in different languages that share a `slug` are cross-linked via hreflang.
 page_identifier: slug
-# `es` is temporarily hidden pending a native-speaker review of the Spanish
-# content — re-add it here (and to the switcher in site-header.pug, and drop the
-# ES noindex) to restore hreflang alternates for Spanish.
+# Every language of the site gets hreflang alternates. A language hidden in
+# theme/views/layouts/layout.pug (hiddenLangs) is left out here and in the
+# switcher (site-header.pug) as well.
 available_languages:
     - en
     - de
+    - es

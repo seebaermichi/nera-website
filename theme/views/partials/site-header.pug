@@ -4,10 +4,9 @@ include ../vendor/plugin-navigation/partials/link-list-navigation
 - const mainNav = app.nav['main' + (curLang === 'en' ? '' : '_' + curLang)]
 //- Language-neutral path (strip any /de or /es prefix) → build each language's URL.
 - const basePath = meta.href ? meta.href.replace(/^\/(de|es)(?=\/)/, '') : '/index.html'
-//- ES is temporarily hidden from the switcher pending a native-speaker review of
-//- the Spanish content. Re-add `{ code: 'es', prefix: '/es' }` (and `es` to
-//- canonical-links.yaml available_languages, and drop the ES noindex) to restore.
-- const langs = [{ code: 'en', prefix: '' }, { code: 'de', prefix: '/de' }]
+//- Every language of the site. A language hidden in layout.pug (hiddenLangs) is
+//- left out here and in canonical-links.yaml's available_languages as well.
+- const langs = [{ code: 'en', prefix: '' }, { code: 'de', prefix: '/de' }, { code: 'es', prefix: '/es' }]
 
 header.site-header
     .site-header__inner.container
