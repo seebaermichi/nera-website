@@ -92,7 +92,7 @@ destino en `config/publish.yaml`, `nera publish` pregunta «Is this a site for
 a business?»: un sí recomienda Netlify, un no (o Enter) recomienda GitHub
 Pages, y puedes elegir cualquiera de los dos. Con `--yes`, `--json` o sin
 terminal no se pregunta nada y se usa GitHub Pages por defecto. La elección se
-guarda en `config/publish.yaml`. Más adelante, `nera publish --target <otro>` traslada
+guarda en `config/publish.yaml`. Más adelante, `nera publish --target <other>` traslada
 el sitio: configura el nuevo alojamiento y cambia el job de despliegue del
 workflow, pero deja intacto el anterior e indica cómo eliminar allí el sitio
 (y los secretos de Netlify que ya no se usan). Un dominio propio sigue
@@ -267,7 +267,7 @@ pie, scripts, hojas de estilo y fuentes— y busca los problemas que un parser
 puede encontrar ahí:
 
 ```bash
-nera build --check   # compila y luego revisa — el único comando para CI
+nera build --check   # compila y luego revisa: el único comando para CI
 nera check           # revisa un public/ existente sin recompilar
 ```
 

@@ -3,7 +3,7 @@ layout: pages/tutorial.pug
 title: Añadir un banner de consentimiento, o ninguno, con plugin-consent
 slug: consent-banner
 lang: es
-description: Averigua si tu sitio necesita siquiera un banner de consentimiento y, con plugin-consent, carga un vídeo de YouTube y un script de analítica solo después de que el visitante dé su consentimiento.
+description: Averigua si tu sitio necesita siquiera un banner de consentimiento y, con plugin-consent, carga un video de YouTube y un script de analítica solo después de que el visitante dé su consentimiento.
 keywords: nera consentimiento, plugin-consent, banner de cookies, banner de consentimiento, inserción en dos clics, insertar YouTube, consentimiento analítica, nera build --check, RGPD
 tags: plugins, privacy
 pagination_order: 10
@@ -11,7 +11,7 @@ createdAt: 2026-10-25
 ---
 Un banner de consentimiento pide a los visitantes su consentimiento antes de
 que se ejecute en el sitio algo que lo necesita: un script de analítica, un
-vídeo de YouTube, un mapa. Un sitio que no carga nada de eso no tiene nada que
+video de YouTube, un mapa. Un sitio que no carga nada de eso no tiene nada que
 preguntar. `@nera-static/plugin-consent` cubre ambos casos: en un sitio sin
 esos servicios muestra un aviso informativo breve (o nada) y, en un sitio con ellos, un banner
 con un diálogo de ajustes; además, mantiene inactivos todos los scripts y todas las
@@ -23,15 +23,15 @@ creado con `nera new`, con plugin-consent 1.0.2 y `@nera-static/validate`
 
 ## 1. ¿Necesitas un banner?
 
-Empieza por lo que tu sitio carga desde otros hosts. Cada fuente, vídeo, mapa
+Empieza por lo que tu sitio carga desde otros hosts. Cada fuente, video, mapa
 o script de un servidor de terceros envía allí la dirección IP del visitante, y muchos
 de ellos instalan cookies. La primera opción no es un banner, sino **no cargarlo
 desde fuera**:
 
 - sirve las fuentes desde tu propio sitio (la IBM Plex de este sitio está en
   `theme/assets/fonts/`),
-- sirve un archivo de vídeo desde tu propio host con `<video>`, o enlaza el
-  vídeo en lugar de insertarlo,
+- sirve un archivo de video desde tu propio host con `<video>`, o enlaza el
+  video en lugar de insertarlo,
 - aloja tú mismo la herramienta de estadísticas, o prescinde de ella.
 
 Alojarlo tú mismo elimina la petición a terceros. Eso no decide por sí solo si
@@ -131,7 +131,7 @@ quedan como están; aquí se omiten.)
 El plugin necesita `@nera-static/core` 4.13.0 o posterior, que trae cualquier
 `@nera-static/nera` actual.
 
-## 3. Cargar un vídeo de YouTube solo tras el consentimiento
+## 3. Cargar un video de YouTube solo tras el consentimiento
 
 Pega el código de inserción en una página como siempre:
 

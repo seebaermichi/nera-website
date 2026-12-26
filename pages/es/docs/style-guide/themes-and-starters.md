@@ -30,15 +30,15 @@ nera-theme-<name>/
 │   ├── pages/                # una vista por tipo de página: default.pug, home.pug, post.pug, …
 │   └── partials/
 │       ├── helpers.pug       # las funciones del contrato y el objeto neraTheme
-│       ├── tokens.pug        # los tokens de config/theme.yaml como custom properties --theme-*
+│       ├── tokens.pug        # los tokens de config/theme.yaml como propiedades personalizadas --theme-*
 │       ├── head.pug  header.pug  footer.pug  scripts.pug  lang-switch.pug  …
 │       └── <seam>.pug        # vacío o un valor por defecto sin plugin; un sitio lo sobrescribe
 ├── assets/
 │   ├── css/theme.css         # la única hoja de estilos
-│   └── fonts/<name>/         # solo con webfonts: archivos woff2 y sus textos de licencia
+│   └── fonts/<name>/         # solo con fuentes web: archivos woff2 y sus textos de licencia
 ├── config/theme.yaml         # cada clave que lee el tema, con su valor por defecto
 ├── test/
-│   ├── site/                 # el sitio de fixture que construyen los tests, en dos idiomas
+│   ├── site/                 # el sitio de fixture que compilan los tests, en dos idiomas
 │   ├── helpers/  global-setup.js
 │   └── <section>.test.js     # un archivo por sección del contrato del tema
 ├── README.md  CHANGELOG.md  LICENSE  package.json  package-lock.json
@@ -77,7 +77,7 @@ tokens:
 ```
 
 `partials/tokens.pug` convierte cada token en una propiedad personalizada
-llamada `--theme-<grupo>-<nombre>`, con `_` escrito como `-`:
+llamada `--theme-<group>-<name>`, con `_` escrito como `-`:
 `tokens.color.accent_text` pasa a ser `--theme-color-accent-text`. Las
 escribe en un único `<style>` en línea y descarta cada valor que pudiera
 salirse de la regla (`<`, `>`, `{`, `}`, `;`). El `config/theme.yaml` del
@@ -198,12 +198,12 @@ sus plantillas:
 nera-starter-<name>/
 ├── pages/                    # las páginas de ejemplo, listas para editar
 ├── config/                   # app.yaml, theme.yaml y la configuración de cada plugin
-├── theme/                    # los archivos propios del sitio de ejemplo: overrides de seams, vistas vendor, imágenes
+├── theme/                    # los archivos propios del sitio de ejemplo: sobrescrituras de seams, vistas vendor, imágenes
 ├── assets/  plugins/  .neraignore   # solo cuando el sitio de ejemplo los necesita
 ├── variants/<id>/            # solo en un starter con varios looks: los archivos propios de cada look
 ├── test/
 │   ├── package.test.js       # el paquete: nombre, files, nera.starter, dependencias
-│   └── scaffold.test.js      # nera new --starter sobre este repositorio, luego un build limpio
+│   └── scaffold.test.js      # nera new --starter sobre este repositorio, luego una compilación limpia
 ├── README.md  CHANGELOG.md  LICENSE  package.json  package-lock.json
 ├── eslint.config.js  .editorconfig  .gitignore  .husky/  .github/
 ```

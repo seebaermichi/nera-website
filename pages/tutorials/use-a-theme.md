@@ -90,7 +90,7 @@ public/imprint.html
 0 error(s), 3 warning(s)
 ```
 
-Both come from the scaffolded pages, not from the theme:
+All three come from the scaffolded pages, not from the theme:
 
 -   The theme renders the page's `title` as its one `<h1>`, so a page's
     Markdown starts at `##`. Delete the `# Welcome to Nera`, `# Imprint` and

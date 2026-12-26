@@ -34,7 +34,7 @@ does not disclose your IP address to a third party.
 
 ## Search
 
-The search page works entirely in your browser. It downloads one static file of
+The search works entirely in your browser. It downloads one static file of
 page titles and text from this domain and filters it locally. Your search terms
 are never transmitted anywhere.
 
@@ -66,8 +66,8 @@ Under the GDPR you have the right to request access to your personal data
 processing (Art. 18), to receive it in a portable form (Art. 20), and to object
 to processing based on legitimate interest (Art. 21).
 
-To exercise any of these, contact the address above. You may also complain to a
-supervisory authority in your country of residence.
+To do so, contact the address above. You also have the right to lodge a
+complaint with a supervisory authority.
 
 ## External links
 

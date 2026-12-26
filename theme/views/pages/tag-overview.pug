@@ -4,8 +4,8 @@ extends ../layouts/layout
     writes their markup itself rather than including the plugin's
     `tag-overview.pug`, for one reason: the heading is one phrase built from a
     pattern with a `{tag}` slot (`tag_overview_heading` in config/app.yaml),
-    because word order differs by language ("advanced tutorials", "tutoriales
-    advanced"), and its accessible name is the whole phrase, not a bare tag.
+    because word order differs by language ("{tag} tutorials", "Tutoriales
+    {tag}"), and its accessible name is the whole phrase, not a bare tag.
     No English fallback on purpose: `t()` hands back the key when a
     translation is missing, so a missing language shows on the page instead of
     hiding behind English. Classes, dates and the "Read more" link are the

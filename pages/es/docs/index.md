@@ -21,7 +21,7 @@ my-site/
 ├── pages/           # tu contenido en Markdown
 ├── theme/
 │   ├── views/       # layouts y plantillas de página Pug (vendor/ guarda las de los plugins)
-│   └── assets/      # CSS, JS, imágenes, fuentes — copiados tal cual a public/
+│   └── assets/      # CSS, JS, imágenes y fuentes, copiados tal cual a public/
 ├── src/plugins/     # plugins locales opcionales, uno por carpeta
 ├── public/          # salida generada (nunca editar a mano)
 ├── AGENTS.md        # instrucciones para asistentes de IA (CLAUDE.md apunta a él)

@@ -26,7 +26,7 @@ formularios. En concreto, **no**:
 - instala cookies de ningún tipo
 - utiliza analítica, píxeles de seguimiento ni publicidad
 - escribe en `localStorage` ni en `sessionStorage`
-- carga nada de terceros: sin CDN, sin fuentes externas, sin vídeos ni mapas
+- carga nada de terceros: sin CDN, sin fuentes externas, sin videos ni mapas
   insertados
 
 Las fuentes se sirven desde este dominio y no desde un CDN de fuentes, así
@@ -34,7 +34,7 @@ que mostrar una página no revela tu dirección IP a terceros.
 
 ## Búsqueda
 
-La página de búsqueda funciona por completo en tu navegador. Descarga de este dominio un
+La búsqueda funciona por completo en tu navegador. Descarga de este dominio un
 único archivo estático con títulos y textos de las páginas y lo filtra
 localmente. Tus términos de búsqueda nunca se transmiten a ninguna parte.
 
@@ -68,9 +68,8 @@ Conforme al RGPD tienes derecho a solicitar el acceso a tus datos personales
 (art. 18), a recibirlos en un formato portable (art. 20) y a oponerte al
 tratamiento basado en el interés legítimo (art. 21).
 
-Para ejercer cualquiera de ellos, escribe a la dirección indicada arriba. También
-puedes presentar una reclamación ante una autoridad de control de tu país de
-residencia.
+Para ello, escribe a la dirección indicada arriba. También tienes derecho a
+presentar una reclamación ante una autoridad de control.
 
 ## Enlaces externos
 

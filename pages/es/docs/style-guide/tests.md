@@ -26,7 +26,7 @@ test/
 ├── helpers/<topic>.js        # en lugar de helpers.js, cuando aparece un segundo tema
 ├── fixtures/<name>/          # datos que lee un test
 ├── site/                     # un sitio de fixture completo (temas, starters)
-└── global-setup.js           # solo para builds compartidos entre archivos
+└── global-setup.js           # solo para compilaciones compartidas entre archivos
 ```
 
 - **Los tests viven en `test/`**, en la raíz del repositorio, nunca en

@@ -173,10 +173,10 @@ La documentación de Nera está en https://nera.js.org/llms.txt.
 Añadir una página:
 
 ```text
-Añade una página "Sobre nosotros" en pages/about.md con el mismo layout que
+Añade una página «Sobre nosotros» en pages/about.md con el mismo layout que
 pages/index.md y enlázala desde el menú (si el sitio aún no tiene menú, añade
 @nera-static/plugin-navigation con npx nera add navigation). Luego ejecuta
-npx nera validate y npx nera build --check y corrige lo que informen.
+npx nera validate y npx nera build --check y corrige lo que indiquen.
 ```
 
 Añadir un formulario de contacto con el plugin:
@@ -200,15 +200,15 @@ translations en config/app.yaml y usa t('key') en las plantillas.
 Corregir lo que indica `nera validate`:
 
 ```text
-Ejecuta npx nera validate y corrige cada error y cada advertencia que
-informe. Explica cada corrección en una línea. Después ejecuta
+Ejecuta npx nera validate y corrige cada error y cada aviso que
+indique. Explica cada corrección en una línea. Después ejecuta
 npx nera build --check.
 ```
 
 En un asistente de chat sin acceso a archivos:
 
 ```text
-Lee https://nera.js.org/llms-full.txt — la documentación del generador de
+Lee https://nera.js.org/llms-full.txt, la documentación del generador de
 sitios estáticos Nera. Después explícame cómo añado un blog con etiquetas a
 mi sitio Nera, con los archivos que tengo que crear y su contenido.
 ```

@@ -83,7 +83,7 @@ public/imprint.html
 0 error(s), 3 warning(s)
 ```
 
-Beide kommen von den angelegten Seiten, nicht vom Theme:
+Alle drei kommen von den angelegten Seiten, nicht vom Theme:
 
 -   Das Theme rendert den `title` der Seite als ihr einziges `<h1>`, das
     Markdown einer Seite beginnt also bei `##`. Lösch die Zeilen
