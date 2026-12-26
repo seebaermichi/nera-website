@@ -1,6 +1,6 @@
 ---
 layout: pages/tutorial.pug
-title: Destaca tu contenido más popular
+title: Destacar tu contenido más popular
 slug: highlight-popular-content
 lang: es
 description: Marca páginas en su frontmatter y deja que plugin-popular-content las reúna en listas ordenadas y elegidas a mano, como «Entradas populares» o «Empieza aquí».
@@ -305,4 +305,4 @@ popular para la página de inicio y un stack para el recuadro de suscripción.
 [Crear un blog con Nera](/es/tutorials/build-a-blog.html) lista todas las
 entradas, la más reciente primero, junto a las que elegiste aquí. Para agrupar
 entradas por tema en lugar de elegirlas, consulta
-[Etiqueta tu contenido](/es/tutorials/tag-your-content.html).
+[Etiquetar tu contenido](/es/tutorials/tag-your-content.html).

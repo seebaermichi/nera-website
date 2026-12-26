@@ -1,6 +1,6 @@
 ---
 layout: pages/tutorial.pug
-title: Haz que tu sitio sea fácil de editar en Nera Pro
+title: Hacer que tu sitio sea fácil de editar en Nera Pro
 slug: make-your-site-easy-to-edit
 lang: es
 description: Escribe un config/cms.yaml que dé a los campos de tu sitio etiquetas claras, textos de ayuda y los controles adecuados en Nera Pro, el editor alojado para sitios Nera.

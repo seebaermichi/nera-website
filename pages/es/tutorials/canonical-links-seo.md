@@ -170,7 +170,7 @@ ambas claves faltan cuando no hay ningún origen configurado.
 
 Algunos plugins crean páginas mientras se ejecutan: `@nera-static/plugin-tags`
 genera así sus páginas de resumen de etiquetas (consulta
-[Etiqueta tu contenido](/es/tutorials/tag-your-content.html)). Los plugins se
+[Etiquetar tu contenido](/es/tutorials/tag-your-content.html)). Los plugins se
 ejecutan en orden alfabético, y `plugin-canonical-links` va antes que
 `plugin-tags`, así que esas páginas de etiquetas se crean cuando ya ha terminado y **no reciben
 enlace canónico**. Muévelo al final en `config/plugin-order.yaml` (Nera core 4.2.0

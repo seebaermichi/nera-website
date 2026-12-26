@@ -3,14 +3,14 @@ layout: pages/tutorial.pug
 title: Bloques de contenido reutilizables con plugin-stacks
 slug: reusable-content-blocks
 lang: es
-description: Escribe secciones una vez en Markdown y colócalas en cualquier vista con plugin-stacks, como bloques sueltos o como grupos de stacks ordenados por idioma.
+description: Escribe secciones una vez en Markdown y colócalas en cualquier vista con plugin-stacks, como bloques sueltos o como grupos de stacks ordenados y separados por idioma.
 keywords: nera stacks, plugin-stacks, contenido reutilizable, bloques de contenido, grupos de stacks, cuadrícula de características
 tags: plugins, stacks
 pagination_order: 9
 createdAt: 2026-10-23
 ---
 Hay contenido que no pertenece a ninguna página concreta: una llamada a la
-acción bajo cada artículo, un recuadro de newsletter, la cuadrícula de
+acción debajo de cada entrada, un recuadro de newsletter, la cuadrícula de
 características de una página de inicio. `@nera-static/plugin-stacks` te
 permite escribir ese bloque una sola vez, como archivo Markdown en `pages/`, y
 colocarlo en cualquier vista a través de `app.stacks`. Varios bloques que forman
@@ -44,9 +44,9 @@ Get **one email a month** with what changed.
 
 Fíjate en lo que falta: **`layout`**. Nera solo escribe una página en
 `public/` si su frontmatter tiene un layout, así que un stack sin layout sigue
-siendo un fragmento que otras páginas incrustan, no una página propia.
+siendo un fragmento que otras páginas insertan, no una página propia.
 `nera validate` y `nera build --check` lo saben: desde
-`@nera-static/validate` 1.6.1 ya no avisan `layout-missing` para una página
+`@nera-static/validate` 1.6.1 ya no emiten el aviso `layout-missing` para una página
 con `type: stack`.
 
 ## 3. Usar un stack suelto
@@ -57,7 +57,7 @@ todo el frontmatter. Sin un `slug` explícito, la clave es el título en
 minúsculas, con los espacios sustituidos por **guiones bajos**:
 `Newsletter signup` pasa a ser `newsletter_signup`.
 
-Colócalo en una vista, con una comprobación para que un stack que falte no
+Colócalo en una vista, dentro de una condición, para que un stack que falte no
 rompa la página:
 
 ```pug:theme/views/pages/default.pug
@@ -83,7 +83,7 @@ dos stacks acaban con el mismo, gana el último y el plugin avisa.
 
 Un stack puede traer su propio marcado. `nera add` ya publicó la plantilla por
 defecto del plugin en `theme/views/vendor/plugin-stacks/stack-template.pug`.
-Apunta un stack a ella con **`stack_layout`**, una ruta desde la **raíz del
+Haz que un stack apunte a ella con **`stack_layout`**, una ruta desde la **raíz del
 proyecto** (donde ejecutas `nera build`), no desde la carpeta de vistas:
 
 ```markdown:pages/stacks/call-to-action.md
@@ -113,8 +113,8 @@ no el Markdown sin más:
 ```
 
 La plantilla lee el stack como `stack.meta` y `stack.content`, así que puedes
-editar tu copia o escribir la tuya. Las clases BEM son el contrato público del
-plugin: dales estilo desde tu CSS. La publicación se salta una carpeta que ya
+editar tu copia o escribir una plantilla propia. Las clases BEM son el contrato público del
+plugin: dales estilo desde tu CSS. La publicación omite una carpeta que ya
 existe, así que tras actualizar el plugin `npx nera-stacks --force` trae la
 nueva plantilla y sobrescribe tus cambios.
 
@@ -137,11 +137,11 @@ Author content in Markdown with YAML frontmatter.
 
 El plugin añade entonces dos claves:
 
-- **`app.stackGroups[<group>]`** — todos los stacks del grupo, en orden.
-- **`app.stackGroupsByLang[<group>][<lang>]`** — lo mismo, separado por
+- **`app.stackGroups[<group>]`**: todos los stacks del grupo, en orden.
+- **`app.stackGroupsByLang[<group>][<lang>]`**: lo mismo, separado por
   `lang`. Un stack sin `lang` cuenta como el `app.lang` del sitio.
 
-Cada entrada vuelve a ser `{ content, meta }`, así que una vista la recorre:
+Cada elemento vuelve a ser `{ content, meta }`, así que una vista los recorre con un bucle:
 
 ```pug
 - const features = app.stackGroupsByLang?.home_features?.[meta.lang || app.lang] || []
@@ -155,7 +155,7 @@ En un sitio de un solo idioma basta con
 `each feature in app.stackGroups.home_features || []`.
 
 Los stacks con un `stack_order` numérico van primero, en orden ascendente; el
-resto les sigue en el orden de construcción. Un stack agrupado no necesita ni
+resto les sigue en el orden de compilación. Un stack agrupado no necesita ni
 `slug` ni `title`, y se queda **fuera de `app.stacks`** salvo que defina un
 `slug` explícito. En un sitio de prueba con tres stacks agrupados, de los que
 solo uno tenía `slug: feature_plugins`, `app.stacks` contenía exactamente ese
@@ -167,7 +167,7 @@ derivadas del título.
 
 Los cuatro recuadros de la [página de inicio de nera.js.org](/es/index.html)
 son un grupo de stacks. Cada recuadro es un archivo en
-`pages/es/stacks/home-features/`, con las traducciones en
+`pages/es/stacks/home-features/`, con las versiones en inglés y en alemán en
 `pages/stacks/home-features/` y `pages/de/stacks/home-features/`:
 
 ```markdown:pages/es/stacks/home-features/01-markdown.md
@@ -202,19 +202,19 @@ la vista.
 
 ## 7. Trampa: las páginas de stack siguen siendo páginas
 
-Un stack no tiene layout, así que nunca se construye, pero sigue en la lista
+Un stack no tiene layout, así que nunca se genera, pero sigue en la lista
 de páginas que ve cualquier otro plugin. En un sitio de prueba con stacks en
 `pages/stacks/`, los plugins se comportaron así:
 
 | plugin | ¿ve las páginas de stack? | qué hacer |
 |---|---|---|
-| `plugin-search` | no — las páginas sin `layout` quedan fuera del índice | nada |
-| `plugin-page-pagination` | no — una página sin `layout` nunca es destino de anterior/siguiente | nada |
-| `plugin-navigation` | no — solo lista los `href` de `config/navigation.yaml` | nada |
-| `plugin-statistics` | **sí** — cuenta cada archivo Markdown bajo `pages/` | mantener las claves contadas (`tags`, `category`, …) fuera de las páginas de stack |
-| `plugin-simple-page-list` | **sí** — con `page_path: /stacks`, listó cada stack con un `href` como `/stacks/newsletter.html` que nunca se construyó | mantener los stacks fuera de las carpetas listadas, o excluirlos con `exclude_pages` |
+| `plugin-search` | no: las páginas sin `layout` quedan fuera del índice | nada |
+| `plugin-page-pagination` | no: una página sin `layout` nunca es destino de anterior/siguiente | nada |
+| `plugin-navigation` | no: solo lista los `href` de `config/navigation.yaml` | nada |
+| `plugin-statistics` | **sí**: cuenta cada archivo Markdown bajo `pages/` | mantener las claves contadas (`tags`, `category`, …) fuera de las páginas de stack |
+| `plugin-simple-page-list` | **sí**: con `page_path: /stacks`, listó cada stack con un `href` como `/stacks/newsletter.html` que nunca se generó | mantener los stacks fuera de las carpetas listadas, o excluirlos con `exclude_pages` |
 
-Las entradas de `exclude_pages` usan la URL que tendría el stack como página:
+Los elementos de `exclude_pages` usan la URL que tendría el stack como página:
 
 ```yaml:config/simple-page-list.yaml
 page_path: /blog
@@ -225,12 +225,12 @@ exclude_pages:
 Una carpeta propia, como `pages/stacks/`, es la solución más sencilla: ninguna
 ruta listada coincide con ella, así que no hay nada que excluir.
 
-## Siguiente
+## Siguientes pasos
 
 [Cómo está construido este sitio web](/es/tutorials/how-this-site-is-built.html)
 muestra cómo plugin-stacks trabaja junto con los demás plugins de este sitio.
-Para unir secciones enteras en una sola página con scroll, consulta
-[Construye un sitio de una sola página](/es/tutorials/one-page-site.html).
-Para elegir páginas para una lista "Entradas populares" o "Empieza aquí"
+Si lo que quieres es unir secciones enteras en una sola página con scroll, consulta
+[Construir un sitio de una sola página](/es/tutorials/one-page-site.html).
+Para elegir las páginas de una lista «Entradas populares» o «Empieza aquí»
 marcándolas en su frontmatter, consulta
-[Destaca tu contenido más popular](/es/tutorials/highlight-popular-content.html).
+[Destacar tu contenido más popular](/es/tutorials/highlight-popular-content.html).

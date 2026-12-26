@@ -45,7 +45,7 @@ Los cinco plugins locales (`tutorials-list`, `llms-txt`, `skill-zip`,
 `heading-ids` y `table-scroll`) están en `plugins/`, la carpeta que indica `folders.plugins` en `config/app.yaml`. `llms-txt` y
 `skill-zip` generan archivos en lugar de datos y se los entregan a la compilación
 mediante el hook `getAssets` (consulta
-[Escribe tu propio plugin local](/es/tutorials/write-a-local-plugin.html)).
+[Escribir tu propio plugin local](/es/tutorials/write-a-local-plugin.html)).
 `skill-zip` lee la skill del `@nera-static/nera` instalado, así que la descarga
 siempre coincide con la CLI con la que se compila el sitio. La mayoría de los
 demás tienen su propio tutorial en esta sección, si quieres los detalles.

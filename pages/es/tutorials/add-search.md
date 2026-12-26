@@ -1,6 +1,6 @@
 ---
 layout: pages/tutorial.pug
-title: Añade una búsqueda del lado del cliente
+title: Añadir una búsqueda del lado del cliente
 slug: add-search
 lang: es
 description: Configura plugin-search para generar un índice y un campo de búsqueda que funciona.

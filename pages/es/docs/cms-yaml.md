@@ -22,7 +22,7 @@ nadie edita tu sitio en Nera Pro, no lo necesitas.
 El archivo también es opcional en Nera Pro. Sin él, Nera Pro aprende los campos
 de tus páginas; `cms.yaml` afina lo que ha aprendido. Para escribir uno paso a
 paso, sigue
-[Haz que tu sitio sea fácil de editar en Nera Pro](/es/tutorials/make-your-site-easy-to-edit.html).
+[Hacer que tu sitio sea fácil de editar en Nera Pro](/es/tutorials/make-your-site-easy-to-edit.html).
 
 El editor de Nera Pro está en inglés. Por eso esta página cita sus etiquetas tal
 como aparecen allí, por ejemplo «New page» para una página nueva.

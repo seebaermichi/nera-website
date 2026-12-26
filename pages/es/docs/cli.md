@@ -359,7 +359,7 @@ de `@nera-static/plugin-consent` (`type="text/plain"` con `data-src`, o
 `data-consent-src` en lugar de `src`) no carga nada al ver la página, así que
 `privacy-third-party` no lo notifica. Un elemento marcado con `data-consent`
 que aun así carga es lo que notifica `privacy-consent-leak`. El tutorial
-[Añade un banner de consentimiento, o ninguno](/es/tutorials/consent-banner.html)
+[Añadir un banner de consentimiento, o ninguno](/es/tutorials/consent-banner.html)
 muestra ambos casos.
 
 **Enlaces al aviso legal y a la privacidad solo en alemán e inglés.** Sin

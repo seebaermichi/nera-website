@@ -10,7 +10,7 @@ pagination_order: 16
 createdAt: 2026-12-07
 ---
 Los datos estructurados cuentan a los buscadores y a los asistentes de IA, en
-un vocabulario fijo, de qué trata una página: quién lleva el sitio, dónde está
+un vocabulario fijo, de qué trata una página: quién está detrás del sitio, dónde está
 el negocio y cuándo abre, cuándo se publicó una entrada, cuándo empieza un
 evento. `@nera-static/plugin-structured-data` los escribe al compilar como un
 bloque JSON-LD de [schema.org](https://schema.org) en el `<head>` de cada
@@ -18,7 +18,7 @@ página. Para tus visitantes nada cambia en la página. Este tutorial parte de u
 sitio creado con `nera new`; cada fragmento y cada salida de abajo provienen
 de un sitio así.
 
-## 1. Instala
+## 1. Instalar
 
 ```bash
 npx nera add structured-data
@@ -29,7 +29,7 @@ defecto, comentado, en tu sitio y publica la vista en
 `theme/views/vendor/plugin-structured-data/index.pug`. Nera detecta el plugin
 por sí solo en tu `package.json`.
 
-## 2. Configura tu origen
+## 2. Configurar tu origen
 
 Cada URL de los datos estructurados es absoluta, así que el plugin necesita el
 origen de tu sitio. Si compilas justo después de instalarlo, te lo dice:
@@ -48,10 +48,10 @@ Un sitio que ya usa `@nera-static/plugin-canonical-links` con `app_origin` en
 `config/canonical-links.yaml` puede dejarlo ahí: el plugin lo lee cuando
 `app.yaml` no tiene `origin`. [Añadir enlaces canónicos para
 SEO](/es/tutorials/canonical-links-seo.html) explica ambos. Si tu sitio se
-sirve desde un subdirectorio, `base_path` de `config/app.yaml` forma parte de
+sirve desde una subcarpeta, `base_path` de `config/app.yaml` forma parte de
 cada URL y de cada id.
 
-## 3. Inclúyelo en el `<head>`
+## 3. Incluirlo en el `<head>`
 
 El plugin calcula los datos, la vista publicada los imprime. Incluye la vista
 en el `<head>` de tu layout, en `theme/views/layouts/layout.pug`:
@@ -89,7 +89,7 @@ que la incluye. Compila de nuevo, y cada página lleva un bloque como este:
 </script>
 ```
 
-Dos nodos, en cada página: la entidad del sitio (quién lo lleva) y el
+Dos nodos, en cada página: la entidad del sitio (quién está detrás) y el
 `WebSite`. Ambos toman el `name` de `config/app.yaml` hasta que indiques otra
 cosa. Los nodos se refieren entre sí por su `@id`, que nunca cambia, así que
 `publisher` siempre se resuelve.
@@ -116,8 +116,8 @@ El plugin da datos estructurados a las páginas que existen cuando se ejecuta.
 Los plugins se ejecutan en orden alfabético, así que un plugin que añade
 páginas y va detrás llega demasiado tarde. Añade `@nera-static/plugin-tags`
 (`npx nera add tags`) y etiqueta una entrada, y sus páginas de etiqueta
-`public/tags/<tag>.html` no tienen JSON-LD en absoluto. Pon el plugin el
-último, en `config/plugin-order.yaml`:
+`public/tags/<tag>.html` no tienen JSON-LD en absoluto. Pon el plugin al
+final, en `config/plugin-order.yaml`:
 
 ```yaml:config/plugin-order.yaml
 plugin-order:
@@ -128,10 +128,10 @@ plugin-order:
 Con la siguiente compilación, las páginas de etiqueta también llevan la
 entidad y el `WebSite`. Si `end:` ya enumera plugins, como
 `plugin-canonical-links` o `plugin-feed`, añádelo a la misma lista; el orden
-entre ellos no importa. Ejecutarse el último también le permite leer la imagen
+entre ellos no importa. Ejecutarse al final también le permite leer la imagen
 Open Graph que `@nera-static/plugin-images` crea para una entrada.
 
-## 5. Describe quién lleva el sitio
+## 5. Describir quién está detrás del sitio
 
 `config/structured-data.yaml` describe la entidad del sitio. `type` es
 cualquier tipo de schema.org: `Organization` (el valor por defecto) para una
@@ -169,11 +169,11 @@ Todas las claves son opcionales. Sin `name`, la entidad toma el `name` de
 origen. `address` acepta los nombres de propiedad de schema.org, o una línea de
 texto. `opening_hours` usa la notación de schema.org: los días
 `Mo Tu We Th Fr Sa Su` como rango (`Mo-Fr`) o lista (`Mo,We,Fr`), luego las
-horas (`09:00-12:00,13:00-17:00`); también vale una lista de esas entradas.
+horas (`09:00-12:00,13:00-17:00`); también vale una lista de valores así.
 `same_as` enumera tus perfiles en otros sitios, y `properties` se copia tal cual
 en el nodo, para todo lo que las demás claves no cubren, aquí `priceRange`. Pon
 un número de teléfono entre comillas, o YAML puede leerlo como número. La
-entidad compilada:
+entidad generada:
 
 ```json:public/index.html
 "@id": "https://example.com/#entity",
@@ -203,9 +203,9 @@ entidad compilada:
 ```
 
 Para un `LocalBusiness`, la Prueba de resultados enriquecidos de Google pide
-una `image` y un `priceRange`; sin ellos muestra advertencias, que no impiden
-el resultado enriquecido. Una clave mal escrita no hace fallar la compilación:
-avisa y se ignora:
+una `image` y un `priceRange`; sin ellos muestra avisos, que no impiden
+el resultado enriquecido. Una clave mal escrita no hace fallar la compilación;
+genera un aviso y se ignora:
 
 ```text
 ⚠️ plugin-structured-data: config/structured-data.yaml: ignoring unknown key entity."nmae"
@@ -213,8 +213,8 @@ avisa y se ignora:
 
 ## 6. Entradas de blog
 
-Una página se convierte en entrada cuando su frontmatter pone `is_blog_<lang>`
-a `true`: `is_blog_en` en una página en inglés, `is_blog_de` en una en alemán.
+Una página se convierte en entrada cuando su frontmatter define `is_blog_<lang>`
+como `true`: `is_blog_en` en una página en inglés, `is_blog_de` en una en alemán.
 Marca una entrada, `pages/posts/hello-world.md`:
 
 ```markdown
@@ -255,19 +255,19 @@ La página recibe un tercer nodo, un `BlogPosting`:
 ```
 
 Las fechas se escriben en UTC con hora, porque la Prueba de resultados
-enriquecidos de Google marca una fecha sin zona horaria: un día solo pasa a ser
-medianoche UTC, y `09:30:00+02:00` pasa a ser `07:30:00Z`, el mismo instante.
+enriquecidos de Google señala una fecha sin zona horaria: un día sin hora pasa a ser
+la medianoche UTC, y `09:30:00+02:00` pasa a ser `07:30:00Z`, el mismo instante.
 Una hora sin desfase cuenta como UTC. `datePublished` sale de `date`,
 `datePublished` o `published`, `dateModified` de `updated`, `updatedAt`,
 `lastmod` o `dateModified`; si no, es igual a `datePublished`.
 
 **Dale a cada entrada un `date:`.** El plugin nunca lee `createdAt`: Nera lo
-rellena con la fecha de creación del archivo cuando el frontmatter no tiene
-ninguna, y en un servidor de compilación de CI todos los archivos se crean en
-el momento de la compilación. Una entrada con solo `createdAt:` — como en
-[Crear un blog con Nera](/es/tutorials/build-a-blog.html) — recibe un
+rellena con el momento de creación del archivo cuando el frontmatter no lo
+tiene, y en un servidor de compilación de CI todos los archivos se crean en
+el momento de la compilación. Una entrada con solo `createdAt:`, como en
+[Crear un blog con Nera](/es/tutorials/build-a-blog.html), recibe un
 `BlogPosting` sin ninguna fecha, y la compilación no dice nada. Un valor que no
-es una fecha avisa y se omite:
+es una fecha genera un aviso y se omite:
 
 ```text
 ⚠️ plugin-structured-data: /posts/bad-date.html: ignoring date "1.10.2026", expected a date like 2026-10-01 or 2026-10-01T09:30:00Z
@@ -334,7 +334,7 @@ event:
 ```
 
 A diferencia de las fechas de una entrada, las de un evento se escriben tal
-como las pones: la hora de inicio es la hora local del lugar. Pon una fecha con
+como las escribiste: la hora de inicio es la hora local del lugar. Pon una fecha con
 hora entre comillas, como arriba; sin ellas, YAML la convierte en un instante,
 que se escribe en UTC sin tu desfase. `name` y `description` salen de la
 página salvo que el mapa los defina, y cualquier otra clave, como
@@ -344,16 +344,16 @@ postal.
 
 ## 8. Migas de pan
 
-Unas migas de pan muestran a los buscadores dónde está una página dentro de tu
+Las migas de pan muestran a los buscadores dónde está una página dentro de tu
 sitio. Actívalas en `config/structured-data.yaml`:
 
 ```yaml:config/structured-data.yaml
 breadcrumbs: true
 ```
 
-El recorrido es la página índice de cada carpeta por encima de la página, de
+El recorrido es la página de índice de cada carpeta por encima de la página, de
 arriba abajo, y luego la página misma, cada una nombrada por su `title`. Con un
-`pages/posts/index.md` titulado "Blog", la entrada recibe:
+`pages/posts/index.md` titulado «Blog», la entrada recibe:
 
 ```json:public/posts/hello-world.html
 "@id": "https://example.com/posts/hello-world.html#breadcrumbs",
@@ -376,11 +376,11 @@ arriba abajo, y luego la página misma, cada una nombrada por su `title`. Con un
 }]
 ```
 
-Una carpeta sin página índice, o con una sin `layout` o `title`, se omite. Un
+Una carpeta sin página de índice, o con una sin `layout` o `title`, se omite. Un
 recorrido de menos de dos elementos, como el de la página de inicio, se deja
 fuera, porque Google exige al menos dos.
 
-## 9. Cambia una sola página
+## 9. Cambiar una sola página
 
 El frontmatter de una página puede cambiar su propio nodo con
 `structured_data`. En una entrada, las claves se fusionan sobre el
@@ -416,11 +416,11 @@ y `WebSite` incluidos, por ejemplo en la página de privacidad.
 
 ## 10. Sitios multilingües
 
-Cada nodo lleva el idioma de la página: su `lang`, si no, `lang` de
-`config/app.yaml`. Una entrada en alemán pone `lang: de` e `is_blog_de: true`,
+Cada nodo lleva el idioma de la página: su `lang` o, si no lo tiene, el `lang` de
+`config/app.yaml`. Una entrada en alemán define `lang: de` e `is_blog_de: true`,
 y su `WebSite` y su `BlogPosting` dicen `"inLanguage": "de"`. Los textos de la
 entidad (`name`, `description`, `url`, `logo`, `image`, `email`, `telephone`,
-cada valor de `address`, cada entrada de `area_served`) y `website.name` pueden
+cada valor de `address`, cada elemento de `area_served`) y `website.name` pueden
 ser un mapa por idioma:
 
 ```yaml:config/structured-data.yaml
@@ -435,13 +435,13 @@ Un idioma que falta en el mapa recurre al `lang` del sitio. Las migas de pan de
 una página en alemán empiezan en `/de/index.html`, nunca en la página de inicio
 en inglés.
 
-## 11. Comprueba el resultado
+## 11. Comprobar el resultado
 
-`nera build --check` (o `npm run check` en un sitio de `nera new`) ejecuta la
-regla de salida `seo-jsonld` sobre las páginas compiladas. Detecta un bloque
+`nera build --check` (o `npm run check` en un sitio creado con `nera new`) ejecuta la
+regla de salida `seo-jsonld` sobre las páginas generadas. Detecta un bloque
 vacío, que no es JSON válido o que no tiene `@context`; los buscadores ignoran
-un bloque así por completo. El bloque del plugin siempre pasa; la regla está
-para un bloque que escribes a mano en un layout, como este sin `@context`:
+un bloque así por completo. El bloque del plugin siempre pasa; la regla existe
+para un bloque que escribas a mano en un layout, como este sin `@context`:
 
 ```pug
 script(type='application/ld+json').
@@ -463,6 +463,6 @@ página desplegada, o pega su JSON-LD:
   de Google muestra a qué resultados enriquecidos puede optar una página y qué
   campos obligatorios o recomendados faltan.
 
-Eso son datos estructurados para todo el sitio. A continuación, los enlaces
+Con esto, todo el sitio tiene datos estructurados. A continuación, los enlaces
 canónicos y el sitemap leen el mismo `origin` y `base_path`: consulta [Añadir
 enlaces canónicos para SEO](/es/tutorials/canonical-links-seo.html).

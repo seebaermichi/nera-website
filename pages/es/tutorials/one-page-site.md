@@ -1,6 +1,6 @@
 ---
 layout: pages/tutorial.pug
-title: Construye un sitio de una sola página
+title: Construir un sitio de una sola página
 slug: one-page-site
 lang: es
 description: Una única landing page con scroll, hecha con un archivo Markdown por sección, con navegación interna, un formulario de contacto mailto y enlaces sociales en el pie.
@@ -665,7 +665,7 @@ varios lugares o en un punto concreto de un layout.
 - [Datos estructurados para buscadores](/es/tutorials/structured-data.html)
   dice a los buscadores quién está detrás de la página: tu negocio, su dirección y su
   horario.
-- [Construye una navegación con estados activos](/es/tutorials/custom-navigation.html)
+- [Construir una navegación con estados activos](/es/tutorials/custom-navigation.html)
   añade un menú principal cuando la única página se convierta en unas cuantas.
 - [Cómo está construido este sitio web](/es/tutorials/how-this-site-is-built.html)
   muestra un sitio Nera completo con sus plugins trabajando juntos.

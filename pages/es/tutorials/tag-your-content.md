@@ -1,6 +1,6 @@
 ---
 layout: pages/tutorial.pug
-title: Etiqueta tu contenido y obtén páginas temáticas gratis
+title: Etiquetar tu contenido y obtener páginas temáticas gratis
 slug: tag-your-content
 lang: es
 description: Añade etiquetas a las páginas con plugin-tags y obtén páginas de resumen de etiquetas y una nube de etiquetas generadas automáticamente.
@@ -9,19 +9,19 @@ tags: plugins, tags
 pagination_order: 3
 createdAt: 2026-07-19
 ---
-`@nera-static/plugin-tags` lee un campo `tags:` de tu frontmatter y luego construye
+`@nera-static/plugin-tags` lee un campo `tags:` de tu frontmatter y después genera
 automáticamente una página de resumen navegable para cada etiqueta.
 
-## 1. Instala y publica las plantillas
+## 1. Instalar y publicar las plantillas
 
 ```bash
 npx nera add tags
 ```
 
-`nera add` instala el paquete, copia su `config/tags.yaml` predeterminado a tu
+`nera add` instala el paquete, copia su `config/tags.yaml` por defecto a tu
 sitio y publica las plantillas en `theme/views/vendor/plugin-tags/`.
 
-## 2. Etiqueta algunas páginas
+## 2. Etiquetar algunas páginas
 
 Añade un valor `tags` separado por comas al frontmatter de cualquier página:
 
@@ -33,13 +33,13 @@ tags: plugins, search
 ---
 ```
 
-Las etiquetas se convierten en slugs y se normalizan a minúsculas, así que `Web Dev`, `web dev` y `WEB DEV` apuntan todas a
-una página en `/tags/web-dev.html`.
+Las etiquetas se convierten en slugs y se normalizan a minúsculas, así que `Web Dev`, `web dev` y `WEB DEV` llevan todas a
+una sola página en `/tags/web-dev.html`.
 
-## 3. Configura
+## 3. Configurar
 
 `config/tags.yaml`, el archivo que copió `nera add`, pone cada clave en su valor
-predeterminado, así que no cambia nada hasta que lo edites; las claves comentadas
+por defecto, así que no cambia nada hasta que lo edites; las claves comentadas
 en él son ejemplos. Estas son las cuatro primeras:
 
 ```yaml
@@ -67,17 +67,17 @@ block content
     include ../vendor/plugin-tags/pages/tag-overview
 ```
 
-## 4. Muestra las etiquetas en una página
+## 4. Mostrar las etiquetas en una página
 
 El plugin da a cada página una lista `meta.tagLinks`. Incluye el partial publicado en
-el layout de tu artículo:
+el layout de tus entradas:
 
 ```pug
 if meta.tagLinks
   include ../vendor/plugin-tags/partials/tag-links
 ```
 
-Y para una nube global del sitio, `app.tagCloud` impulsa el partial `tag-cloud`:
+Y para una nube global del sitio, `app.tagCloud` alimenta el partial `tag-cloud`:
 
 ```pug
 if app.tagCloud
@@ -87,8 +87,8 @@ if app.tagCloud
 ## 5. Etiquetas por idioma (opcional)
 
 Por defecto todas las etiquetas viven en un único espacio de nombres, así que un
-sitio multilingüe mezcla todos los idiomas en una sola página de resumen. Con
-`group_by_lang` cada idioma recibe las suyas:
+sitio multilingüe mezcla todos los idiomas en una sola página de resumen. Activa
+`group_by_lang` para que cada idioma tenga la suya:
 
 ```yaml
 group_by_lang: true
@@ -104,24 +104,25 @@ todo el `tag_overview_path`. Con `tag_overview_path: '/tutorials/tags'` obtienes
 ```
 
 El idioma por defecto se queda sin prefijo, que es lo que quieres cuando se sirve
-desde la raíz. Si cada idioma vive en su propio directorio, pon
+desde la raíz. Si cada idioma está en su propia carpeta, pon
 `prefix_default_lang: true` para que también reciba un segmento. Las páginas sin
 `meta.lang` caen en el idioma por defecto en lugar de formar un grupo aparte, así
 que un sitio monolingüe no cambia en nada.
 
-Los chips y la nube se ajustan solos: `meta.tagLinks` enlaza dentro del idioma de
-la página, y cada página recibe un `meta.tagCloud` acotado a ella. Un detalle:
-`app.tagCloud` sigue existiendo, pero con la agrupación activa contiene la nube
-del idioma *por defecto*. Sirve como comprobación, no para renderizar: una página
-en alemán mostraría etiquetas en inglés. La plantilla `tag-cloud` incluida ya
-prefiere `meta.tagCloud` y recurre a `app.tagCloud`, así que usa la plantilla en
-lugar de iterar por tu cuenta. `app.tagCloudByLang` contiene todos los idiomas,
-indexados por código.
+Los chips y las nubes se ajustan solos: `meta.tagLinks` enlaza dentro del idioma de
+la página, y cada página recibe un `meta.tagCloud` limitado a su idioma. Atención a un
+detalle: `app.tagCloud` sigue existiendo, pero con la agrupación activa contiene la nube
+del idioma *por defecto*. Usarlo como condición está bien; leerlo directamente para
+renderizar una nube no, porque una página en alemán mostraría etiquetas en inglés.
+El partial `tag-cloud` del paquete ya prefiere `meta.tagCloud` y recurre a
+`app.tagCloud` como respaldo, así que usa el partial en lugar de iterar por tu cuenta.
+`app.tagCloudByLang` contiene todos los idiomas, con el código como clave, por si
+los necesitas todos a la vez.
 
 Las páginas de resumen generadas también llevan su propio `meta.lang`, de modo que
-`t()` dentro del layout de resumen resuelve en el idioma de esa página.
+`t()` dentro del layout de resumen se resuelve en el idioma de esa página.
 
-Renderiza, y ahora cada etiqueta tiene su propia página — sin mantenimiento manual de índices. El
+Renderiza, y ahora cada etiqueta tiene su propia página, sin mantener ningún índice a mano. El
 tutorial que estás leyendo está etiquetado de esta manera; los chips de arriba enlazan a las páginas de
 etiquetas generadas. Este sitio funciona con `group_by_lang: true`, así que esos
 chips llevan a las páginas de etiquetas del idioma que estés leyendo.

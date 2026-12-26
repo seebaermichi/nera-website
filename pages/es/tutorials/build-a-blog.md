@@ -207,12 +207,12 @@ tu configuración y esta carpeta se conservan. `npx nera-simple-page-list --forc
 sobrescribe la carpeta con la plantilla del paquete y descarta tus cambios.
 
 ¿Prefieres escribir la lista tú mismo? Mira
-[Escribe tu propio plugin local](/es/tutorials/write-a-local-plugin.html).
+[Escribir tu propio plugin local](/es/tutorials/write-a-local-plugin.html).
 
 ## 4. Hacerlo crecer
 
 - **Etiquetas:** añade `tags:` a las entradas y obtén una página por etiqueta con
-  [Etiqueta tu contenido](/es/tutorials/tag-your-content.html).
+  [Etiquetar tu contenido](/es/tutorials/tag-your-content.html).
 - **Enlaces anterior/siguiente:** enlaza cada entrada con sus vecinas en
   `pages/posts/` con
   [Añadir enlaces anterior/siguiente entre páginas](/es/tutorials/prev-next-pagination.html).

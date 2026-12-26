@@ -18,7 +18,7 @@
   description:
       en: Adds a consent banner and settings dialog, and keeps scripts and embeds inert until the visitor agrees — or just an info notice when nothing needs consent.
       de: Fügt ein Consent-Banner und einen Einstellungsdialog hinzu und hält Skripte und Einbettungen inaktiv, bis Besucher zustimmen — oder nur einen Hinweis, wenn nichts eine Einwilligung braucht.
-      es: Añade un banner de consentimiento y un diálogo de ajustes, y mantiene inactivos los scripts y el contenido incrustado hasta que el visitante acepte, o muestra solo un aviso informativo cuando nada requiere consentimiento.
+      es: Añade un banner de consentimiento y un diálogo de ajustes, y mantiene inactivos los scripts y el contenido insertado hasta que el visitante acepte, o muestra solo un aviso informativo cuando nada requiere consentimiento.
   url: https://github.com/seebaermichi/nera-plugin-consent
 - name: Contact form
   package: '@nera-static/plugin-contact-form'

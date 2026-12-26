@@ -28,7 +28,7 @@ formularios. En concreto, **no**:
 - utiliza analítica, píxeles de seguimiento ni publicidad
 - escribe en `localStorage` ni en `sessionStorage`
 - carga nada de terceros: sin CDN, sin fuentes externas, sin vídeos ni mapas
-  incrustados
+  insertados
 
 Las fuentes se sirven desde este dominio y no desde un CDN de fuentes, así
 que mostrar una página no revela tu dirección IP a terceros.

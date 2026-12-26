@@ -3,29 +3,29 @@ layout: pages/tutorial.pug
 title: Usar y personalizar un tema
 slug: use-a-theme
 lang: es
-description: Arranca un sitio a partir de un tema instalable, cambia sus colores, su CSS y su marcado archivo por archivo, sigue recibiendo las actualizaciones del tema a través de npm y cambia un blog entre los cuatro temas de blog.
-keywords: nera tema, theme-business, theme-blog, theme-stack, theme-ansitz, theme-umwege, cambiar de tema, sobrescribir tema, tema hijo, design tokens, css propio, nera update, theme-shadowed
+description: Crea un sitio a partir de un tema instalable, cambia sus colores, su CSS y su marcado archivo por archivo, sigue recibiendo las actualizaciones del tema a través de npm y cambia un blog entre los cuatro temas de blog.
+keywords: nera tema, theme-business, theme-blog, theme-stack, theme-ansitz, theme-umwege, cambiar de tema, sobrescribir tema, tema hijo, tokens de diseño, css propio, nera update, theme-shadowed
 tags: themes, getting-started
 pagination_order: 14
 createdAt: 2026-11-22
 ---
 Un tema de Nera es un paquete npm: layouts, tipos de página, partials, una
-hoja de estilos y un conjunto de design tokens. Tu sitio no lo copia. Instala
+hoja de estilos y un conjunto de tokens de diseño. Tu sitio no lo copia. Instala
 el paquete y pone un archivo propio a su lado solo donde quiere algo
 distinto. Todos los demás archivos siguen viniendo del paquete, así que
 `npm update` sigue trayendo las correcciones del tema, como un tema hijo en
 WordPress.
 
-Este tutorial usa `@nera-static/theme-business`, el tema de los kits de
-inicio business y portfolio. Cambias un color, añades unas reglas CSS,
+Este tutorial usa `@nera-static/theme-business`, el tema de los
+starters business y portfolio. Cambias un color, añades unas reglas CSS,
 sustituyes un partial, actualizas el tema y añades un tema a un sitio que no
-tiene ninguno. Después, un blog cambia entre los cuatro temas de blog. Cada
-comando y cada salida de abajo se ejecutó en un sitio recién creado con
+tiene ninguno. Después, un blog cambia entre los cuatro temas de blog. Todos
+los comandos y las salidas de abajo se obtuvieron en un sitio recién creado con
 theme-business 3.0.0, `@nera-static/nera` 1.33.0 y `@nera-static/core`
 4.21.0; la sección 9, en un blog creado con `--starter blog` con theme-blog
 3.0.0, theme-stack 3.0.0, theme-ansitz 1.1.0 y theme-umwege 1.1.1.
 
-## 1. Arrancar un sitio con un tema
+## 1. Crear un sitio con un tema
 
 ```bash
 npx @nera-static/nera new my-site --theme business
@@ -60,7 +60,7 @@ recibe ningún layout propio: `theme/` contiene solo carpetas vacías
 en `node_modules/`.
 
 ¿Quieres también páginas de ejemplo para servicios, horario y contacto? El
-kit de inicio business trae el mismo tema con ellas en su look por defecto,
+starter business trae el mismo tema con ellas en su look por defecto,
 Plain: `npx @nera-static/nera new my-site --starter business --variant plain`,
 o pulsa Enter en su pregunta «Which look?». Sus otros looks usan otros temas
 (consulta [starter kits](/es/docs/cli.html#starter-kits)).
@@ -82,7 +82,7 @@ public/imprint.html
 0 error(s), 3 warning(s)
 ```
 
-Los tres avisos vienen de las páginas generadas, no del tema:
+Los tres avisos vienen de las páginas del sitio recién creado, no del tema:
 
 -   El tema renderiza el `title` de la página como su único `<h1>`, así que
     el Markdown de una página empieza en `##`. Borra las líneas
@@ -110,27 +110,27 @@ El pie de página ahora contiene:
 <nav class="site-footer__legal" aria-label="Legal"><a href="/imprint.html">Imprint</a><a href="/privacy.html">Privacy</a></nav>
 ```
 
-Sustituye las dos páginas de marcador por tus propios textos antes de
+Sustituye las dos páginas de marcador de posición por tus propios textos antes de
 publicar.
 
 ## 3. Cómo se reparten el trabajo el tema y tu sitio
 
-Nera busca cada vista y cada asset en dos sitios, primero en tu sitio:
+Nera busca cada vista y cada recurso en dos lugares, primero en tu sitio:
 
 | qué | tu sitio | el paquete del tema |
 |---|---|---|
 | vistas | `theme/views/<path>` | `node_modules/@nera-static/theme-business/views/<path>` |
-| assets | `theme/assets/<path>` | `node_modules/@nera-static/theme-business/assets/<path>` |
+| recursos | `theme/assets/<path>` | `node_modules/@nera-static/theme-business/assets/<path>` |
 | ajustes | `config/theme.yaml` | el `config/theme.yaml` del paquete |
 
-Un archivo de tu sitio gana al archivo del tema **en la misma ruta**, y solo
-a ese archivo. Todo lo que no sobrescribes viene del paquete. Los assets se
-copian primero los del tema y después los de tu sitio, así que `public/`
-acaba con ambos, y los tuyos por encima. Tu `config/theme.yaml` se combina
-clave por clave con los valores por defecto del tema: solo indicas lo que
-cambias (las listas como `footer_links` se sustituyen enteras).
+Un archivo de tu sitio tiene prioridad sobre el archivo del tema **de la misma
+ruta**, y solo sobre ese archivo. Todo lo que no sobrescribes viene del paquete.
+Los recursos se copian en orden, primero los del tema y después los de tu sitio,
+así que `public/` acaba con ambos, y con los tuyos por encima. Tu
+`config/theme.yaml` se fusiona clave por clave sobre los valores por defecto del
+tema: solo indicas lo que cambias (las listas como `footer_links` se sustituyen enteras).
 
-El README del tema tiene una tabla de qué cambiar dónde. De lo más barato a
+El README del tema tiene una tabla que dice qué cambiar y dónde. De lo más barato a
 lo más caro:
 
 | para cambiar | haz esto | sigues recibiendo actualizaciones del tema para |
@@ -184,8 +184,8 @@ tocado:
 
 Mantén el contraste cuando cambies colores: el acento es texto sobre el fondo
 de la página y sobre el color de superficie, y el fondo de los botones.
-`#1c5f74` alcanza 7,1:1 sobre el fondo, 6,6:1 sobre el color de superficie y
-7,1:1 bajo el texto blanco de los botones, todos por encima del 4,5:1 que pide
+`#1c5f74` alcanza 7.1:1 sobre el fondo, 6.6:1 sobre el color de superficie y
+7.1:1 bajo el texto blanco de los botones, todos por encima del 4.5:1 que pide
 WCAG. El README del tema enumera cada token y cada par de colores que
 comprueba.
 
@@ -214,7 +214,7 @@ extra_css:
 ```
 
 El tema la enlaza después de su propia hoja de estilos y del `<style>` de los
-tokens, así que tus reglas ganan:
+tokens, así que tus reglas tienen prioridad:
 
 ```html
 <link rel="stylesheet" href="/css/theme.css">
@@ -228,14 +228,14 @@ tokens, así que tus reglas ganan:
 `custom.css` (de tu sitio). Usa los tokens (`var(--theme-color-accent)`) en
 lugar de valores de color copiados, para que un cambio de la sección 4 llegue
 también a tus reglas. El tema enumera sus nombres de clase públicos en su
-README; esos son los que se mantienen estables entre versiones minor y patch.
+README; esos son los que se mantienen estables entre versiones menores y de parche.
 
 No sobrescribas `theme/assets/css/theme.css` en sí: tu copia sustituiría
 toda la hoja de estilos del tema, y sus correcciones dejarían de llegarte.
 
 ## 6. Sobrescribir un partial
 
-Ahora cambia el marcado. El encabezado de cada página excepto la portada
+Ahora cambia el marcado. La cabecera de todas las páginas, excepto la página de inicio,
 está en el partial `partials/page-header.pug`. Cópialo del paquete a la misma
 ruta en tu sitio:
 
@@ -275,7 +275,7 @@ description: Who we are and how we bake
 We bake every loaf by hand.
 ```
 
-`npx nera build` renderiza `public/about.html` con tu encabezado:
+`npx nera build` renderiza `public/about.html` con tu cabecera:
 
 ```html
 <header class="page__header">
@@ -287,9 +287,9 @@ We bake every loaf by hand.
 
 Una página sin `kicker` se renderiza como antes. Todas las demás vistas, el
 layout, el pie de página, los tipos de página, siguen viniendo del paquete:
-has asumido un archivo, no el tema.
+te has hecho cargo de un archivo, no del tema.
 
-Un tema a menudo te prepara esos sitios. theme-business trae partials vacíos,
+Un tema a menudo te prepara esos lugares. theme-business trae partials vacíos,
 sus *seams* (costuras), para la salida de los plugins:
 `partials/head-extra.pug` al final del `<head>`, `partials/nav-main.pug` en la
 navegación de la cabecera, `partials/footer-extra.pug` en el pie de página y
@@ -312,8 +312,8 @@ npx nera update
 
 `nera update` ejecuta `npm update` para cada paquete `@nera-static/` de
 `package.json`, el tema incluido. Como `npm update`, se queda dentro del
-rango de cada paquete, así que nunca se instala a tus espaldas una versión
-major nueva del tema. `npm ls` muestra la versión que tienes:
+rango de cada paquete, así que nunca se instala a tus espaldas una nueva
+versión mayor del tema. `npm ls` muestra la versión que tienes:
 
 ```bash
 npm ls @nera-static/theme-business
@@ -353,13 +353,13 @@ diff node_modules/@nera-static/theme-business/views/partials/page-header.pug the
 
 Aquí las únicas diferencias son las tuyas. El tema sigue el versionado
 semántico en sus rutas de vistas, tokens, ajustes y clases públicas: una
-versión minor o patch mantiene tus sobrescrituras funcionando, y una major
+versión menor o de parche mantiene tus sobrescrituras funcionando, y una mayor
 dice en su CHANGELOG qué cambiar. Cuantos menos archivos sobrescribas, menos
 hay que comparar.
 
 ## 8. Añadir un tema a un sitio existente
 
-Un sitio creado sin `--theme` tiene su propio layout, generado por
+Un sitio creado sin `--theme` tiene su propio layout, creado por
 `nera new`. Instala el tema y nómbralo en `config/app.yaml`:
 
 ```bash
@@ -370,7 +370,7 @@ npm install @nera-static/theme-business
 theme: business
 ```
 
-`nera validate` señala entonces las dos vistas generadas que estorban:
+`nera validate` señala entonces las dos vistas del sitio recién creado que estorban:
 
 ```text
 theme/views/layouts/layout.pug
@@ -382,7 +382,7 @@ theme/views/pages/default.pug
 ```
 
 Tienen las mismas rutas que dos de las vistas del tema, así que por la regla
-de la sección 3 ganarían ellas, y el tema nunca se vería. Su primera línea,
+de la sección 3 tendrían prioridad, y el tema nunca se vería. Su primera línea,
 `//- nera:scaffold-default`, las marca como archivos de inicio sin tocar.
 Bórralas:
 
@@ -404,14 +404,14 @@ Una página se renderiza con el tipo de página del tema del mismo nombre que
 su `layout`. theme-business tiene `pages/home.pug`, `default.pug`,
 `contact.pug`, `list.pug` y `gallery.pug`; una página cuyo `layout` nombra
 una vista que no tienen ni tu sitio ni el tema falla en `nera validate` con
-`layout-unresolved`, que nombra los dos sitios donde buscó.
+`layout-unresolved`, que nombra los dos lugares donde buscó.
 
 ## 9. Cambiar entre los temas de blog
 
 Hay cuatro temas hechos para blogs: `@nera-static/theme-blog` («Plain»),
 `theme-stack` para código, `theme-ansitz` para fotografías y `theme-umwege`
 para viajes. La [página de temas](/es/themes/index.html) muestra cada uno con
-una captura y una demo con las entradas de ejemplo de su kit de inicio. Los
+una captura y una demo con las entradas de ejemplo de su starter. Los
 cuatro comparten un contrato, así que un blog escrito para uno se renderiza en
 cualquiera de los otros. Crea uno con el blog sencillo:
 
@@ -457,8 +457,8 @@ npx nera build --check
 ✓ No problems found.
 ```
 
-Las mismas páginas, el mismo `config/theme.yaml` y cada archivo que el kit de
-inicio puso en `theme/` se renderizan ahora en Stack. `theme: ansitz` y
+Las mismas páginas, el mismo `config/theme.yaml` y cada archivo que el
+starter puso en `theme/` se renderizan ahora en Stack. `theme: ansitz` y
 `theme: umwege` (tras
 `npm install @nera-static/theme-ansitz @nera-static/theme-umwege`) compilan
 igual de limpios. Cuando hayas elegido, quita los paquetes que ya no usas:
@@ -469,19 +469,19 @@ página:
 
 -   `location` e `image_note` aparecen en Ansitz (las dos) y en Umwege
     (`location`); Plain y Stack no muestran ninguna. Dale a la entrada
-    `pages/posts/tags.md` del kit de inicio un `location: Berlin`, y su página
+    `pages/posts/tags.md` del starter un `location: Berlin`, y su página
     lleva `<p class="post__location">` con Ansitz y Umwege y nada con Plain y
     Stack, con una compilación limpia en los cuatro.
--   `blog.highlight_tag` es una lista en la portada en Plain, Ansitz y Umwege;
+-   `blog.highlight_tag` es una lista en la página de inicio en Plain, Ansitz y Umwege;
     Stack no renderiza nada para ella. `blog.featured_series` es un bloque en
-    la portada en Plain, Stack y Ansitz; Umwege no renderiza nada para él.
+    la página de inicio en Plain, Stack y Ansitz; Umwege no renderiza nada para él.
 
-`blog.home_posts` cuenta las entradas que la portada lista **después** de su
-gran apertura, que nunca cuenta: el «Latest post» en Plain y Stack, la tarjeta
+`blog.home_posts` cuenta las entradas que la página de inicio lista **después** de su
+gran apertura, que nunca se cuenta: el «Latest post» en Plain y Stack, la tarjeta
 de embarque en Umwege (en ambos casos la entrada más reciente) y el hero en
 Ansitz (la entrada más reciente con `image`). Cada tema tiene un valor por
-defecto que llena su propia retícula (Plain 9, Stack 6, Ansitz y Umwege 7).
-Fíjalo en tu `config/theme.yaml` y vale para el tema que uses: con
+defecto que llena su propia cuadrícula (Plain 9, Stack 6, Ansitz y Umwege 7).
+Defínelo en tu `config/theme.yaml` y se aplica al tema que uses: con
 `home_posts: 2`, «Recent posts» lista dos entradas en los cuatro.
 
 Dos cosas merecen una mirada al cambiar:
@@ -489,11 +489,11 @@ Dos cosas merecen una mirada al cambiar:
 -   **Los tokens** son de cada tema. Los ocho tokens de color (`bg`,
     `surface`, `text`, `muted`, `accent`, `accent_text`, `border`, `focus`)
     existen en los cuatro, así que tus colores pasan al nuevo tema, pero se
-    eligieron para otro aspecto: quítalos o vuelve a comprobar su contraste
+    eligieron para otro look: quítalos o vuelve a comprobar su contraste
     (sección 4). Stack y Umwege tienen algunos tokens propios (`night`,
     `night_text`, `night_muted` y `highlight` en Stack, `sun`, `coral` y `sky` en Umwege).
--   **Tus archivos en `theme/views/`** se quedan y ganan sobre cualquier tema.
-    Los seams del kit de inicio (`partials/post-media.pug`, `tag-cloud.pug` y
+-   **Tus archivos en `theme/views/`** se quedan y tienen prioridad sobre cualquier tema.
+    Los seams del starter (`partials/post-media.pug`, `tag-cloud.pug` y
     los demás), su tipo de página de búsqueda `pages/search.pug` y sus copias
     de vendor se renderizaron sin cambios con los cuatro temas. Una
     sobrescritura de una vista propia del tema, como el `page-header.pug` de
@@ -503,7 +503,7 @@ Dos cosas merecen una mirada al cambiar:
 Stack, Ansitz y Umwege son más anchos que Plain; sus README recomiendan
 `widths` más anchos para `@nera-static/plugin-images` en `config/images.yaml`.
 
-## 10. Crea tu propio tema
+## 10. Crear tu propio tema
 
 Un tema propio es un paquete npm con la misma estructura: `views/`,
 `assets/` y `config/theme.yaml`. `@nera-static/theme-example` es el más
@@ -514,11 +514,11 @@ encontrarlo y los seams que permiten a un sitio ampliarlo sin hacer un fork.
 theme-business muestra las mismas ideas a tamaño completo: tokens, seams y un
 contrato documentado.
 
-## Siguiente
+## Siguientes pasos
 
 El [README de theme-business](https://github.com/seebaermichi/nera-theme-business#readme)
 tiene cada token, ajuste, seam y clase pública. Los tutoriales de plugins,
-como [Construye una navegación con estados activos](/es/tutorials/custom-navigation.html),
+como [Construir una navegación con estados activos](/es/tutorials/custom-navigation.html),
 muestran cómo publicar las plantillas de un plugin; con theme-business las
 incluyes desde un seam, como muestra su README para cada plugin que admite.
 Los README de

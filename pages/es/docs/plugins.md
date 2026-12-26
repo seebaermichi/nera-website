@@ -37,7 +37,7 @@ es una biblioteca auxiliar, no un plugin, y se omite.)
 Un plugin para un solo sitio no necesita paquete: ponlo en
 `src/plugins/<name>/index.js`, o indica otra carpeta con `folders.plugins` en
 `config/app.yaml`. Consulta
-[Escribe tu propio plugin local](/es/tutorials/write-a-local-plugin.html).
+[Escribir tu propio plugin local](/es/tutorials/write-a-local-plugin.html).
 
 ## El contrato de hooks
 

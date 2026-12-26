@@ -1,6 +1,6 @@
 ---
 layout: pages/tutorial.pug
-title: Añade un banner de consentimiento, o ninguno, con plugin-consent
+title: Añadir un banner de consentimiento, o ninguno, con plugin-consent
 slug: consent-banner
 lang: es
 description: Averigua si tu sitio necesita siquiera un banner de consentimiento y, con plugin-consent, carga un vídeo de YouTube y un script de analítica solo después de que el visitante dé su consentimiento.

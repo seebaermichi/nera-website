@@ -1,6 +1,6 @@
 ---
 layout: pages/tutorial.pug
-title: Construye una navegación con estados activos
+title: Construir una navegación con estados activos
 slug: custom-navigation
 lang: es
 description: Usa plugin-navigation para renderizar un menú de cabecera y pie de página, con la página actual resaltada.
