@@ -13,7 +13,7 @@ verified_with:
     nera: 1.40.0
     plugin-one-page: 3.1.0
     plugin-page-navigation: 2.6.0
-    plugin-contact-form: 2.0.1
+    plugin-contact-form: 2.1.0
     plugin-social-media-links: 3.0.0
     starter-business: 2.1.1
     validate: 1.17.0
