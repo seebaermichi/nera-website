@@ -11,7 +11,7 @@ createdAt: 2026-12-07
 verified_on: 2026-12-27
 verified_with:
     nera: 1.39.0
-    plugin-feed: 1.1.0
+    plugin-feed: 1.3.0
 ---
 A feed lets readers follow your blog in a feed reader without visiting the site.
 `@nera-static/plugin-feed` writes it at build time: an Atom feed by default,

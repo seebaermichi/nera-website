@@ -11,7 +11,7 @@ createdAt: 2026-07-13
 verified_on: 2026-12-27
 verified_with:
     nera: 1.39.0
-    plugin-canonical-links: 2.3.0
+    plugin-canonical-links: 2.4.0
     plugin-code-blocks: 2.0.0
     plugin-link-attributes: 3.2.0
     plugin-navigation: 3.2.0
