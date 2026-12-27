@@ -111,8 +111,8 @@ npm run validate          # nera validate: Layouts, Includes, Frontmatter
 npm run build -- --check  # nera build --check
 ```
 
-`--check` untersucht das gebaute `public/` auf Probleme bei Barrierefreiheit,
-Datenschutz und Impressum und meldet, was es findet. Die Funde sind Warnungen;
+`--check` untersucht das gebaute `public/` auf kaputte Links und auf Probleme bei
+Barrierefreiheit, Datenschutz und Impressum und meldet, was es findet. Die Funde sind Warnungen;
 den Lauf lassen sie nur bei einer Regel scheitern, die `config/validate.yaml` zum
 Fehler hochstuft.
 

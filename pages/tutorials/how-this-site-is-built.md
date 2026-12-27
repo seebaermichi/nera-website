@@ -10,7 +10,7 @@ pagination_order: 13
 createdAt: 2026-07-13
 verified_on: 2026-12-27
 verified_with:
-    nera: 1.38.0
+    nera: 1.39.0
     plugin-canonical-links: 2.3.0
     plugin-code-blocks: 2.0.0
     plugin-link-attributes: 3.2.0
@@ -118,8 +118,8 @@ npm run validate          # nera validate: layouts, includes, frontmatter
 npm run build -- --check  # nera build --check
 ```
 
-`--check` looks at the built `public/` for accessibility, privacy and
-legal-notice problems and reports what it finds. Findings are warnings, so they
+`--check` looks at the built `public/` for broken links and for
+accessibility, privacy and legal-notice problems and reports what it finds. Findings are warnings, so they
 fail the run only for a rule that `config/validate.yaml` promotes to an error.
 
 A push to `main` then runs [`.github/workflows/deploy.yml`](https://github.com/seebaermichi/nera-website/blob/main/.github/workflows/deploy.yml): `npm ci`,
