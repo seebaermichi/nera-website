@@ -108,9 +108,9 @@ if app.tutorials && app.tutorials.length
 ## Hand over a file with `getAssets`
 
 Now publish the same list as `/tutorials.json`. Writing it into `public/` from a
-hook does not work: plugins run *before* core deletes and re-creates `public/`,
-so the file is gone by the end of the build. Write it into
-`.nera-cache/tutorials-list/` instead (`nera new` puts `.nera-cache` in
+hook does not work: plugins run *before* core replaces `public/` and removes
+what the build did not produce, so the file is gone by the end of the build.
+Write it into `.nera-cache/tutorials-list/` instead (`nera new` puts `.nera-cache` in
 `.gitignore`) and return it from `getAssets`. Add this to the same file:
 
 ```js

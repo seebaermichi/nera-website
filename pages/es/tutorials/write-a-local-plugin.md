@@ -105,8 +105,9 @@ if app.tutorials && app.tutorials.length
 ## Entregar un archivo con `getAssets`
 
 Ahora publica la misma lista como `/tutorials.json`. Escribirla en `public/` desde
-un hook no funciona: los plugins se ejecutan *antes* de que core borre y vuelva a
-crear `public/`, así que el archivo ya no existe al final de la compilación. Escríbela mejor en
+un hook no funciona: los plugins se ejecutan *antes* de que core reemplace
+`public/` y elimine lo que la compilación no ha producido, así que el archivo ya no
+existe al final de la compilación. Escríbela mejor en
 `.nera-cache/tutorials-list/` (`nera new` añade `.nera-cache` al `.gitignore`) y
 devuélvela desde `getAssets`. Añade esto al mismo archivo:
 

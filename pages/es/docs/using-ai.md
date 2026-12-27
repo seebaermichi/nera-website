@@ -23,7 +23,7 @@ Un sitio creado con `npx @nera-static/nera new` (desde `@nera-static/nera`
   Copilot, Gemini CLI y otros asistentes. Explica qué es Nera (y que no es
   Eleventy, Hugo, Astro ni Jekyll), describe las carpetas, enumera los
   comandos, señala las trampas habituales (una página necesita `layout`, las
-  URL terminan en `.html`, `public/` se borra en cada compilación) y pide
+  URL terminan en `.html`, `public/` se reemplaza en cada compilación) y pide
   buscar en el catálogo de plugins antes de escribir una función. Desde la
   1.8.0 también enlaza la documentación de Nera para IA (ver más abajo).
 - **`CLAUDE.md`**: una línea, `@AGENTS.md`, para que Claude Code cargue el

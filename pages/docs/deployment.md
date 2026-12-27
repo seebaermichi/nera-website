@@ -53,5 +53,5 @@ is unchanged.
 - Add an `.neraignore` at the project root to keep source-only assets out of the
   build.
 
-> `public/` is deleted and rebuilt on every render — never edit it by hand, and
-> never commit it as source.
+> Every build replaces `public/` and removes what it did not produce — never edit
+> it by hand, and never commit it as source.

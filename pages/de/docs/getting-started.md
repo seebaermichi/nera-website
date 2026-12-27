@@ -40,8 +40,8 @@ erstellt sie aus einem Starter-Kit wie `blog` oder `business`; siehe
 npm run build
 ```
 
-Das löscht und erzeugt `public/` neu. Lade diesen Ordner auf einen beliebigen
-statischen Host.
+Das erzeugt `public/` neu und entfernt, was der Build nicht erzeugt hat. Lade
+diesen Ordner auf einen beliebigen statischen Host.
 
 ## Später aktualisieren
 

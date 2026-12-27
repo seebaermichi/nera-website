@@ -56,5 +56,5 @@ Schlüssel bleibt die Build-Ausgabe unverändert.
 - Füge eine `.neraignore` im Projektstamm hinzu, um reine Quell-Assets aus dem
   Build herauszuhalten.
 
-> `public/` wird bei jedem Rendern gelöscht und neu gebaut — bearbeite es niemals
-> von Hand und committe es niemals als Quelle.
+> Jeder Build ersetzt `public/` und entfernt, was er nicht erzeugt hat — bearbeite
+> es niemals von Hand und committe es niemals als Quelle.

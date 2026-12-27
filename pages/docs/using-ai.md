@@ -23,7 +23,7 @@ A site created with `npx @nera-static/nera new` (from `@nera-static/nera`
   Gemini CLI and other assistants. It says what Nera is (and that it is not
   Eleventy, Hugo, Astro or Jekyll), maps the folders, lists the commands, names
   the usual traps — a page needs `layout`, URLs end in `.html`, `public/` is
-  wiped on every build — and says to look in the plugin catalog before writing
+  replaced on every build — and says to look in the plugin catalog before writing
   a feature. From 1.8.0 on it also links Nera's docs for AI (see below).
 - **`CLAUDE.md`** — one line, `@AGENTS.md`, so Claude Code loads the same text.
 

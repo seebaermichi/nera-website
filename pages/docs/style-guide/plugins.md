@@ -99,9 +99,10 @@ The rules:
   `getAssets`, and the build would still exit 0; `assertCoreVersion` turns
   that into an error. Such a plugin also declares
   `"peerDependencies": { "@nera-static/core": ">=4.13.0" }`.
-- **Files go through `getAssets`.** Core deletes `public/` after the
-  plugins have run, so whatever a plugin writes there directly is lost. A
-  plugin's files are served under `_nera/<name>.*`.
+- **Files go through `getAssets`.** After the plugins have run, core
+  removes everything from `public/` that the build did not produce, so whatever
+  a plugin writes there directly is lost. A plugin's files are served under
+  `_nera/<name>.*`.
 
 ## Config
 

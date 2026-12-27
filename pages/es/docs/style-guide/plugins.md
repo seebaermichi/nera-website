@@ -102,9 +102,10 @@ Las reglas:
   igualmente con el código 0; `assertCoreVersion` lo convierte en un error.
   Un plugin así declara además
   `"peerDependencies": { "@nera-static/core": ">=4.13.0" }`.
-- **Los archivos pasan por `getAssets`.** Core borra `public/` después de
-  ejecutar los plugins, así que lo que un plugin escriba ahí directamente se
-  pierde. Los archivos de un plugin se sirven en `_nera/<name>.*`.
+- **Los archivos pasan por `getAssets`.** Después de ejecutar los
+  plugins, core elimina de `public/` todo lo que la compilación no ha producido,
+  así que lo que un plugin escriba ahí directamente se pierde. Los
+  archivos de un plugin se sirven en `_nera/<name>.*`.
 
 ## Configuración
 

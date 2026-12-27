@@ -40,8 +40,8 @@ partir de un starter kit como `blog` o `business`; consulta
 npm run build
 ```
 
-Esto borra `public/` y la vuelve a generar. Despliega esa carpeta en cualquier
-alojamiento estático.
+Esto vuelve a generar `public/` y elimina lo que la compilación no ha producido.
+Despliega esa carpeta en cualquier alojamiento estático.
 
 ## Actualizar más adelante
 

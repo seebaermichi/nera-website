@@ -55,5 +55,5 @@ compilación no cambia.
 - Añade un `.neraignore` en la raíz del proyecto para dejar fuera de la
   compilación los recursos que solo son archivos de origen.
 
-> `public/` se elimina y se vuelve a generar en cada renderizado: nunca la edites a
-> mano ni hagas commit de ella como si fuera código fuente.
+> Cada compilación reemplaza `public/` y elimina lo que no ha producido: nunca la
+> edites a mano ni hagas commit de ella como si fuera código fuente.

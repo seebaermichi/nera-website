@@ -40,7 +40,8 @@ starter kit such as `blog` or `business`; see
 npm run build
 ```
 
-This deletes and regenerates `public/`. Deploy that folder to any static host.
+This regenerates `public/` and removes what the build did not produce. Deploy
+that folder to any static host.
 
 ## Update later
 

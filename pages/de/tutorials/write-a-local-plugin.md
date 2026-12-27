@@ -106,7 +106,8 @@ if app.tutorials && app.tutorials.length
 
 Jetzt veröffentlichst du dieselbe Liste als `/tutorials.json`. Sie aus einem Hook
 direkt nach `public/` zu schreiben, funktioniert nicht: Plugins laufen, *bevor*
-Core `public/` löscht und neu anlegt, also ist die Datei am Ende des Builds weg.
+Core `public/` ersetzt und entfernt, was der Build nicht erzeugt hat, also ist die
+Datei am Ende des Builds weg.
 Schreib sie stattdessen nach `.nera-cache/tutorials-list/` (`nera new` trägt
 `.nera-cache` in die `.gitignore` ein) und gib sie aus `getAssets` zurück. Ergänze
 dazu dieselbe Datei:
