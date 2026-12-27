@@ -1,0 +1,7 @@
+# Settings of `nera validate` and `nera check`.
+links:
+    # The live theme demos: scripts/theme-demos.js builds them into public/
+    # after the site itself.
+    allowed_paths:
+        - /themes/blog
+        - /themes/business
