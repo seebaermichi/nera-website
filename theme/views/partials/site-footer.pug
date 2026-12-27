@@ -27,9 +27,13 @@ footer.site-footer
                     p.site-footer__nav-heading #{ t('footer_col_project') }
                     ul.nav.nav--list
                         li.nav__item
-                            a.nav__link(href=app.repo_url, target='_blank', rel='noopener noreferrer') GitHub
+                            a.nav__link(href=app.repo_url, target='_blank', rel='noopener noreferrer')
+                                | GitHub
+                                include new-tab-hint
                         li.nav__item
-                            a.nav__link(href=app.npm_org_url, target='_blank', rel='noopener noreferrer') npm
+                            a.nav__link(href=app.npm_org_url, target='_blank', rel='noopener noreferrer')
+                                | npm
+                                include new-tab-hint
 
         .site-footer__meta
             //- Legal links belong on every page, not just one: an Impressum has to be
@@ -41,9 +45,13 @@ footer.site-footer
             span
                 | #{ t('footer_built_with') } ·
                 |
-                a(href=app.site_repo_url, target='_blank', rel='noopener noreferrer') #{ t('footer_source') }
+                a(href=app.site_repo_url, target='_blank', rel='noopener noreferrer')
+                    | #{ t('footer_source') }
+                    include new-tab-hint
                 if reportLanguageText
                     |
                     | ·
                     |
-                    a(href=`${ app.site_repo_url }/issues`, target='_blank', rel='noopener noreferrer') #{ reportLanguageText }
+                    a(href=`${ app.site_repo_url }/issues`, target='_blank', rel='noopener noreferrer')
+                        | #{ reportLanguageText }
+                        include new-tab-hint

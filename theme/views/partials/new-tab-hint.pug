@@ -1,0 +1,4 @@
+//- The last child of every `target='_blank'` link in the templates: says to screen
+//- readers that a new tab opens, as plugin-link-attributes' `new_tab_hint` does for
+//- links in page content. The leading space separates it from the link's own text.
+span.visually-hidden #{ ` ${ t('new_tab_hint') }` }

@@ -23,6 +23,7 @@ npm_scope: '@nera-static'
 npm_org_url: https://www.npmjs.com/org/nera-static
 
 # UI chrome strings, resolved per page via t(key) using meta.lang (or app.lang).
+# `new_tab_hint` has the same texts as in config/link-attributes.yaml.
 translations:
     en:
         app_description: Nera is a lightweight, plugin-based static site generator. Write Markdown, template with Pug, extend with small single-purpose plugins.
@@ -69,6 +70,7 @@ translations:
         Pagination: Previous and next page
         Navigation: Navigation
         skip_link: Skip to content
+        new_tab_hint: '(opens in new tab)'
 
     de:
         app_description: Nera ist ein leichtgewichtiger, Plugin-basierter Static-Site-Generator. Schreibe Markdown, gestalte mit Pug und erweitere mit kleinen, fokussierten Plugins.
@@ -115,6 +117,7 @@ translations:
         Pagination: Vorherige und nächste Seite
         Navigation: Navigation
         skip_link: Zum Inhalt springen
+        new_tab_hint: '(öffnet in neuem Tab)'
 
     es:
         app_description: Nera es un generador de sitios estáticos ligero y basado en plugins. Escribe en Markdown, crea plantillas con Pug y amplía el sitio con plugins pequeños de un único propósito.
@@ -162,3 +165,4 @@ translations:
         Pagination: Página anterior y siguiente
         Navigation: Navegación
         skip_link: Saltar al contenido
+        new_tab_hint: '(se abre en una pestaña nueva)'

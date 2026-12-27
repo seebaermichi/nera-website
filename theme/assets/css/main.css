@@ -176,6 +176,16 @@ img, svg, video { max-width: 100%; height: auto; }
 }
 .skip-link:focus { transform: none; }
 
+/* Text for screen readers only: out of view, but still read out. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 /* --------------------------------------------------------------------------
    4. Site header
    -------------------------------------------------------------------------- */

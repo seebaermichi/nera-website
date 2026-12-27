@@ -38,4 +38,6 @@ block content
                                     if theme.demo
                                         a.theme-card__link(href=theme.demo) #{ t('theme_card_demo') } →
                                     if theme.readme
-                                        a.theme-card__link(href=theme.readme, target='_blank', rel='noopener noreferrer') #{ t('theme_card_readme') } →
+                                        a.theme-card__link(href=theme.readme, target='_blank', rel='noopener noreferrer')
+                                            | #{ t('theme_card_readme') } →
+                                            include ../partials/new-tab-hint

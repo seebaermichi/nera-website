@@ -20,4 +20,6 @@ block content
                         if plugin.package
                             code.plugin-card__pkg #{ plugin.package }
                         if plugin.url
-                            a.plugin-card__link(href=plugin.url, target='_blank', rel='noopener noreferrer') Docs →
+                            a.plugin-card__link(href=plugin.url, target='_blank', rel='noopener noreferrer')
+                                | Docs →
+                                include ../partials/new-tab-hint

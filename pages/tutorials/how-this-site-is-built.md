@@ -13,7 +13,7 @@ verified_with:
     nera: 1.38.0
     plugin-canonical-links: 2.3.0
     plugin-code-blocks: 2.0.0
-    plugin-link-attributes: 3.1.0
+    plugin-link-attributes: 3.2.0
     plugin-navigation: 3.2.0
     plugin-page-data: 1.1.0
     plugin-page-pagination: 2.5.0
