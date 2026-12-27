@@ -12,7 +12,7 @@ verified_on: 2026-12-27
 verified_with:
     nera: 1.39.0
     plugin-canonical-links: 2.4.0
-    plugin-sitemap: 1.3.0
+    plugin-sitemap: 1.4.0
 ---
 Search engines want a single canonical URL per page, and on a multilingual site
 they want to know which pages are translations of each other.
