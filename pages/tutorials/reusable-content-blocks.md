@@ -10,11 +10,11 @@ pagination_order: 9
 createdAt: 2026-10-23
 verified_on: 2026-12-27
 verified_with:
-    nera: 1.38.0
+    nera: 1.39.0
     plugin-stacks: 2.5.0
     plugin-statistics: 2.3.0
     plugin-simple-page-list: 3.0.0
-    validate: 1.16.0
+    validate: 1.17.0
 ---
 Some content belongs to no single page: a call to action under every article,
 a newsletter box, the feature grid on a homepage. `@nera-static/plugin-stacks`

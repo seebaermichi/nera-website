@@ -12,7 +12,7 @@ verified_on: 2026-12-27
 verified_with:
     plugin-images: 1.1.0
     core: 4.24.0
-    nera: 1.38.0
+    nera: 1.39.0
 ---
 A photo straight from a camera or a phone is several megabytes and thousands
 of pixels wide, and it carries metadata: the camera model, the time, often

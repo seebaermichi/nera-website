@@ -51,7 +51,7 @@ außerdem `build`, `dev` und `serve` mit npm-Skripten, z. B. `npm run dev`:
 | `nera add <plugin>` | Ein offizielles Plugin hinzufügen: installieren, seine Standardkonfiguration kopieren und seine Templates veröffentlichen |
 | `nera update` | Die Nera-Pakete der Website aktualisieren (`npm update`) und ihre `^`-Versionsbereiche in `package.json` auf die installierten Versionen anheben, dann `AGENTS.md` und `CLAUDE.md` anlegen oder auffrischen |
 | `nera validate` | Layouts, Includes und YAML vor dem Veröffentlichen prüfen |
-| `nera check` | Das gebaute `public/` auf Probleme bei Barrierefreiheit, Datenschutz und Impressum prüfen |
+| `nera check` | Das gebaute `public/` auf kaputte Links und auf Probleme bei Barrierefreiheit, Datenschutz und Impressum prüfen; mit `--external` auch die Links zu anderen Websites abrufen |
 | `nera publish` | Die Website auf GitHub Pages oder Netlify veröffentlichen: mit GitHub anmelden, Repository anlegen, pushen und die Live-URL ausgeben |
 
 **Veröffentlichen mit `nera publish`.** `nera publish` bringt eine Website
@@ -272,6 +272,7 @@ Parser finden kann:
 ```bash
 nera build --check   # bauen, dann prüfen — der eine Befehl für CI
 nera check           # ein vorhandenes public/ prüfen, ohne neu zu bauen
+nera check --external   # auch die Links zu anderen Websites abrufen
 ```
 
 Führe zuerst `nera build` aus; ohne `public/` bricht `nera check` mit „run
@@ -312,6 +313,10 @@ werden nicht geprüft. Jeder Bericht endet mit diesem Hinweis.
 | `legal-imprint-link` | Warnung | § 5 DDG |
 | `legal-privacy-link` | Warnung | Art. 13 DSGVO |
 | `legal-outdated-law` | Warnung | DDG, TDDDG, MStV |
+| `link-broken` | Warnung | — |
+| `link-anchor` | Warnung | — |
+| `link-image` | Warnung | — |
+| `link-language` | Warnung | — |
 
 Die Prüfungen konfigurierst du in `config/validate.yaml` (optional — ohne die
 Datei gelten die Standards oben):
@@ -331,6 +336,9 @@ legal:
 privacy:
   allowed_hosts:              # Drittanbieter-Hosts, die du berücksichtigt hast
     - cdn.example.org
+links:
+  allowed_paths:              # Pfade, die dein Host nach dem Build ergänzt
+    - /demo
 ```
 
 Um eine Regel auf einer einzelnen Seite stummzuschalten, trage sie im
@@ -350,6 +358,25 @@ ignore:
 
 Die Pfade sind relativ zum Wurzelordner der Website. Das braucht
 `@nera-static/validate` 1.3.0, das `npm update` in eine bestehende Website holt.
+
+**Links innerhalb deiner Website.** Die `link-*`-Regeln brauchen kein Netzwerk.
+`link-broken` findet einen Link auf eine Seite oder Datei, die nicht in `public/`
+liegt, `link-anchor` eine `#id`, die es auf der Zielseite nicht gibt, und
+`link-image` ein fehlendes Bild. Auf einer mehrsprachigen Website findet
+`link-language` einen Link von einer Seite auf eine Seite in einer anderen
+Sprache; ein Link mit `hreflang`, wie in der Sprachumschaltung, kündigt den
+Wechsel an und wird nicht gemeldet. Ergänzt dein Host nach dem Build noch Seiten,
+etwa Weiterleitungen, trage ihre Pfade unter `links.allowed_paths` ein; jeder
+umfasst alles darunter.
+
+**Links zu anderen Websites.** `nera check --external` ruft jeden externen Link
+einmal ab und gibt einen zweiten Bericht aus. *Broken* heißt: Der Server
+antwortet mit 404 oder 410, oder den Host gibt es nicht. *Not confirmed* heißt:
+Etwas anderes ging schief, etwa ein 403 oder eine Zeitüberschreitung. Viele
+Websites lehnen automatische Abrufe ab; öffne solche Links also im Browser, bevor
+du sie änderst. Dieser Bericht ändert den Exit-Code nie. Mit `--json` steht er im
+Feld `external`. Ohne die Option wird nichts abgerufen. Beides braucht
+`@nera-static/nera` 1.39.0.
 
 **Dein eigener Host.** Um deine Ressourcen von denen Dritter zu unterscheiden,
 liest `privacy-third-party` `origin` aus `config/app.yaml`, sonst `app_origin`

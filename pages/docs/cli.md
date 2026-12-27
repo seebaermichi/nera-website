@@ -49,7 +49,7 @@ with `npx`, e.g. `npx nera validate`. The scaffold also wires `build`, `dev` and
 | `nera add <plugin>` | Add an official plugin: install it, copy its default config and publish its templates |
 | `nera update` | Update the site's Nera packages (`npm update`) and raise their `^` ranges in `package.json` to the installed versions, then create or refresh `AGENTS.md` and `CLAUDE.md` |
 | `nera validate` | Check layouts, includes and YAML before publishing |
-| `nera check` | Check the built `public/` for accessibility, privacy and legal-notice problems |
+| `nera check` | Check the built `public/` for broken links and for accessibility, privacy and legal-notice problems; with `--external`, request the links to other sites too |
 | `nera publish` | Publish the site on GitHub Pages or Netlify: sign in with GitHub, create the repository, push and print the live URL |
 
 **Publishing with `nera publish`.** `nera publish` takes a site from its
@@ -258,6 +258,7 @@ stylesheets and fonts — and looks for problems a parser can find there:
 ```bash
 nera build --check   # build, then check — the one command for CI
 nera check           # check an existing public/ without rebuilding
+nera check --external   # also request the links to other sites
 ```
 
 Run `nera build` first; without `public/`, `nera check` stops with "run
@@ -297,6 +298,10 @@ your site are not checked. Every report ends with that reminder.
 | `legal-imprint-link` | warning | § 5 DDG |
 | `legal-privacy-link` | warning | Art. 13 DSGVO |
 | `legal-outdated-law` | warning | DDG, TDDDG, MStV |
+| `link-broken` | warning | — |
+| `link-anchor` | warning | — |
+| `link-image` | warning | — |
+| `link-language` | warning | — |
 
 Configure the checks in `config/validate.yaml` (optional — without it the
 defaults above apply):
@@ -316,6 +321,9 @@ legal:
 privacy:
   allowed_hosts:              # third-party hosts you have accounted for
     - cdn.example.org
+links:
+  allowed_paths:              # paths your host adds after the build
+    - /demo
 ```
 
 To silence a rule on one page, list it in the page's frontmatter as
@@ -335,6 +343,23 @@ ignore:
 
 Paths are relative to the site root. Requires `@nera-static/validate` 1.3.0,
 which `npm update` brings into an existing site.
+
+**Links inside your site.** The `link-*` rules need no network. `link-broken`
+finds a link to a page or file that is not in `public/`, `link-anchor` a `#id`
+the target page does not have, and `link-image` a missing image. On a site with
+several languages, `link-language` finds a link from a page in one language to a
+page in another; a link with `hreflang`, as in a language switch, announces the
+change and is not reported. If your host adds pages after the build, such as
+redirects, list their paths under `links.allowed_paths`; each covers everything
+below it.
+
+**Links to other sites.** `nera check --external` requests every external link
+once and prints a second report. *Broken* means the server answered 404 or 410,
+or the host does not exist. *Not confirmed* means anything else that went wrong,
+such as a 403 or a timeout: many sites refuse automated requests, so open those
+links in a browser before you change them. This report never changes the exit
+code. With `--json` it is in the field `external`. Without the option, nothing is
+requested. Both need `@nera-static/nera` 1.39.0.
 
 **Your own host.** To tell your resources from third-party ones,
 `privacy-third-party` reads `origin` from `config/app.yaml`, else `app_origin`

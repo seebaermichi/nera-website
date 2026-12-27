@@ -10,10 +10,10 @@ pagination_order: 1
 createdAt: 2026-07-21
 verified_on: 2026-12-27
 verified_with:
-    nera: 1.38.0
+    nera: 1.39.0
     core: 4.24.0
     plugin-simple-page-list: 3.0.0
-    starter-blog: 1.5.2
+    starter-blog: 1.5.3
 ---
 In this tutorial you'll scaffold a Nera site, write two posts, and turn the home
 page into a blog index that lists them newest-first. Every file is shown in
