@@ -8,9 +8,9 @@ keywords: nera structured data, schema.org, json-ld, plugin-structured-data, ric
 tags: seo, plugins
 pagination_order: 16
 createdAt: 2026-12-07
-verified_on: 2026-12-25
+verified_on: 2026-12-27
 verified_with:
-    nera: 1.37.0
+    nera: 1.38.0
     plugin-structured-data: 2.0.0
     validate: 1.16.0
 ---

@@ -8,9 +8,9 @@ keywords: nera external links, plugin-link-attributes, target blank, noopener
 tags: plugins, links
 pagination_order: 6
 createdAt: 2026-07-16
-verified_on: 2026-12-25
+verified_on: 2026-12-27
 verified_with:
-    nera: 1.37.0
+    nera: 1.38.0
     plugin-link-attributes: 3.1.0
     core: 4.24.0
 ---
