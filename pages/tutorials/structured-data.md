@@ -10,9 +10,9 @@ pagination_order: 16
 createdAt: 2026-12-07
 verified_on: 2026-12-27
 verified_with:
-    nera: 1.38.0
+    nera: 1.39.0
     plugin-structured-data: 2.0.0
-    validate: 1.16.0
+    validate: 1.17.0
 ---
 Structured data tells search engines and AI assistants in a fixed vocabulary
 what a page is about: who runs the site, where the business is and when it

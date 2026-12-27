@@ -50,7 +50,7 @@ sitio también trae `build`, `dev` y `serve` como scripts de npm, por ejemplo
 | `nera add <plugin>` | Añade un plugin oficial: lo instala, copia su configuración por defecto y publica sus plantillas |
 | `nera update` | Actualiza los paquetes de Nera del sitio (`npm update`), eleva sus rangos `^` en `package.json` a las versiones instaladas y luego crea o renueva `AGENTS.md` y `CLAUDE.md` |
 | `nera validate` | Comprueba layouts, includes y YAML antes de publicar |
-| `nera check` | Revisa el `public/` compilado en busca de problemas de accesibilidad, privacidad y aviso legal |
+| `nera check` | Revisa el `public/` compilado en busca de enlaces rotos y de problemas de accesibilidad, privacidad y aviso legal; con `--external`, solicita también los enlaces a otros sitios |
 | `nera publish` | Publica el sitio en GitHub Pages o Netlify: inicia sesión con GitHub, crea el repositorio, hace push e imprime la URL pública |
 
 **Publicar con `nera publish`.** `nera publish` lleva un sitio desde su
@@ -269,6 +269,7 @@ puede encontrar ahí:
 ```bash
 nera build --check   # compila y luego revisa: el único comando para CI
 nera check           # revisa un public/ existente sin recompilar
+nera check --external   # solicita también los enlaces a otros sitios
 ```
 
 Ejecuta primero `nera build`; sin `public/`, `nera check` se detiene con «run
@@ -310,6 +311,10 @@ tu sitio. Cada informe termina con ese recordatorio.
 | `legal-imprint-link` | aviso | § 5 DDG |
 | `legal-privacy-link` | aviso | Art. 13 DSGVO |
 | `legal-outdated-law` | aviso | DDG, TDDDG, MStV |
+| `link-broken` | aviso | — |
+| `link-anchor` | aviso | — |
+| `link-image` | aviso | — |
+| `link-language` | aviso | — |
 
 Configura las comprobaciones en `config/validate.yaml` (opcional: sin él se
 aplican los valores por defecto de arriba):
@@ -329,6 +334,9 @@ legal:
 privacy:
   allowed_hosts:              # hosts de terceros que ya has tenido en cuenta
     - cdn.example.org
+links:
+  allowed_paths:              # rutas que tu host añade después de compilar
+    - /demo
 ```
 
 Para silenciar una regla en una sola página, añádela al frontmatter de la
@@ -348,6 +356,25 @@ ignore:
 
 Las rutas son relativas a la raíz del sitio. Requiere `@nera-static/validate`
 1.3.0, que `npm update` trae a un sitio existente.
+
+**Enlaces dentro de tu sitio.** Las reglas `link-*` no necesitan red.
+`link-broken` encuentra un enlace a una página o un archivo que no está en
+`public/`, `link-anchor` un `#id` que la página de destino no tiene y
+`link-image` una imagen que falta. En un sitio con varios idiomas,
+`link-language` encuentra un enlace de una página a otra en un idioma distinto;
+un enlace con `hreflang`, como el del selector de idioma, anuncia el cambio y no
+se notifica. Si tu host añade páginas después de compilar, por ejemplo
+redirecciones, enumera sus rutas bajo `links.allowed_paths`; cada una abarca todo
+lo que contiene.
+
+**Enlaces a otros sitios.** `nera check --external` solicita cada enlace externo
+una vez e imprime un segundo informe. *Broken* significa que el servidor responde
+404 o 410, o que el host no existe. *Not confirmed* significa que falló otra
+cosa, como un 403 o un tiempo de espera agotado: muchos sitios rechazan las
+solicitudes automáticas, así que abre esos enlaces en un navegador antes de
+cambiarlos. Este informe nunca cambia el código de salida. Con `--json` está en
+el campo `external`. Sin la opción no se solicita nada. Ambas cosas requieren
+`@nera-static/nera` 1.39.0.
 
 **Tu propio host.** Para distinguir tus recursos de los de terceros,
 `privacy-third-party` lee `origin` de `config/app.yaml`, o si no `app_origin`

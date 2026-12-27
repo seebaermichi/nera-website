@@ -10,13 +10,13 @@ pagination_order: 11
 createdAt: 2026-10-25
 verified_on: 2026-12-27
 verified_with:
-    nera: 1.38.0
+    nera: 1.39.0
     plugin-one-page: 3.1.0
     plugin-page-navigation: 2.6.0
     plugin-contact-form: 2.0.1
     plugin-social-media-links: 3.0.0
-    starter-business: 2.1.0
-    validate: 1.16.0
+    starter-business: 2.1.1
+    validate: 1.17.0
 ---
 A freelancer or a small business often needs one page, not a site: a hero, the
 services, a few words about who you are, and a way to get in touch, all on one
