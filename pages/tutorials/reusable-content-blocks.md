@@ -10,7 +10,7 @@ pagination_order: 9
 createdAt: 2026-10-23
 verified_on: 2026-12-27
 verified_with:
-    nera: 1.39.0
+    nera: 1.40.0
     plugin-stacks: 2.5.0
     plugin-statistics: 2.3.0
     plugin-simple-page-list: 3.0.0

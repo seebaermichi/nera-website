@@ -10,7 +10,7 @@ pagination_order: 2
 createdAt: 2026-07-20
 verified_on: 2026-12-27
 verified_with:
-    nera: 1.39.0
+    nera: 1.40.0
     plugin-navigation: 3.2.0
 ---
 `@nera-static/plugin-navigation` turns a YAML list into a navigation menu and marks

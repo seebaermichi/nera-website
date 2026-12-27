@@ -10,7 +10,7 @@ pagination_order: 6
 createdAt: 2026-07-16
 verified_on: 2026-12-27
 verified_with:
-    nera: 1.39.0
+    nera: 1.40.0
     plugin-link-attributes: 3.2.0
     core: 4.24.0
 ---
