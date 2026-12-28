@@ -274,6 +274,8 @@ kann nicht erkennen, dass das ein Tippfehler ist. Dafür brauchst du
 - **Ein `default`, das nicht zum `type` passt**, etwa `"true"` bei einem
   `boolean`, oder eines bei einer Liste von Objekten: Der Vorgabewert wird
   ignoriert, und das Feld ist auf einer neuen Seite leer.
+- **Ein Alias ohne seinen Anker**, etwa `label: *titl`, wenn der Anker `&titel`
+  heißt oder erst weiter unten steht: Der Wert zählt als nicht gesetzt.
 - **Text oder eine Liste, wo ein Mapping hingehört**, etwa `title: Titel` statt
   `title: { label: Titel }`: Dieser Teil wird ignoriert.
 

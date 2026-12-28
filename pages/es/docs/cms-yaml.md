@@ -261,6 +261,8 @@ saber que es una errata. Para ello necesitas `@nera-static/validate` 1.15.0, que
 - **Un `default` que no encaja con el `type`**, como `"true"` en un `boolean`, o
   cualquiera en una lista de objetos: se ignora el valor por defecto, y el campo
   empieza vacío en una página nueva.
+- **Un alias sin su ancla**, como `label: *titul` cuando el ancla se llama
+  `&titulo` o está más abajo: el valor cuenta como no definido.
 - **Texto o una lista donde va un mapa**, como `title: Título` en lugar de
   `title: { label: Título }`: se ignora esa parte.
 

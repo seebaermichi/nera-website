@@ -257,6 +257,8 @@ site.
 - **A `default` that does not fit the `type`**, such as `"true"` for a `boolean`,
   or any on a list of objects: the default is ignored, and a new page starts with
   the field empty.
+- **An alias without its anchor**, such as `label: *titel` when the anchor is
+  called `&title` or comes further down: the value counts as not set.
 - **Text or a list where a mapping belongs**, such as `title: Title` instead of
   `title: { label: Title }`: that part is ignored.
 
