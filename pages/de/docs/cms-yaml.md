@@ -180,6 +180,10 @@ erscheint die Eingabe leer, nicht mit dem Vorgabewert. Bei `title`, bei `type`
 und bei Namen mit einem Punkt bewirkt er nichts: Der Titel ist der in „New page“
 eingegebene, und die anderen werden dort nicht angeboten.
 
+Nera Pro verwendet einen Vorgabewert nur, wenn er zu dem Typ passt, der
+[für das Feld zählt](#welcher-typ-zahlt); sonst beginnt das Feld leer, etwa wenn
+jemand dort einen anderen Typ ausgewählt hat.
+
 `default` braucht `@nera-static/validate` 1.18.0; ältere Versionen von
 `nera validate` melden es als unbekannten Schlüssel.
 

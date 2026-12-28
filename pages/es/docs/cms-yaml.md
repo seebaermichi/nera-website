@@ -176,6 +176,10 @@ falta el campo, el control aparece vacío, no con el valor por defecto. En `titl
 en `type` y en nombres con un punto no tiene efecto: el título es el que se
 escribe en «New page», y los demás no se ofrecen allí.
 
+Nera Pro solo usa un valor por defecto si encaja con el tipo que
+[cuenta para el campo](#que-tipo-cuenta); si no, el campo empieza vacío, por
+ejemplo cuando alguien eligió otro tipo para él.
+
 `default` necesita `@nera-static/validate` 1.18.0; las versiones anteriores de
 `nera validate` lo señalan como clave desconocida.
 

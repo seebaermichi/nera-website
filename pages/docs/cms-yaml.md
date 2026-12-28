@@ -5,8 +5,8 @@ slug: cms-yaml
 lang: en
 description: Every key of config/cms.yaml, the file that gives a site's fields labels, help texts, types and default values in Nera Pro.
 pagination_order: 9
-verified_on: 2026-12-24
-verified_note: Nera Pro 1.44.1
+verified_on: 2026-12-28
+verified_note: Nera Pro 1.50.0
 ---
 
 # The cms.yaml reference
@@ -172,6 +172,10 @@ A default never changes a page that exists. If such a page lacks the field, the
 input is shown empty, not with the default. On `title`, on `type` and on names
 with a dot a default has no effect: the title is the one typed in "New page", and
 the others are not offered there.
+
+Nera Pro uses a default only if it fits the type that
+[counts for the field](#which-type-counts); otherwise the field starts empty, for
+example when a user picked another type for it.
 
 `default` needs `@nera-static/validate` 1.18.0; older versions of `nera validate`
 report it as an unknown key.
