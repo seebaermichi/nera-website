@@ -3,7 +3,7 @@ layout: pages/docs.pug
 title: The cms.yaml reference
 slug: cms-yaml
 lang: en
-description: Every key of config/cms.yaml, the file that gives a site's fields labels, help texts and types in Nera Pro.
+description: Every key of config/cms.yaml, the file that gives a site's fields labels, help texts, types and default values in Nera Pro.
 pagination_order: 9
 verified_on: 2026-12-24
 verified_note: Nera Pro 1.44.1
@@ -14,7 +14,8 @@ verified_note: Nera Pro 1.44.1
 `config/cms.yaml` describes how a site's pages are edited in
 [Nera Pro](https://nera-pro.app), the hosted editor in which people change a
 Nera site in the browser instead of in Markdown files. The file gives fields a
-label, a help text and a type, and tells Nera Pro where new pages belong.
+label, a help text, a type and a default value, and tells Nera Pro where new
+pages belong.
 
 **Nera itself ignores the file.** A site builds the same `public/` with or
 without it; only `nera validate` reads it, to warn about
@@ -38,7 +39,7 @@ page_types:
             title: { label: Title }
             date: { label: Published on, type: date }
             tags: { label: Tags, type: list, help: One word per tag }
-            draft: { label: Hide from the blog, type: boolean }
+            draft: { label: Hide from the blog, type: boolean, default: true }
             facts:
                 label: Facts
                 type: list_of_objects
@@ -102,7 +103,7 @@ counts.
 
 ## Fields
 
-The key is the field's name in the frontmatter. All four keys below are
+The key is the field's name in the frontmatter. All five keys below are
 optional:
 
 | Key | Value |
@@ -110,6 +111,7 @@ optional:
 | `label` | The name shown above the input. Without it, Nera Pro makes one from the key: `file_alt` becomes "File alt". |
 | `help` | A short text shown with the field. |
 | `type` | One of the six types below. |
+| `default` | The value a new page starts with, see [Default values](#default-values). |
 | `entries` | The keys of one entry, for a `list_of_objects`. |
 
 A field you only want to name needs no `type`. Set one where the value could be
@@ -146,6 +148,34 @@ The inputs of an entry follow the order you declare. If neither the page nor any
 other page of its type has an entry to copy the keys from, a new entry gets the
 declared ones.
 
+### Default values
+
+`default` is the value a field has on a new page. In the example above, a new
+post starts with `draft: true`, so it stays hidden until its author turns the
+switch off.
+
+The default has to fit the field's `type`:
+
+| Type | Default |
+| --- | --- |
+| `string` | Text. Quote what YAML reads as something else: `"2026"`, `"true"`. |
+| `boolean` | `true` or `false`, without quotes; `yes` and `no` are text. |
+| `date` | A day that exists, written as `2026-12-24`. |
+| `number` | A number without quotes, such as `0` or `1.5`. |
+| `list` | A list of plain values, such as `[news, garden]`, or `[]`. |
+| `list_of_objects` | None, and none for the keys in `entries`. |
+
+A field without a `type` can have any plain value or a list of plain values as
+its default.
+
+A default never changes a page that exists. If such a page lacks the field, the
+input is shown empty, not with the default. On `title`, on `type` and on names
+with a dot a default has no effect: the title is the one typed in "New page", and
+the others are not offered there.
+
+`default` needs `@nera-static/validate` 1.18.0; older versions of `nera validate`
+report it as an unknown key.
+
 ## Which type counts
 
 If several sources name a type for a field, the first of these wins:
@@ -165,8 +195,8 @@ If several sources name a type for a field, the first of these wins:
   writes them only once someone fills them in; a switch left off writes
   nothing.
 - **New pages.** A new page starts with its title and all other fields of its page
-  type, empty. They are in the new file even if nobody fills them in, such as
-  `date:` or `tags: []`.
+  type, each with its [default](#default-values) or empty. They are in the new
+  file even if nobody fills them in, such as `date:` or `tags: []`.
 - **Fields you don't declare** stay editable, with the inferred type.
 
 ## Mistakes and warnings
@@ -220,6 +250,9 @@ site.
   part that starts with a dot, such as `.drafts` or `..`: the folder is ignored;
   the page type stays.
 - **`entries` on a field with another `type`**: the entries are ignored.
+- **A `default` that does not fit the `type`**, such as `"true"` for a `boolean`,
+  or any on a list of objects: the default is ignored, and a new page starts with
+  the field empty.
 - **Text or a list where a mapping belongs**, such as `title: Title` instead of
   `title: { label: Title }`: that part is ignored.
 

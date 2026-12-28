@@ -3,7 +3,7 @@ layout: pages/docs.pug
 title: Die cms.yaml-Referenz
 slug: cms-yaml
 lang: de
-description: Alle Schlüssel von config/cms.yaml, der Datei, die den Feldern einer Website in Nera Pro Beschriftungen, Hilfetexte und Typen gibt.
+description: Alle Schlüssel von config/cms.yaml, der Datei, die den Feldern einer Website in Nera Pro Beschriftungen, Hilfetexte, Typen und Vorgabewerte gibt.
 pagination_order: 9
 ---
 
@@ -12,8 +12,8 @@ pagination_order: 9
 `config/cms.yaml` beschreibt, wie die Seiten einer Website in
 [Nera Pro](https://nera-pro.app) bearbeitet werden, dem gehosteten Editor, in
 dem man eine Nera-Website im Browser ändert statt in Markdown-Dateien. Die Datei
-gibt Feldern eine Beschriftung, einen Hilfetext und einen Typ und sagt Nera Pro,
-wohin neue Seiten gehören.
+gibt Feldern eine Beschriftung, einen Hilfetext, einen Typ und einen Vorgabewert
+und sagt Nera Pro, wohin neue Seiten gehören.
 
 **Nera selbst ignoriert die Datei.** Eine Website baut mit und ohne sie dasselbe
 `public/`; nur `nera validate` liest sie, um vor
@@ -41,7 +41,7 @@ page_types:
             title: { label: Titel }
             date: { label: Veröffentlicht am, type: date }
             tags: { label: Schlagwörter, type: list, help: Ein Wort pro Schlagwort }
-            draft: { label: Im Blog verbergen, type: boolean }
+            draft: { label: Im Blog verbergen, type: boolean, default: true }
             facts:
                 label: Fakten
                 type: list_of_objects
@@ -107,7 +107,7 @@ zählt der erste.
 
 ## Felder
 
-Der Schlüssel ist der Name des Felds im Frontmatter. Alle vier Schlüssel darunter
+Der Schlüssel ist der Name des Felds im Frontmatter. Alle fünf Schlüssel darunter
 sind optional:
 
 | Schlüssel | Wert |
@@ -115,6 +115,7 @@ sind optional:
 | `label` | Der Name über dem Eingabefeld. Ohne ihn bildet Nera Pro einen aus dem Schlüssel: Aus `file_alt` wird „File alt“. |
 | `help` | Ein kurzer Text, der beim Feld steht. |
 | `type` | Einer der sechs Typen unten. |
+| `default` | Der Wert, mit dem eine neue Seite beginnt, siehe [Vorgabewerte](#vorgabewerte). |
 | `entries` | Die Schlüssel eines Eintrags, für eine `list_of_objects`. |
 
 Ein Feld, das du nur benennen willst, braucht keinen `type`. Setze ihn dort, wo
@@ -154,6 +155,34 @@ deklarierst. Hat weder die Seite noch eine andere Seite ihres Typs einen Eintrag
 von dem sich die Schlüssel übernehmen lassen, bekommt ein neuer Eintrag die
 deklarierten.
 
+### Vorgabewerte
+
+`default` ist der Wert, den ein Feld auf einer neuen Seite hat. Im Beispiel oben
+beginnt ein neuer Beitrag mit `draft: true` und bleibt verborgen, bis sein Autor
+den Schalter ausschaltet.
+
+Der Vorgabewert muss zum `type` des Felds passen:
+
+| Typ | Vorgabewert |
+| --- | --- |
+| `string` | Text. Was YAML anders liest, gehört in Anführungszeichen: `"2026"`, `"true"`. |
+| `boolean` | `true` oder `false`, ohne Anführungszeichen; `yes` und `no` sind Text. |
+| `date` | Ein Tag, den es gibt, in der Form `2026-12-24`. |
+| `number` | Eine Zahl ohne Anführungszeichen, etwa `0` oder `1.5`. |
+| `list` | Eine Liste einfacher Werte, etwa `[news, garden]`, oder `[]`. |
+| `list_of_objects` | Keiner, auch nicht für die Schlüssel in `entries`. |
+
+Ein Feld ohne `type` kann jeden einfachen Wert oder eine Liste einfacher Werte
+als Vorgabe haben.
+
+Ein Vorgabewert ändert nie eine Seite, die es schon gibt. Fehlt ihr das Feld,
+erscheint die Eingabe leer, nicht mit dem Vorgabewert. Bei `title`, bei `type`
+und bei Namen mit einem Punkt bewirkt er nichts: Der Titel ist der in „New page“
+eingegebene, und die anderen werden dort nicht angeboten.
+
+`default` braucht `@nera-static/validate` 1.18.0; ältere Versionen von
+`nera validate` melden es als unbekannten Schlüssel.
+
 ## Welcher Typ zählt
 
 Nennen mehrere Quellen einen Typ für ein Feld, gewinnt die erste aus dieser
@@ -177,8 +206,9 @@ Liste:
   leer. Nera Pro schreibt sie erst, wenn jemand sie ausfüllt; ein Schalter, der
   aus bleibt, schreibt nichts.
 - **Neue Seiten.** Eine neue Seite beginnt mit ihrem Titel und allen anderen
-  Feldern ihres Seitentyps, leer. Sie stehen auch dann in der neuen Datei, wenn
-  niemand sie ausfüllt, etwa als `date:` oder `tags: []`.
+  Feldern ihres Seitentyps, jedes mit seinem [Vorgabewert](#vorgabewerte) oder
+  leer. Sie stehen auch dann in der neuen Datei, wenn niemand sie ausfüllt, etwa
+  als `date:` oder `tags: []`.
 - **Felder, die du nicht deklarierst**, bleiben bearbeitbar, mit dem abgeleiteten
   Typ.
 
@@ -237,6 +267,9 @@ kann nicht erkennen, dass das ein Tippfehler ist. Dafür brauchst du
   Ordner wird ignoriert; der Seitentyp bleibt.
 - **`entries` bei einem Feld mit einem anderen `type`**: Die Einträge werden
   ignoriert.
+- **Ein `default`, das nicht zum `type` passt**, etwa `"true"` bei einem
+  `boolean`, oder eines bei einer Liste von Objekten: Der Vorgabewert wird
+  ignoriert, und das Feld ist auf einer neuen Seite leer.
 - **Text oder eine Liste, wo ein Mapping hingehört**, etwa `title: Titel` statt
   `title: { label: Titel }`: Dieser Teil wird ignoriert.
 

@@ -3,7 +3,7 @@ layout: pages/docs.pug
 title: La referencia de cms.yaml
 slug: cms-yaml
 lang: es
-description: Todas las claves de config/cms.yaml, el archivo que da etiquetas, textos de ayuda y tipos a los campos de un sitio en Nera Pro.
+description: Todas las claves de config/cms.yaml, el archivo que da etiquetas, textos de ayuda, tipos y valores por defecto a los campos de un sitio en Nera Pro.
 pagination_order: 9
 ---
 
@@ -12,8 +12,8 @@ pagination_order: 9
 `config/cms.yaml` describe cómo se editan las páginas de un sitio en
 [Nera Pro](https://nera-pro.app), el editor alojado en el que se cambia un sitio
 Nera en el navegador en lugar de en archivos Markdown. El archivo da a los campos
-una etiqueta, un texto de ayuda y un tipo, y le dice a Nera Pro dónde van las
-páginas nuevas.
+una etiqueta, un texto de ayuda, un tipo y un valor por defecto, y le dice a Nera
+Pro dónde van las páginas nuevas.
 
 **Nera en sí ignora el archivo.** Un sitio genera el mismo `public/` con o sin él;
 solo `nera validate` lo lee, para avisar de los [errores](#errores-y-avisos). Si
@@ -40,7 +40,7 @@ page_types:
             title: { label: Título }
             date: { label: Publicada el, type: date }
             tags: { label: Etiquetas, type: list, help: Una palabra por etiqueta }
-            draft: { label: Ocultar en el blog, type: boolean }
+            draft: { label: Ocultar en el blog, type: boolean, default: true }
             facts:
                 label: Datos
                 type: list_of_objects
@@ -105,7 +105,7 @@ carpeta, cuenta el primero.
 
 ## Campos
 
-La clave es el nombre del campo en el frontmatter. Las cuatro claves de abajo son
+La clave es el nombre del campo en el frontmatter. Las cinco claves de abajo son
 opcionales:
 
 | Clave | Valor |
@@ -113,6 +113,7 @@ opcionales:
 | `label` | El nombre que aparece encima del campo. Sin él, Nera Pro forma uno a partir de la clave: `file_alt` pasa a ser «File alt». |
 | `help` | Un texto breve que se muestra con el campo. |
 | `type` | Uno de los seis tipos de abajo. |
+| `default` | El valor con el que empieza una página nueva, ver [Valores por defecto](#valores-por-defecto). |
 | `entries` | Las claves de una entrada, para una `list_of_objects`. |
 
 Un campo al que solo quieres dar nombre no necesita `type`. Ponlo donde el valor
@@ -150,6 +151,34 @@ Los campos de una entrada siguen el orden en que los declaras. Si ni la página 
 otra página de su tipo tienen una entrada de la que copiar las claves, una entrada
 nueva recibe las declaradas.
 
+### Valores por defecto
+
+`default` es el valor que tiene un campo en una página nueva. En el ejemplo de
+arriba, una entrada nueva empieza con `draft: true`, así que queda oculta hasta
+que su autor apaga el interruptor.
+
+El valor por defecto tiene que encajar con el `type` del campo:
+
+| Tipo | Valor por defecto |
+| --- | --- |
+| `string` | Texto. Pon entre comillas lo que YAML lee como otra cosa: `"2026"`, `"true"`. |
+| `boolean` | `true` o `false`, sin comillas; `yes` y `no` son texto. |
+| `date` | Un día que exista, escrito como `2026-12-24`. |
+| `number` | Un número sin comillas, como `0` o `1.5`. |
+| `list` | Una lista de valores simples, como `[news, garden]`, o `[]`. |
+| `list_of_objects` | Ninguno, y tampoco para las claves de `entries`. |
+
+Un campo sin `type` puede tener como valor por defecto cualquier valor simple o
+una lista de valores simples.
+
+Un valor por defecto nunca cambia una página que ya existe. Si a esa página le
+falta el campo, el control aparece vacío, no con el valor por defecto. En `title`,
+en `type` y en nombres con un punto no tiene efecto: el título es el que se
+escribe en «New page», y los demás no se ofrecen allí.
+
+`default` necesita `@nera-static/validate` 1.18.0; las versiones anteriores de
+`nera validate` lo señalan como clave desconocida.
+
 ## Qué tipo cuenta
 
 Si varias fuentes indican un tipo para un campo, gana la primera de esta lista:
@@ -169,8 +198,9 @@ Si varias fuentes indican un tipo para un campo, gana la primera de esta lista:
   vacíos. Nera Pro solo los escribe cuando alguien los rellena; un interruptor que
   se queda apagado no escribe nada.
 - **Páginas nuevas.** Una página nueva empieza con su título y todos los demás
-  campos de su tipo de página, vacíos. Están en el archivo nuevo aunque nadie los
-  rellene, por ejemplo como `date:` o `tags: []`.
+  campos de su tipo de página, cada uno con su
+  [valor por defecto](#valores-por-defecto) o vacío. Están en el archivo nuevo
+  aunque nadie los rellene, por ejemplo como `date:` o `tags: []`.
 - **Los campos que no declaras** siguen siendo editables, con el tipo deducido.
 
 ## Errores y avisos
@@ -224,6 +254,9 @@ saber que es una errata. Para ello necesitas `@nera-static/validate` 1.15.0, que
   una parte que empieza por un punto, como `.drafts` o `..`: se ignora la carpeta;
   el tipo de página se conserva.
 - **`entries` en un campo con otro `type`**: se ignoran las entradas.
+- **Un `default` que no encaja con el `type`**, como `"true"` en un `boolean`, o
+  cualquiera en una lista de objetos: se ignora el valor por defecto, y el campo
+  empieza vacío en una página nueva.
 - **Texto o una lista donde va un mapa**, como `title: Título` en lugar de
   `title: { label: Título }`: se ignora esa parte.
 

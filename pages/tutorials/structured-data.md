@@ -12,7 +12,7 @@ verified_on: 2026-12-27
 verified_with:
     nera: 1.40.0
     plugin-structured-data: 2.1.0
-    validate: 1.17.0
+    validate: 1.18.0
 ---
 Structured data tells search engines and AI assistants in a fixed vocabulary
 what a page is about: who runs the site, where the business is and when it

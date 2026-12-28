@@ -12,7 +12,7 @@ verified_on: 2026-12-27
 verified_with:
     nera: 1.40.0
     starter-blog: 1.5.3
-    validate: 1.17.0
+    validate: 1.18.0
 verified_note: Nera Pro 1.44.1
 ---
 You built a blog, and someone else will write its posts. They will not open

@@ -16,7 +16,7 @@ verified_with:
     plugin-contact-form: 2.1.0
     plugin-social-media-links: 3.0.0
     starter-business: 2.1.1
-    validate: 1.17.0
+    validate: 1.18.0
 ---
 A freelancer or a small business often needs one page, not a site: a hero, the
 services, a few words about who you are, and a way to get in touch, all on one

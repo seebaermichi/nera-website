@@ -11,7 +11,7 @@ createdAt: 2026-10-25
 verified_on: 2026-12-27
 verified_with:
     plugin-consent: 2.0.0
-    validate: 1.17.0
+    validate: 1.18.0
     nera: 1.40.0
 ---
 A consent banner asks visitors to agree before something on the site that
