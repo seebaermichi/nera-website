@@ -27,6 +27,11 @@ footer.site-footer
                     p.site-footer__nav-heading #{ t('footer_col_project') }
                     ul.nav.nav--list
                         li.nav__item
+                            //- nera-pro.app has an English and a German page, no Spanish one.
+                            a.nav__link(href=app.nera_pro_url + (curLang === 'de' ? '/de' : ''), target='_blank', rel='noopener noreferrer')
+                                | Nera Pro
+                                include new-tab-hint
+                        li.nav__item
                             a.nav__link(href=app.repo_url, target='_blank', rel='noopener noreferrer')
                                 | GitHub
                                 include new-tab-hint

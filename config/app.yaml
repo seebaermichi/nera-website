@@ -21,6 +21,7 @@ site_repo_url: https://github.com/seebaermichi/nera-website
 plugins_url: https://github.com/seebaermichi/nera/blob/main/PLUGINS.md
 npm_scope: '@nera-static'
 npm_org_url: https://www.npmjs.com/org/nera-static
+nera_pro_url: https://nera-pro.app
 
 # UI chrome strings, resolved per page via t(key) using meta.lang (or app.lang).
 # `new_tab_hint` has the same texts as in config/link-attributes.yaml.
